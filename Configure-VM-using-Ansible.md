@@ -28,3 +28,11 @@ cat <<EOF > nginx.yml
      apt: pkg=nginx state=installed update_cache=true
 ```
 7)ansible-playbook -s nginx.yml
+
+8)ansible configuration file
+```
+* ANSIBLE_CONFIG (an environment variable)
+* ansible.cfg (in the current directory)
+* .ansible.cfg (in the home directory)
+* /etc/ansible/ansible.cfg
+```
