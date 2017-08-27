@@ -4,11 +4,12 @@ sudo apt-get update;
 sudo apt-get install -y ansible;
 
 2. inventory file
+`
 cat <<EOF > /etc/ansible/hosts
 [web]
 192.168.56.102
 EOF
-
+`
 3. genkey and copy key
 ssh-copy-id -i ~/.ssh/id_rsa.pub hongqi@192.168.56.102
 
