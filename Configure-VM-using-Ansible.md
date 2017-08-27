@@ -19,11 +19,12 @@ ansible web -m ping
 5. sudo ansible web -s -m shell -a 'apt-get install nginx'
 
 6. playbook
-`
+```
+cat <<EOF > nginx.yml
   ---
 - hosts: local
   tasks:
    - name: Install Nginx
      apt: pkg=nginx state=installed update_cache=true
-`
+```
 7)ansible-playbook -s nginx.yml
