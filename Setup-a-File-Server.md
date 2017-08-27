@@ -12,4 +12,21 @@ File server is a good way to shared file to other. One can download a file use w
 4. put file test.txt into directory mydir and then
    view: http://localhost:80/mydir
    download wget http://localhost:80/mydir/text.txt
-5. nginx config file path
+PS. nginx config file path
+0) cofigure path
+   main config file:  /etc/nginx/ngin.conf
+   http {
+        ........
+        include /etc/nginx/conf.d/*.conf;
+        include /etc/nginx/sites-enabled/default
+        }
+    subconfig file: /etc/nginx/sites-enabled/default
+    server {
+       listen 8000 default_server;
+        listen [::]:8000 default_server ipv6only=on;
+
+        root /usr/share/nginx/html;
+        index index.html index.htm;
+        autoindex on;
+        ......
+   }
