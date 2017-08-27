@@ -1,23 +1,23 @@
-1)installaton
+1. installaton
 sudo apt-add-repository -y ppa:ansible/ansible;
 sudo apt-get update;
 sudo apt-get install -y ansible;
 
-2)inventory file
+2. inventory file
 cat <<EOF > /etc/ansible/hosts
 [web]
 192.168.56.102
 EOF
 
-3)genkey and copy key
+3. genkey and copy key
 ssh-copy-id -i ~/.ssh/id_rsa.pub hongqi@192.168.56.102
 
-4)check works
+4. check works
 ansible web -m ping
 
-5)sudo ansible web -s -m shell -a 'apt-get install nginx'
+5. sudo ansible web -s -m shell -a 'apt-get install nginx'
 
-6)playbook
+6. playbook
 cat <<EOF > ngnix.yml
   ---
 - hosts: local
