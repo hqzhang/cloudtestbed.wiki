@@ -33,6 +33,7 @@
       click save.
    6. click build now
    7. click build number and then click console output:
+
 Started by user hongqi
 Building in workspace /var/lib/jenkins/workspace/jentest
  > git rev-parse --is-inside-work-tree # timeout=10
