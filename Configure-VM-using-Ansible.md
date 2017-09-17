@@ -41,8 +41,8 @@ cat <<EOF > nginx.yml
 9) for /ect/ansible/ansible.cfg
  for log and ssh check
 ```
+[defaults]
  log_path = /tmp/ansible.log
  #host_key_checking = False
-[defaults]
  inventory = /etc/ansible/hosts
 ```
