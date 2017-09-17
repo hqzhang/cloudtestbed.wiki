@@ -44,5 +44,6 @@ ovftool --name=${VM_NAME} \
     --X:guest:coreos.config.data.encoding=base64 \
     ${OVA_FILENAME} \
     vi://${ESXI_USER}:${ESXI_PW}@${ESXI_HOST}
+5. login as coreos/coreos
 
   
