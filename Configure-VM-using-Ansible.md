@@ -43,4 +43,6 @@ cat <<EOF > nginx.yml
 ```
  log_path = /tmp/ansible.log
  #host_key_checking = False
+[defaults]
+ inventory = /etc/ansible/hosts
 ```
