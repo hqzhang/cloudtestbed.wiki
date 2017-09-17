@@ -5,6 +5,7 @@ File server is a good way to shared file to other. One can download a file use w
 
 2. For apache2, create directory for files
    mkdir /var/www/html/mydir/
+   notice: apache2 config file tuple below: DocumentRoot /var/www/html
 
 3. For nginx, create directory for files
    mkdir /usr/share/nginx/html/mydir/
