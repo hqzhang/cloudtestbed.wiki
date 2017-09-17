@@ -8,12 +8,13 @@ File server is a good way to shared file to other. One can download a file use w
 
 3. For nginx, create directory for files
    mkdir /usr/share/nginx/html/mydir/
+   notice:root /usr/share/nginx/html in ngnix config file below.
 
 4. put file test.txt into directory mydir and then
    view: http://localhost:80/mydir
    download wget http://localhost:80/mydir/text.txt
 
-5. nginx config file
+5. set nginx config file
 ```
    1) main config file:  /etc/nginx/ngin.conf
    http {
@@ -32,3 +33,20 @@ File server is a good way to shared file to other. One can download a file use w
         ......
    }
 ```
+6. apache2 config file
+  ```
+   1) main config file: /etc/apache2/apache2.conf
+     IncludeOptional conf-enabled/*.conf
+     # Include the virtual host configurations:
+     IncludeOptional sites-enabled/*.conf
+   2) include file: /etc/apache2/site-enableed/000-default.conf
+   <VirtualHost *:80>
+        ServerAdmin webmaster@localhost
+        DocumentRoot /var/www/html
+        ErrorLog ${APACHE_LOG_DIR}/error.log
+        CustomLog ${APACHE_LOG_DIR}/access.log combined
+   </VirtualHost>
+```
+
+
+
