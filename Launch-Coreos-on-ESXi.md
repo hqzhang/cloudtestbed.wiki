@@ -1,6 +1,7 @@
 1. download images ova
  curl -LO https://stable.release.core-os.net/amd64-usr/current/coreos_production_vmware_ova.ova
 2. prepare ignite config file
+```
   cat <<EOF > ingnite-config.json
 {
    "ignition": { "version": "2.0.0" },
@@ -19,6 +20,7 @@
 	     }
 }
 EOF
+```
 3. install ovatool
    download ovatool:wget https://my.vmware.com/group/vmware/details?downloadGroup=OVFTOOL420&productId=491#
    sudo /bin/sh VMware-ovftool-4.2.0-5965791-lin.x86_64.bundle
