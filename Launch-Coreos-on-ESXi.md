@@ -10,7 +10,7 @@
 		"name": "coreos",
 		"create": {
 			"uid": 1000,
-			"homeDir": "/home/mfusion",
+			"homeDir": "/home/hongqi",
 			"groups": [ "sudo", "docker"],
 			"shell": "/bin/bash" 
 			},
