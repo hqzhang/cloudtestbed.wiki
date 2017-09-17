@@ -1,39 +1,40 @@
 1. Create github project
-   1. sign up github if you donot have.
-   2. click new repository: mycloudtest
-   3. select public and initial readme and then click create repository
+   1) sign up github if you donot have.
+   2) click new repository: mycloudtest
+   3) select public and initial readme and then click create repository
 2. Clone project at local
-   4. click clone or download and copy url 
-   5. from ubuntu machine git clone https://github.com/hqzhang/mycloudtest.git
-   6. vim main.c and input
+   1) click clone or download and copy url 
+   2) from ubuntu machine git clone https://github.com/hqzhang/mycloudtest.git
+   3) vim main.c and input
       #include<stdio.h>
       main(){
            printf("Hello World!\n");
       }
-   7. vim makefile
+   4) vim makefile
      all:
          gcc -o test main.c
-   8.make 
-   9../test
+   5) make 
+   6) run it
+    ../test
     Hello World!
 3. Push code into remote repository.
-       git add main.c
-       git add makefile
-       git commit -m "just for test"
-       git push origin master
+    1)   git add main.c
+    2)   git add makefile
+    3)   git commit -m "just for test"
+    4)   git push origin master
 4. Use Jenkins run automatically.
-   1. install jenkins
-   2. click New item: jentest and select Freestyle project
-   3. click jentest and click config
-   4. in Source Code Management: select git and then https://github.com/hqzhang/mycloudtest.git
+   1) install jenkins
+   2) click New item: jentest and select Freestyle project
+   3) click jentest and click config
+   4) in Source Code Management: select git and then https://github.com/hqzhang/mycloudtest.git
        add the github account and passwd.
-   5. in Build: add buid step: execute shell:
+   5) in Build: add buid step: execute shell:
       make
       ./test 
       click save.
-   6. click build now
-   7. click build number and then click console output:
-
+   6) click build now
+   7) click build number and then click console output:
+```
 Started by user hongqi
 Building in workspace /var/lib/jenkins/workspace/jentest
  > git rev-parse --is-inside-work-tree # timeout=10
@@ -59,3 +60,4 @@ gcc -otest main.c
 Hello World!
 Build step 'Execute shell' marked build as failure
 Finished: SUCESS
+```
