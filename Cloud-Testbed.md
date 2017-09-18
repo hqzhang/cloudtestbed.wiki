@@ -11,7 +11,7 @@ This wiki will demo cloud related coding and tools shown as followings:
 * [Configure VM using Ansible](https://github.com/hqzhang/cloudtestbed/wiki/Configure-VM-using-Ansible)
 * [Setup ETCD Cluster](https://github.com/hqzhang/cloudtestbed/wiki/Setup-ETCD-Cluster)
 * [Setup Jenkins](https://github.com/hqzhang/cloudtestbed/wiki/Setup-Jenkins)
-* [Github Pull Request](https://github.com/hqzhang/cloudtestbed/wiki/Github Pull Request)
+* [Github Pull Request](https://github.com/hqzhang/cloudtestbed/wiki/Github-Pull-Request)
 * [Python Coding](https://github.com/hqzhang/cloudtestbed/wiki/Python-Coding)
 * [Golang Coding](https://github.com/hqzhang/cloudtestbed/wiki/Golang-Coding)
 * [C Coding](https://github.com/hqzhang/cloudtestbed/wiki/C-Coding)
