@@ -65,18 +65,15 @@ module "vpc" {
   long_name = "${var.long_name}"
   region = "${var.region}"
 }
-
 module "ssh-key" {
   source ="./terraform/aws/ssh"
   short_name = "${var.short_name}"
 }
-
 module "security-groups" {
   source = "./terraform/aws/security_groups"
   short_name = "${var.short_name}"
   vpc_id = "${module.vpc.vpc_id}"
 }
-
 module "iam-profiles" {
   source = "./terraform/aws/iam"
   short_name = "${var.short_name}"
@@ -96,8 +93,6 @@ resource "aws_instance" "control_node" {
     volume_size = "${var.ebs_volume_size}"
     volume_type = "${var.ebs_volume_type}"
   }
-
-
   tags {
     Name = "${var.short_name}-${var.role}-${format(var.count_format, count.index+1)}"
     sshUser = "${var.ssh_username}"
