@@ -1,4 +1,5 @@
-1)login AWS account (setup an AWS account if not)
+1. login AWS account (setup an AWS account if not)
+```
   https://aws.amazon.com/console/
   click users,  add user and create aws_access_key_id and aws_secret_access_key
   cat <<EOF > ~/.aws/credentials
@@ -6,9 +7,10 @@
 aws_access_key_id = XXXXXXXXXXXX
 aws_secret_access_key = YYYYYYYYYYYYYYYYYYYYYYYYYYYYY
 EOF
-
-2)Install Terraform
+```
+2. Install Terraform:
   brew install terraform
+3)create a terrafile: aws.tf
 ```
 variable "amis" {
   default = {
@@ -112,15 +114,18 @@ module "route53" {
   kubeworker_count = "${var.kubeworker_count}"
 }
 ```
-3)create a terrafile
-  
-4)terraform get 
+
+4. launch VM in AWS
+```
+  terraform get 
   terraform plan
   terraform apply
-5)clean
-  terraform destroy
+```
+5. clean up vms
+```
+terraform destroy
+```
 Deploy a single server
 Deploy a single web server
 Deploy a cluster of web servers
 Deploy a load balancer
-Clean up
