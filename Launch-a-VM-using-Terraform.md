@@ -10,8 +10,10 @@ EOF
 ```
 2. Install Terraform:
 ```
+ 1. download zip file
  wget -LO https://releases.hashicorp.com/terraform/0.10.5/terraform_0.10.5_linux_amd64.zip?_ga=2.150504254.982879745.1505693103-1654937707.1505693103
- unzip and cp binary terraform into /usr/local/bin
+ 2. unzip and install
+ cp terraform /usr/local/bin
  in Mac brew install terraform
 ```
 3)create a terrafile: aws.tf
