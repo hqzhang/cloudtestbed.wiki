@@ -53,14 +53,14 @@ cat <<EOF > roles/ngnix/handlers/main.yml
 7. use ansible-playbook to install
   ansible-playbook -s nginx.yml
 
-PS. ansible configuration file
+8. ansible configuration file
 ```
 * ANSIBLE_CONFIG (an environment variable)
 * ansible.cfg (in the current directory)
 * .ansible.cfg (in the home directory)
 * /etc/ansible/ansible.cfg
 ```
-9) for /ect/ansible/ansible.cfg
+9. ansible config file: /ect/ansible/ansible.cfg
  for log and ssh check
 ```
 [defaults]
