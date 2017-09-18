@@ -1,4 +1,5 @@
 1. install Virtualbox
+```
   Ubuntu: sudo apt install virtualbox
   Step 1: Add VirtualBox repo link in apt source list 
     echo "deb http://download.virtualbox.org/virtualbox/debian trusty contrib" >> /etc/apt/sources.list
@@ -9,7 +10,7 @@
   Step 4 : Now install VirtualBox 4.3.10
     sudo apt-get update
     sudo apt-get install virtualbox-4.3
-
+```
 2. download CoreOS image iso:
    wget -LO https://stable.release.core-os.net/amd64-usr/current/coreos_production_iso_image.iso
 3. open VirtualBox and launch iso
