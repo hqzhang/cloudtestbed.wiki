@@ -27,7 +27,24 @@ cat <<EOF > nginx.yml
   tasks:
    - name: Install Nginx
      apt: pkg=nginx state=installed update_cache=true
+EOF
+For multiple tier
+cat <<EOF > nginx.yml
+---
+- hosts: weblocal
+  sudo: yes
+  roles:
+    - role: ngnix
+EOF
+cat <<EOF > roles/ngnix/tasks/main.yml
+---
+- name: Installs nginx web server
+  apt: pkg=nginx state=installed update_cache=true
+  notify:
+    - start nginx
+
 ```
+
 7) use ansible-playbook to install
   ansible-playbook -s nginx.yml
 
