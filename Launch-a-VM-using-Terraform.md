@@ -1,4 +1,5 @@
-1. login AWS account (setup an AWS account if not)
+
+0. login AWS account (setup an AWS account if not)
 ```
   https://aws.amazon.com/console/
   click users,  add user and create aws_access_key_id and aws_secret_access_key
@@ -7,6 +8,22 @@
 aws_access_key_id = XXXXXXXXXXXX
 aws_secret_access_key = YYYYYYYYYYYYYYYYYYYYYYYYYYYYY
 EOF
+```
+1. Install AWS CLI
+```
+pip install awscli --upgrade --user
+0) list all regions/instances
+aws ec2 describe-instances
+aws ec2 describe-regions --output table
+
+1)aws configure
+AWS Access Key ID [None]: AKIAIOSFODNN7EXAMPLE
+AWS Secret Access Key [None]: wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
+Default region name [None]: us-west-2
+Default output format [None]: json
+2) launch instance
+aws ec2 run-instances --image-id ami-6e1a0117 --security-group-ids sg-b018ced5 --count 1 --instance-type t2.micro --key-name devenv-key --query 'Instances[0].InstanceId'
+"i-0787e4282810ef9cf"
 ```
 2. Install Terraform:
 ```
