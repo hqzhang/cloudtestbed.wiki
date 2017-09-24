@@ -14,7 +14,11 @@ EOF
 pip install awscli --upgrade --user
 0) list all regions/instances
 aws ec2 describe-instances
+aws ec2 describe-images
 aws ec2 describe-regions --output table
+aws ec2 describe-key-pairs
+ "KeyName": ["aws01","HQwestkey"]     
+aws ec2 describe-security-groups
 
 1)aws configure
 AWS Access Key ID [None]: AKIAIOSFODNN7EXAMPLE
