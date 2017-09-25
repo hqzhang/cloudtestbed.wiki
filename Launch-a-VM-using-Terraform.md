@@ -19,7 +19,8 @@ aws ec2 describe-regions --output table
 aws ec2 describe-key-pairs
  "KeyName": ["aws01","HQwestkey"]     
 aws ec2 describe-security-groups
-
+aws iam list-instance-profiles
+aws iam list-roles
 1)aws configure
 AWS Access Key ID [None]: AKIAIOSFODNN7EXAMPLE
 AWS Secret Access Key [None]: wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
