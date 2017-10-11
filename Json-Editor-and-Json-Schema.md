@@ -45,14 +45,14 @@ def jsonEditorOptions = Boon.fromJson(/{
                     "properties":{
                         "channel":{ "type": "string","propertyOrder" : 1},
                         "confirm": { "type": "boolean" },
-                        "manager":{
-                             "title":${Images[0]},
+                        "entity0":{
+                             "title":"givename",
                              "type": "object",
                                 "format":"grid", "options": {"layout": "grid"},
                               "properties": {
                                      "name0": { "type": "string",  "propertyOrder" : 1  },
                                      "mofify0": { "type": "boolean",  "propertyOrder" : 2 },
-                                     "verision0": { "type": "string", "enum":${dropdown[0]},  "propertyOrder" : 3     },
+                                     "sex": { "type": "string", "enum":[male","female"]},  "propertyOrder" : 3     },
                                }
                     }
            }
