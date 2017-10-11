@@ -12,9 +12,9 @@ B = "key":{A}
                  "type":"object", 
                  "properties":{} 
            }}        
- layout:
+layout:
 "type":"array",
-"format":"tabs"/"table"
+"format":"tabs"/"table"/ "select",/"checkbox"
 
 "type":"object",
 "propertyOrder" : 1,
@@ -50,9 +50,10 @@ def jsonEditorOptions = Boon.fromJson(/{
                              "type": "object",
                                 "format":"grid", "options": {"layout": "grid"},
                               "properties": {
-                                     "name0": { "type": "string",  "propertyOrder" : 1  },
-                                     "mofify0": { "type": "boolean",  "propertyOrder" : 2 },
-                                     "sex": { "type": "string", "enum":[male","female"]},  "propertyOrder" : 3     },
+                                     "name": { "type": "string",  "propertyOrder" : 1  },
+                                     "age": {  "type": "integer",  "propertyOrder" : 2 },
+                                     "sex": {  "type": "string", "enum":[male","female"]},  "propertyOrder" : 3     },
+                                     "confirm": {  "type": "boolean",  "propertyOrder" : 4 },
                                }
                     }
            }
@@ -61,13 +62,13 @@ def jsonEditorOptions = Boon.fromJson(/{
         startval:[ {
             "channel":"myalpha",
             "confirm": false,
-            "manager":{   
-                     "name0" :${alNames[0]},  "mofify0" :false, "verision0":"hq"
+            "entity0":{   
+                     "name" :"John",  "age" :26, "sex":"male","confirm":true
                      }
         },{
             "channel":"mystale",
             "manager":{
-                    "name0" :${alNames[0]},  "mofify0" :false, "verision0":"hq",
+                    "name" :"Susan",  "age" :38, "sex":"female","confirm":true
               }
         }]
 }/);
