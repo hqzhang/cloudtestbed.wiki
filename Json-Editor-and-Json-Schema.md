@@ -1,4 +1,6 @@
+
 # How to translate json to schema
+
 ```
 {   }  =  {"type":"object", "properties":{}    }
 [   ]  =  {"type":"array","items":{ }         }
