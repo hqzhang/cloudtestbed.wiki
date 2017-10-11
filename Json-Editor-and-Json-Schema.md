@@ -3,6 +3,7 @@
 
 ```
 json data map to schema
+There are three large types in schema: array,  object, specified (string,number,boolean ...)
 A = "key":"value"
 B = "key":{A}
 { A,B  }  =>  {"type":"object", "properties":{A, B }    }
@@ -21,20 +22,29 @@ layout:
 "format":"grid", 
 "options": {"layout": "grid","grid_columns":3},
 ```
+#Json Editor
+ options can be use in global and specified item
+        theme: "bootstrap3",       //CSS Integration
+        iconlib:"fontawesome4",
+        schema: [{}]            //structure
+        startval:[{}]           //instance
+        show_errors:"always"
+ "options":{  theme: "bootstrap3"  }
 #how to load Json
 ```
 def jsonEditorOptions = Boon.fromJson(/{
-        disable_edit_json: true,
-        disable_properties: true,
+        disable_edit_json: true,     //button for edit json
+        disable_properties: true,    //button for properties
         no_additional_properties: true,
-        disable_collapse: true,
-        disable_array_add: true,
-        disable_array_delete: true,
-        disable_array_reorder: true,
-        grid_columns:1,
-        theme: "bootstrap3",
+        disable_collapse: true,       //button for collapse
+        disable_array_add: true,      //button for add more tuple
+        disable_array_delete: true,   //button for delete tuple
+        disable_array_reorder: true,  //button for adjust tuple
+        grid_columns:3,
+        show_errors:"always"          //for debug
+        theme: "bootstrap3",          ////CSS Integration
         iconlib:"fontawesome4",
-        schema: {
+        schema: {                      //json schema
             "title": "media fusion test",
              "type": "array",
              "format":"tabs",
