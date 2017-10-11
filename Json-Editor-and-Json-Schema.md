@@ -1,15 +1,17 @@
 
-# How to translate json to schema
+# How to describe json data use schema
 
 ```
-{   }  =  {"type":"object", "properties":{}    }
-[   ]  =  {"type":"array","items":{ }         }
+json data map to schema
+A = "key":"value"
+B = "key":{A}
+{ A,B  }  =>  {"type":"object", "properties":{A, B }    }
+[ {A,B},{A,B } ]  =>  {"type":"array","items":{ "type":"object","properties":{A, B}}         }
 [{   }]  = {{"type":"array", 
              "items":{ 
                  "type":"object", 
                  "properties":{} 
-                }        
-           }
+           }}        
  layout:
 "type":"array",
 "format":"tabs"/"table"
