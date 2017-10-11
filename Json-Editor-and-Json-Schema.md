@@ -77,7 +77,7 @@ def jsonEditorOptions = Boon.fromJson(/{
                      }
         },{
             "channel":"mystale",
-            "manager":{
+            "entity0":{
                     "name" :"Susan",  "age" :38, "sex":"female","confirm":true
               }
         }]
