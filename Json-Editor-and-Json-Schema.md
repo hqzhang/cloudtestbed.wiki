@@ -1,4 +1,5 @@
 # How to translate json to schema
+```
 {   }  =  {"type":"object", "properties":{}    }
 [   ]  =  {"type":"array","items":{ }         }
 [{   }]  = {{"type":"array", 
@@ -15,8 +16,9 @@
 "propertyOrder" : 1,
 "format":"grid", 
 "options": {"layout": "grid","grid_columns":3},
-
+```
 #how to load Json
+```
 def jsonEditorOptions = Boon.fromJson(/{
         disable_edit_json: true,
         disable_properties: true,
@@ -65,3 +67,4 @@ def jsonEditorOptions = Boon.fromJson(/{
               }
         }]
 }/);
+```
