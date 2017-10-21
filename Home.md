@@ -27,9 +27,8 @@ This wiki will demo cloud related coding and tools shown as followings:
 ===Database Access===
 * [SQL vs NonSQL](https://github.com/hqzhang/cloudtestbed/wiki/Json-Editor
 * [Setup ETCD Cluster](https://github.com/hqzhang/cloudtestbed/wiki/Setup-ETCD-Cluster)
-* [MongDB usage](https://github.com/hqzhang/cloudtestbed/wiki/Json-Editor
-* [MySQL usage](https://github.com/hqzhang/cloudtestbed/wiki/Json-Editor
-
+* [MongDB usage](https://github.com/hqzhang/cloudtestbed/wiki/MongDB-usage)
+* [MySQL usage](https://github.com/hqzhang/cloudtestbed/wiki/MySQL-usage)
 ===Android Programming===
 * [Android Coding](https://github.com/hqzhang/cloudtestbed/wiki/Android-Coding)
 * [Android SDK vs NDK](https://github.com/hqzhang/cloudtestbed/wiki/Android-SDK-vs-NDK)
@@ -42,7 +41,7 @@ This wiki will demo cloud related coding and tools shown as followings:
 * [Jenkins Usage](https://github.com/hqzhang/cloudtestbed/wiki/Jenkins-Usage)
 * [Github Pull Request](https://github.com/hqzhang/cloudtestbed/wiki/Github-Pull-Request)
 * [Setup Jenkins](https://github.com/hqzhang/cloudtestbed/wiki/Setup-Jenkins)
-* [TCP/IP and Applications](https://github.com/hqzhang/cloudtestbed/wiki/TCP/IP and Applications)
+* [TCP/IP and Applications](https://github.com/hqzhang/cloudtestbed/wiki/TCP/IP-and-Applications)
 * [Git vs Github Usage](https://github.com/hqzhang/cloudtestbed/wiki/Git-vs-Github-Usage)
 * [Linux Commands Usage](https://github.com/hqzhang/cloudtestbed/wiki/Linux-Commands-Usage)
 
