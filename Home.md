@@ -17,32 +17,35 @@ This wiki will demo cloud related coding and tools shown as followings:
 * [Launch CoreOS on VirtualBox](https://github.com/hqzhang/cloudtestbed/wiki/Launch-CoreOS-on-VirtualBox)
 
 ===Web Programming===
-* Web Server vs App Server
-* REST API client and Server
-* Tomcat vs Apach server
-* Eclips Usage
-* [Json Editor and Json Schema](https://github.com/hqzhang/cloudtestbed/wiki/Json-Editor-and-Json-Schema
+* [Web Server vs App Server](https://github.com/hqzhang/cloudtestbed/wiki/Web Server-vs-App-Server)
+* [REST API client and Server](https://github.com/hqzhang/cloudtestbed/wiki/REST-API-client-and-Server)
+* [Tomcat vs Apach server](https://github.com/hqzhang/cloudtestbed/wiki/Tomcat-vs-Apach-server)
+* [Eclips Usage](https://github.com/hqzhang/cloudtestbed/wiki/Eclips-Usage)
+* [Json Editor and Json Schema](https://github.com/hqzhang/cloudtestbed/wiki/Json-Editor-and-Json-Schema)
 * [Setup a File Server](https://github.com/hqzhang/cloudtestbed/wiki/Setup-a-File-Server)
 
 ===Database Access===
-* SQL vs NonSQL
+* [SQL vs NonSQL](https://github.com/hqzhang/cloudtestbed/wiki/Json-Editor
 * [Setup ETCD Cluster](https://github.com/hqzhang/cloudtestbed/wiki/Setup-ETCD-Cluster)
-* MongDB usage
-* MySQL usage
+* [MongDB usage](https://github.com/hqzhang/cloudtestbed/wiki/Json-Editor
+* [MySQL usage](https://github.com/hqzhang/cloudtestbed/wiki/Json-Editor
+
 ===Android Programming===
 * [Android Coding](https://github.com/hqzhang/cloudtestbed/wiki/Android-Coding)
-* Android SDK vs NDK
-* Android JNI
-* library create and application
-* Async Task vs Services
+* [Android SDK vs NDK](https://github.com/hqzhang/cloudtestbed/wiki/Android-SDK-vs-NDK)
+* [Android JNI](https://github.com/hqzhang/cloudtestbed/wiki/Android-JNI)
+* [library create and application](https://github.com/hqzhang/cloudtestbed/wiki/library-create-and-application)
+* [Async Task vs Services](https://github.com/hqzhang/cloudtestbed/wiki/Async-Task-vs-Services)
+
 ===Devops===
 * [Git Commands](https://github.com/hqzhang/cloudtestbed/wiki/Git-Commands)
-* [Jenkins Usage](https://github.com/hqzhang/cloudtestbed/wiki/Jenkins-Usage
+* [Jenkins Usage](https://github.com/hqzhang/cloudtestbed/wiki/Jenkins-Usage)
 * [Github Pull Request](https://github.com/hqzhang/cloudtestbed/wiki/Github-Pull-Request)
 * [Setup Jenkins](https://github.com/hqzhang/cloudtestbed/wiki/Setup-Jenkins)
-* TCP/IP and Applications
-* Git vs Github Usage
-* Linux Commands Usage
+* [TCP/IP and Applications](https://github.com/hqzhang/cloudtestbed/wiki/TCP/IP and Applications)
+* [Git vs Github Usage](https://github.com/hqzhang/cloudtestbed/wiki/Git-vs-Github-Usage)
+* [Linux Commands Usage](https://github.com/hqzhang/cloudtestbed/wiki/Linux-Commands-Usage)
+
 ===Programming===
 * [Setup Development Environment](https://github.com/hqzhang/cloudtestbed/wiki/Setup-Development-Environment)
 * [Python Coding](https://github.com/hqzhang/cloudtestbed/wiki/Python-Coding)
@@ -52,7 +55,7 @@ This wiki will demo cloud related coding and tools shown as followings:
 * [Java Coding](https://github.com/hqzhang/cloudtestbed/wiki/Java-Coding)
 * [C++ Coding](https://github.com/hqzhang/cloudtestbed/wiki/C++-Coding)
 * [Makefile](https://github.com/hqzhang/cloudtestbed/wiki/Makefile)
-> uiit
+
 
 [[https://github.com/hqzhang/cloudtestbed/blob/master/images/cloud.jpg|alt=octocat]]
 [[https://github.com/hqzhang/cloudtestbed/blob/master/images/Tree.png|alt=octocat]]
