@@ -22,26 +22,26 @@ This wiki will demo cloud related coding and tools shown as followings:
 4) Eclips Usage
 * [Json Editor and Json Schema](https://github.com/hqzhang/cloudtestbed/wiki/Json-Editor-and-Json-Schema
 * [Setup a File Server](https://github.com/hqzhang/cloudtestbed/wiki/Setup-a-File-Server)
-###1. Database Access
-1) SQL vs NonSQL
+===Database Access===
+* SQL vs NonSQL
 * [Setup ETCD Cluster](https://github.com/hqzhang/cloudtestbed/wiki/Setup-ETCD-Cluster)
-3) MongDB usage
-4) MySQL usage
-####3. Android Programming
+* MongDB usage
+* MySQL usage
+===Android Programming===
 * [Android Coding](https://github.com/hqzhang/cloudtestbed/wiki/Android-Coding)
-1) Android SDK vs NDK
-2) Android JNI
-3) library create and application
-4) Async Task vs Services
-####5. Devops
+* Android SDK vs NDK
+* Android JNI
+* library create and application
+* Async Task vs Services
+===Devops===
 * [Git Commands](https://github.com/hqzhang/cloudtestbed/wiki/Git-Commands)
 * [Jenkins Usage](https://github.com/hqzhang/cloudtestbed/wiki/Jenkins-Usage
 * [Github Pull Request](https://github.com/hqzhang/cloudtestbed/wiki/Github-Pull-Request)
 * [Setup Jenkins](https://github.com/hqzhang/cloudtestbed/wiki/Setup-Jenkins)
-2) TCP/IP and Applications
-3) Git vs Github Usage
-4) Linux Commands Usage
-######Programming
+* TCP/IP and Applications
+* Git vs Github Usage
+* Linux Commands Usage
+===Programming===
 * [Setup Development Environment](https://github.com/hqzhang/cloudtestbed/wiki/Setup-Development-Environment)
 * [Python Coding](https://github.com/hqzhang/cloudtestbed/wiki/Python-Coding)
 * [Golang Coding](https://github.com/hqzhang/cloudtestbed/wiki/Golang-Coding)
@@ -51,4 +51,3 @@ This wiki will demo cloud related coding and tools shown as followings:
 * [C++ Coding](https://github.com/hqzhang/cloudtestbed/wiki/C++-Coding)
 * [Makefile](https://github.com/hqzhang/cloudtestbed/wiki/Makefile)
 
-"mytestbed" 54L, 2469C
