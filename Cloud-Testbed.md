@@ -4,8 +4,8 @@ This wiki will demo cloud related coding and tools shown as followings:
 
 == Quick Links ==
 * [Setup Development Environment](https://github.com/hqzhang/cloudtestbed/wiki/Setup-Development-Environment)
-* [Launch CoreOS on VirtualBox](https://github.com/hqzhang/cloudtestbed/wiki/Launch-CoreOS-on-VirtualBox)
-* [Setup a File Server](https://github.com/hqzhang/cloudtestbed/wiki/Setup-a-File-Server)
+** [Launch CoreOS on VirtualBox](https://github.com/hqzhang/cloudtestbed/wiki/Launch-CoreOS-on-VirtualBox)
+*** [Setup a File Server](https://github.com/hqzhang/cloudtestbed/wiki/Setup-a-File-Server)
 * [Launch CoreOS on EXSi](https://github.com/hqzhang/cloudtestbed/wiki/Launch-Coreos-on-ESXi)
 * [Launch VM using Terraform](https://github.com/hqzhang/cloudtestbed/wiki/Launch-a-VM-using-Terraform)
 * [Configure VM using Ansible](https://github.com/hqzhang/cloudtestbed/wiki/Configure-VM-using-Ansible)
