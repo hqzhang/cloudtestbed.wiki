@@ -3,13 +3,13 @@ Welcome to the cloudtestbed wiki!
 This wiki will demo cloud related coding and tools shown as followings:
 
 == Quick Links ==
-###Cloud Programming###
-1)  KVM vs VirtualBox
-2)  Kubernetes vs Networking
-3) VMWare vs EXSi
-5) Docker Container
-6) Openstack Usage
-7) AWS Usage
+===Cloud Programming===
+*  KVM vs VirtualBox
+* Kubernetes vs Networking
+* VMWare vs EXSi
+* Docker Container
+* Openstack Usage
+* AWS Usage
 * [Gemu vs KVM](https://github.com/hqzhang/cloudtestbed/wiki/Gemu-vs-KVM)
 * [Configure VM using Ansible](https://github.com/hqzhang/cloudtestbed/wiki/Configure-VM-using-Ansible)
 * [Launch VM using Terraform](https://github.com/hqzhang/cloudtestbed/wiki/Launch-a-VM-using-Terraform)
