@@ -16,3 +16,5 @@ $(SUBDIRS):
         $(MAKE) -C $@
 .PHONY: all $(SUBDIRS)
 ```
+3. makefie for anyproject
+[makefile](https://github.com/hqzhang/cloudtestbed/tree/master/cmake)
