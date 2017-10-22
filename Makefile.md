@@ -16,5 +16,9 @@ $(SUBDIRS):
         $(MAKE) -C $@
 .PHONY: all $(SUBDIRS)
 ```
-3. makefie for anyproject
-[makefile](https://github.com/hqzhang/cloudtestbed/tree/master/cmake)
+3. universal makefile
+
+[universal makefile](https://github.com/hqzhang/cloudtestbed/tree/master/makefile/cmake)
+4. makefile advanced
+
+[advanced makefile](https://github.com/hqzhang/cloudtestbed/tree/master/makefile/mkdemo)
