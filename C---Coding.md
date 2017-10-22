@@ -1,6 +1,7 @@
 <html>
 <head>
-   <title>C/C++ | Lingfa Yang</title>
+   <title>C/C++ | Lingfa Yang
+   </title>
 </head>
 
 <body bgcolor="#D2E4FC">
