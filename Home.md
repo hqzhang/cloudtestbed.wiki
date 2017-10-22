@@ -6,7 +6,7 @@ This wiki will demo cloud related coding and tools shown as followings:
 * [Docker Container](https://github.com/hqzhang/cloudtestbed/wiki/Docker-Container)
 * [KVM-vs-VirtualBox](https://github.com/hqzhang/cloudtestbed/wiki/KVM-vs-VirtualBox)
 * [Kubernetes vs Networking](https://github.com/hqzhang/cloudtestbed/wiki/Kubernetes-vs-Networking)
-* [VMWare vs EXSi](https://github.com/hqzhang/cloudtestbed/wiki/VMWare vs EXSix)
+* [VMWare vs EXSi](https://github.com/hqzhang/cloudtestbed/wiki/VMWare-vs-EXSix)
 * [Openstack Usage](https://github.com/hqzhang/cloudtestbed/wiki/Openstack-Usage)
 * [AWS Usage](https://github.com/hqzhang/cloudtestbed/wiki/AWS-Usage)
 * [Gemu vs KVM](https://github.com/hqzhang/cloudtestbed/wiki/Gemu-vs-KVM)
