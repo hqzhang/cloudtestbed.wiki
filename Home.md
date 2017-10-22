@@ -16,7 +16,7 @@ This wiki will demo cloud related coding and tools shown as followings:
 * [Launch CoreOS on VirtualBox](https://github.com/hqzhang/cloudtestbed/wiki/Launch-CoreOS-on-VirtualBox)
 
 ===Web Programming===
-* [Web Server vs App Server](https://github.com/hqzhang/cloudtestbed/wiki/Web Server-vs-App-Server)
+* [Web Server vs App Server](https://github.com/hqzhang/cloudtestbed/wiki/Web-Server-vs-App-Server)
 * [REST API client and Server](https://github.com/hqzhang/cloudtestbed/wiki/REST-API-client-and-Server)
 * [Tomcat vs Apach server](https://github.com/hqzhang/cloudtestbed/wiki/Tomcat-vs-Apach-server)
 * [Eclips Usage](https://github.com/hqzhang/cloudtestbed/wiki/Eclips-Usage)
