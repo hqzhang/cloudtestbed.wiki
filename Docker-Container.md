@@ -2,7 +2,7 @@ Before I use virtual machine to delivery our applications and development enviro
 Right now I can use lightweight virtual machine: docker container to do the same things.
 
 1. Install Docker
-
+```
   apt-get install apt-transport-https ca-certificates
   apt-key adv \
                 --keyserver hkp://ha.pool.sks-keyservers.net:80 \
@@ -12,8 +12,9 @@ Right now I can use lightweight virtual machine: docker container to do the same
   apt-get install -y linux-image-extra-$(uname -r) linux-image-extra-virtual
   apt-get install -y docker-engine=1.10.3-0~trusty
   usermod -a -G docker vagrant
-
+```
 2. Docker command
+```
    1) docker run -it --name "mycontainer" ubuntu:latest   //run container as interactive
    2) docker run -dt --name "mycontainer" ubuntu:latest   //run container as background
    3) docker exec -it containerId bash                    //run command inside container
@@ -21,8 +22,9 @@ Right now I can use lightweight virtual machine: docker container to do the same
    4) docker network create -d bridge my-bridge-network   //create a network
    5) docker build -t name:tag -f dockerfile              //create docker image
    6) docker volume create my-vol                           //create a docker volume
-3. How to create dockerfile
-
+```
+3. How to create image from dockerfile
+```
 cat <<EOF >> dockerfile
 FROM ubuntu:14.04
 MAINTAINER Hongqi Zhang <hongqi.zhang@huawei.com>
@@ -34,21 +36,22 @@ RUN chmod a+x /opt/bin/controller
 RUN chmod a+x /opt/bin/etcd
 RUN touch /var/log/controller.log
 EOF
+docker build -t controller -f dockerfile 
+```
 4. How to run binary
-
+```
   ./controller  -LogOutput /var/log/canal/controller.log -SelfStoreEndpoint ${IP}:4003  &
 
 4. Docker run
-
+```
 docker run --name controller -d -t \
           -v /etc/cni/net.d/:/etc/cni/net.d/           \
-          -v /etc/canal/template/:/etc/canal/template/  \
-          -v /etc/canal/AppChain/:/etc/canal/AppChain/  \
           controller \
           /opt/bin/canal-controller \
           -SelfStoreEndpoint ${IP}:4003 
+```
 5. Docker compose: 
-
+```
 cat <<EOF >> docker-compose.yml
 version: '2'
 services:
@@ -64,3 +67,4 @@ services:
       - /etc/cni/net.d/:/etc/cni/net.d/
 EOF
 docker-compose up  
+```
