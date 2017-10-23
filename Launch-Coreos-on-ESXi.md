@@ -1,4 +1,5 @@
 1. download images ova:
+
    curl -LO https://stable.release.core-os.net/amd64-usr/current/coreos_production_vmware_ova.ova
 2. prepare ignite config file
 ```
@@ -22,9 +23,11 @@
 EOF
 ```
 3. install ovatool
+
    download ovatool:wget https://my.vmware.com/group/vmware/details?downloadGroup=OVFTOOL420&productId=491#
    sudo /bin/sh VMware-ovftool-4.2.0-5965791-lin.x86_64.bundle
 4. launch ova
+```
 VM_NAME=myinstance
 vm_net="VM Network"
 IGNITE_FILE="ignite_config.json"
@@ -44,6 +47,7 @@ ovftool --name=${VM_NAME} \
     --X:guest:coreos.config.data.encoding=base64 \
     ${OVA_FILENAME} \
     vi://${ESXI_USER}:${ESXI_PW}@${ESXI_HOST}
+```
 5. login as coreos/coreos
 
   
