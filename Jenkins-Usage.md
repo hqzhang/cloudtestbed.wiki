@@ -1,0 +1,54 @@
+
+****************How to Install Jenkins***********
+
+Jenkins is a schedulor server for executing git or shell script.
+It is a center of continuous integration and continuous delivery for software development.
+
+1. install jenkins
+
+   sudo apt-get install java-1.8.0-openjdk 
+   wget -q -O - https://pkg.jenkins.io/debian/jenkins-ci.org.key | sudo apt-key add -
+   sudo sh -c 'echo deb http://pkg.jenkins.io/debian-stable binary/ > /etc/apt/sources.list.d/jenkins.list'
+   sudo apt-get update
+   sudo apt-get install jenkins
+
+2. config file /etc/init.d/jenkins
+
+   change default 8080 to any number.
+
+3. http://localhost:8080 
+
+   passwd: cat cat /var/lib/jenkins/secrets/initialAdminPassword
+   
+4. click button for install suguested plogins and then set a addmin user/passwd
+
+****************How to Use Jenkins***********
+
+1. setup a github account :https://github.com/
+   and create a repository in github.com
+
+2. New item button for create new project with freestyple.
+
+3. Set input data from other project
+
+   click This project is parameterized: and add the Run parameter,ie PARAMETER_NAME
+  PARAMETER_NAME=<jenkins_url>/job/<job_name>/<run_number>/
+  PARAMETER_NAME_JOBNAME=<job_name>
+  PARAMETER_NAME_NUMBER=<run_number>
+  PARAMETER_NAME_NAME=<display_name>
+  PARAMETER_NAME_RESULT=<run_result>
+  
+
+4. set input source tree from github
+
+   Source Code Management: git : https://github.com/hqzhang/Mytest.git
+   and credential by ssh key
+
+5. set build name and put command/shell script into (including compiling; running and testing)
+
+   Build: Execute Shell
+ 
+6. Set output data in section:
+
+  Post-build Actions: Archive artifacts
+
