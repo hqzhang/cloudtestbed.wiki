@@ -18,10 +18,10 @@ Right now I can use lightweight virtual machine: docker container to do the same
    1) docker run -it --name "mycontainer" ubuntu:latest   //run container as interactive
    2) docker run -dt --name "mycontainer" ubuntu:latest   //run container as background
    3) docker exec -it containerId bash                    //run command inside container
-   3) docker ps -a                                        //check running status                
-   4) docker network create -d bridge my-bridge-network   //create a network
-   5) docker build -t name:tag -f dockerfile              //create docker image
-   6) docker volume create my-vol                           //create a docker volume
+   4) docker ps -a                                        //check running status                
+   5) docker network create -d bridge my-bridge-network   //create a network
+   6) docker build -t name:tag -f dockerfile              //create docker image
+   7) docker volume create my-vol                           //create a docker volume
 ```
 3. How to create image from dockerfile
 ```
@@ -41,7 +41,7 @@ docker build -t controller -f dockerfile
 4. How to run binary
 ```
   ./controller  -LogOutput /var/log/canal/controller.log -SelfStoreEndpoint ${IP}:4003  &
-
+```
 4. Docker run
 ```
 docker run --name controller -d -t \
