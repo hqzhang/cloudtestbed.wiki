@@ -2,6 +2,7 @@ Before I use virtual machine to delivery our applications and development enviro
 Right now I can use lightweight virtual machine: docker container to do the same things.
 
 1. Install Docker
+
   apt-get install apt-transport-https ca-certificates
   apt-key adv \
                 --keyserver hkp://ha.pool.sks-keyservers.net:80 \
