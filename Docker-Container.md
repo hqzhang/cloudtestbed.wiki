@@ -21,8 +21,46 @@ Right now I can use lightweight virtual machine: docker container to do the same
    4) docker network create -d bridge my-bridge-network   //create a network
    5) docker build -t name:tag -f dockerfile              //create docker image
    6) docker volume create my-vol                           //create a docker volume
+3. How to create dockerfile
 
-3. How to run a binary
-   1) start a service/ use command line to run that
-   2) wrap binary into container image, and docker run it
-   3) use docker compose to run it
+cat <<EOF >> dockerfile
+FROM ubuntu:14.04
+MAINTAINER Hongqi Zhang <hongqi.zhang@huawei.com>
+RUN apt-get update 
+RUN ln -sf /dev/stdout /var/log/upstart/controller
+COPY opt/cni/bin/cni  /opt/cni/bin/
+COPY opt/cni/bin/loopback   /opt/cni/bin/
+RUN chmod a+x /opt/bin/controller
+RUN chmod a+x /opt/bin/etcd
+RUN touch /var/log/controller.log
+EOF
+4. How to run binary
+
+  ./controller  -LogOutput /var/log/canal/controller.log -SelfStoreEndpoint ${IP}:4003  &
+
+4. Docker run
+
+docker run --name controller -d -t \
+          -v /etc/cni/net.d/:/etc/cni/net.d/           \
+          -v /etc/canal/template/:/etc/canal/template/  \
+          -v /etc/canal/AppChain/:/etc/canal/AppChain/  \
+          controller \
+          /opt/bin/canal-controller \
+          -SelfStoreEndpoint ${IP}:4003 
+5. Docker compose: 
+
+cat <<EOF >> docker-compose.yml
+version: '2'
+services:
+  controller:
+    image: controller
+    links:
+      - etcd
+    command: 
+      - /opt/bin/controller 
+      - -SelfStoreEndpoint 
+      - ${IP}:4003 
+    volumes:
+      - /etc/cni/net.d/:/etc/cni/net.d/
+EOF
+docker-compose up  
