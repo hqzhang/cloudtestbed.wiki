@@ -12,8 +12,10 @@
     sudo apt-get install virtualbox-4.3
 ```
 2. download CoreOS image iso:
+
    wget -LO https://stable.release.core-os.net/amd64-usr/current/coreos_production_iso_image.iso
 3. open VirtualBox and launch iso
+
    click New and set name: coreos
                      type: linux
                      verison: linux2.6(64b)
@@ -23,6 +25,7 @@
 4. click Setting: Storate: controllerIDE: click lightdisk icon
    and choose coreos_production_iso_image.iso, ok
 5. click start vm:
+
 6. on console:
 ```
    get ignite_config.json
@@ -47,9 +50,12 @@ cat <<EOF > ingnite-config.json
 EOF
 ```
 7. launch CoreOS again
+
   sudo coreos-install -d /dev/sda -C stable -i ignite-config.json
 8. remove IS from CD and reboot
+
 9. login with coreos/coreos
+
 *notes: use ignite-config ok but cloud-config does not work
 
 
