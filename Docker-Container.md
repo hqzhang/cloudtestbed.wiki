@@ -20,3 +20,8 @@ Right now I can use lightweight virtual machine: docker container to do the same
    4) docker network create -d bridge my-bridge-network   //create a network
    5) docker build -t name:tag -f dockerfile              //create docker image
    6) docker volume create my-vol                           //create a docker volume
+
+3. How to run a binary
+   1) start a service/ use command line to run that
+   2) wrap binary into container image, and docker run it
+   3) use docker compose to run it
