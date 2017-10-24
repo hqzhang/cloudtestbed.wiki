@@ -2,11 +2,17 @@
 #!/bin/bash
 #debug
 set -x
+echo search file
+find -name "file"
+
 echo search key in file
 find . -type f | xargs grep -sinw --color "key"
 
-echo search file
-find -name "file"
+echo copy file remotely
+scp  -r user@192.168.56.101:~/file  .
+
+echo exec command remotely
+ssh user@192.168.56.101 ls
 
 #replacement
 echo "192.168.56.101"|sed 's/101/245/'
