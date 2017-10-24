@@ -1,5 +1,6 @@
 
 1)	Singleton(just one instance) ===Obj.getInstance()
+
 class SingletonObj {
 	   //create an object of SingleObject
 	   private static SingletonObj instance = new SingletonObj();
@@ -27,6 +28,7 @@ class SingletonObj {
 	}
 
 2)	factory(wrap several class) ===obj.getSpecificClass(“xxxClass”);
+
 interface Shape { void draw(); }
 class Square implements Shape {
   public void draw() {
@@ -67,6 +69,7 @@ public class FactoryDemo  {
 	}
 
 3)	Iterator new NameRepository().getIterator();
+
 interface Iterator {
 	   public boolean hasNext();
 	   public Object next();
@@ -111,6 +114,7 @@ public class IteratorDemo {
 	   }
 	}
 4)	Adapter new Audioplay().play(“mediatype”,”filename”);
+
 interface MediaPlayer {  
 	   public void play(String audioType, String fileName);
 }
@@ -193,6 +197,7 @@ public class AdapterDemo{           //demo
 	   }
 	}
 5)	MVC new StudentController(new Student(), StudentView());
+
 class Student {
    private String rollNo;
    private String name;
@@ -276,7 +281,7 @@ public class MVCPatternDemo {
 }
 
 6) Observer          new OctalObserver(sub=new Subject());sub.update();
- 
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -346,7 +351,8 @@ public class ObserverDemo {
    }
 }
 
-7) strategy  new Context(new OperationAdd()).context.executeStrategy(10, 5);		
+7) strategy  new Context(new OperationAdd()).context.executeStrategy(10, 5);	
+	
 	interface Strategy {
 	   public int doOperation(int num1, int num2);
 	}
@@ -384,6 +390,7 @@ public class ObserverDemo {
 	   }
 	}
 8). Template  new Football().play();
+
      abstract class Game {
 	   abstract void initialize();
 	   abstract void startPlay();
@@ -439,6 +446,7 @@ public class ObserverDemo {
 	   }
 	}
 9) Bridge new Circle(100,100, 10, new RedCircle()).draw();
+
 interface DrawAPI {
 	   public void drawCircle(int radius, int x, int y);
 	}
@@ -489,6 +497,7 @@ interface DrawAPI {
 
 
 10) Decorator   new RedShapeDecorator(new Circle()).draw()
+
     interface Shape {
 	   void draw();
 	}
