@@ -1,5 +1,5 @@
 #Static Loading libary
-
+```
 gcc -c -Wall -Werror -fpic foo.c
 gcc -shared -o libfoo.so foo.o
 gcc -L/home/hongqi/sharelib -Wall -o test main.c -lfoo -lpthread
@@ -20,3 +20,4 @@ extern void foo(void);
 int main(){
     foo();
 }
+```
