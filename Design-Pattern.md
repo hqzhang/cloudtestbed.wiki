@@ -1,6 +1,6 @@
 
 1)	Singleton(just one instance) ===Obj.getInstance()
-
+```
 class SingletonObj {
 	   //create an object of SingleObject
 	   private static SingletonObj instance = new SingletonObj();
@@ -26,9 +26,9 @@ class SingletonObj {
 	      object.showMessage();
 	   }
 	}
-
+```
 2)	factory(wrap several class) ===obj.getSpecificClass(“xxxClass”);
-
+```
 interface Shape { void draw(); }
 class Square implements Shape {
   public void draw() {
@@ -67,9 +67,9 @@ public class FactoryDemo  {
 	      shape3.draw();
 	   }
 	}
-
+```
 3)	Iterator new NameRepository().getIterator();
-
+```
 interface Iterator {
 	   public boolean hasNext();
 	   public Object next();
@@ -113,8 +113,9 @@ public class IteratorDemo {
 	      } 	
 	   }
 	}
+```
 4)	Adapter new Audioplay().play(“mediatype”,”filename”);
-
+```
 interface MediaPlayer {  
 	   public void play(String audioType, String fileName);
 }
@@ -196,8 +197,9 @@ public class AdapterDemo{           //demo
 	      audioPlayer.play("avi", "mind me.avi");
 	   }
 	}
+```
 5)	MVC new StudentController(new Student(), StudentView());
-
+```
 class Student {
    private String rollNo;
    private String name;
@@ -279,9 +281,9 @@ public class MVCPatternDemo {
       return student;
    }
 }
-
+```
 6) Observer          new OctalObserver(sub=new Subject());sub.update();
-
+```
 import java.util.ArrayList;
 import java.util.List;
 
@@ -350,9 +352,9 @@ public class ObserverDemo {
     
    }
 }
-
+```
 7) strategy  new Context(new OperationAdd()).context.executeStrategy(10, 5);	
-	
+```	
 	interface Strategy {
 	   public int doOperation(int num1, int num2);
 	}
@@ -389,8 +391,9 @@ public class ObserverDemo {
 	      System.out.println("10 - 5 = " + context.executeStrategy(10, 5));
 	   }
 	}
+```
 8). Template  new Football().play();
-
+```
      abstract class Game {
 	   abstract void initialize();
 	   abstract void startPlay();
@@ -445,8 +448,9 @@ public class ObserverDemo {
 	      game.play();		
 	   }
 	}
+```
 9) Bridge new Circle(100,100, 10, new RedCircle()).draw();
-
+```
 interface DrawAPI {
 	   public void drawCircle(int radius, int x, int y);
 	}
@@ -493,11 +497,9 @@ interface DrawAPI {
 	      greenCircle.draw();
 	   }
 	}
-
-
-
+```
 10) Decorator   new RedShapeDecorator(new Circle()).draw()
-
+```
     interface Shape {
 	   void draw();
 	}
@@ -555,9 +557,9 @@ interface DrawAPI {
 	      redRectangle.draw();
 	   }
 	}
-
+```
 11) Visitor new Computer().accept(new ComputerPartDisplayVisitor());
-
+```
        interface ComputerPart {
 	   public void accept(ComputerPartVisitor computerPartVisitor);
 	}
@@ -611,3 +613,4 @@ interface DrawAPI {
 	      computer.accept(new ComputerPartDisplayVisitor());
 	   }
 	}
+```
