@@ -1,6 +1,6 @@
+```
 #!/usr/bin/python
 import time;
-
 def myfoo(a,b):
    print "Hello, Python!",a,b
 class Person:
@@ -60,3 +60,4 @@ str = fo.read(10);
 print "Read String is : ", str
 # Close opend file
 fo.close()
+```
