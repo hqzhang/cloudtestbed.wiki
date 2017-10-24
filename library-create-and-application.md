@@ -57,6 +57,7 @@ gcc -o test main.c -ldl
 }
 ```
 #    Dynamic Loading library with interface
+```
 gcc -c -Wall -Werror -fpic foo.c
 gcc -shared -o libfoo.so foo.o
 #gcc -L/home/hongqi/sharelib -Wall -o test main.c -lfoo
@@ -156,8 +157,9 @@ int main(int argc, char **argv) {
         loc_eng_ulpInf->forw();
         dlclose(module);
 }
-
+```
 # Dynamic Loading library with JNI
+```
 g++ -c -Wall  -fpic hellojni.cpp -I/usr/lib/jvm/java-7-openjdk-i386/include
 g++ -shared -o libhellojni.so hellojni.o
 #gcc -L/home/hongqi/sharelib -Wall -o test main.c -lfoo
@@ -262,3 +264,4 @@ public class HelloJNI {
       new HelloJNI().stringFromJNI();  // invoke the native method
    }
 }
+```
