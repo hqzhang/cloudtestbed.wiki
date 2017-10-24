@@ -93,7 +93,7 @@ int ulp_init(UlpCallbacks *cb){   //init by upper cpp
     return 0;
 }
 void forward () {//forward to callback to upper cpp
-    printf("%s","enter  forward () and call callback from main **************\n");
+    printf("%s","enter  forward () and call callback from main\n");
     globalcb->location_cb();
 }             
 
@@ -123,7 +123,7 @@ typedef const ulpInterface* (get_ulp_interface) (void);
 #include "ulp.h"
 const ulpInterface* loc_eng_ulpInf = NULL;
 static void location_callback(){
-    printf("%s","enter  locationcallback in main###############\n");
+    printf("%s","enter  locationcallback in main\n");
 
 }
 UlpCallbacks sUlpCallbacks = {
@@ -175,42 +175,38 @@ java -Djava.library.path=. HelloJNI
 
 static jobject jWiper = NULL;
 static jmethodID midCallBackStr;
-
-
 int call_function();
 
 //create object wiper
 static void instanceInit(JNIEnv *env, jobject obj) {
-     printf("enter instanceInit11111111 \n");
+     printf("enter instanceInit \n");
      if (NULL == jWiper) {
          jWiper = env->NewGlobalRef(obj);
      }
 }
 static void classInit(JNIEnv* env, jclass clazz) {
-        printf("enter classInit()2222222  \n");
+         printf("enter classInit()  \n");
          midCallBackStr = (env)->GetMethodID( clazz,"callback", "(Ljava/lang/String;)V");
-
  }
+
  static jstring stringFromJNI (JNIEnv *env, jobject Obj) //called by jv
  {
         //jclass thisClass = (env)->GetObjectClass( Obj);
         //jmethodID midCallBackStr = (env)->GetMethodID( thisClass,
-        //                                                              "callback", "(Ljava/lang/String;)V");
+        //                           "callback", "(Ljava/lang/String;)V");
         //if (NULL == midCallBackStr) return;
 
         printf("enter stringFromjni3333333 In C++, call back Java's called(String)\n");
         jstring message = (env)->NewStringUTF( "Hello from C++");
         (env)->CallVoidMethod( Obj, midCallBackStr, message);
 
-        return env->NewStringUTF("Hello from C++ over JNI!########");
+        return env->NewStringUTF("Hello from C++ over JNI!");
 }
  static jstring callback(JNIEnv *env, jobject Obj){       //callback
          jstring message = (env)->NewStringUTF( "Hello from C++");
                 (env)->CallVoidMethod( Obj, midCallBackStr, message);
-
-           return env->NewStringUTF("Hello from C++ over JNI!******");
+         return env->NewStringUTF("Hello from C++ over JNI!");
  }
-
 
 //name mapping table
 static JNINativeMethod method_table[] = {//6
@@ -250,12 +246,9 @@ public class HelloJNI {
    private native void native_wiper_init();
    private static native void native_wiper_class_init();
 
-
   /*callback function*/
-   public void callback(String msg)
-   {
+   public void callback(String msg) {
          System.out.println("HQ callback:in JAVA");
-
    }
 
    // Test Driver
