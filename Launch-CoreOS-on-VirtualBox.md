@@ -52,6 +52,7 @@ EOF
 7. launch CoreOS again
 
   sudo coreos-install -d /dev/sda -C stable -i ignite-config.json
+
 8. remove IS from CD and reboot
 
 9. login with coreos/coreos
