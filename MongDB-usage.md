@@ -7,7 +7,7 @@ brew install mongodb
 mkdir -p /data/db
 
 ===use Mongodb
-
+```
 sudo mongod &
 mongo
 >show dbs
@@ -19,5 +19,5 @@ mongo
 		}
 	)
 >db.restaurants.find()    //query data
-
+```
 
