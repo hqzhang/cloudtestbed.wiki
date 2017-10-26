@@ -1,11 +1,11 @@
 How to use Mongodb
 
 ===install Mongodb===
-
+```
 brew update
 brew install mongodb
 mkdir -p /data/db
-
+```
 ===use Mongodb
 ```
 sudo mongod &
