@@ -34,6 +34,8 @@ echo "ab cd ef gh"|awk '{print $3}'
 echo '{"key":"value"}' |jq -r ".key"
 #get a value whole line
 echo "192.168.56.101"|grep "56"
+#search in json
+echo "{"name":"John","age":46}"| jq '.name'
 
 #function
 function foo {
