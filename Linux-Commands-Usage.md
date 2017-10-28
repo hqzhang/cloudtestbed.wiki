@@ -14,6 +14,15 @@ scp  -r user@192.168.56.101:~/file  .
 echo exec command remotely
 ssh user@192.168.56.101 ls
 
+var=abcdefghijklmn
+echo len ${#var}
+echo filter ${var:3:5}  #keep 3-5
+echo remove ${var##a*g}   #remove all from front
+echo remove ${var#a*g}   #remove one from front
+echo remove ${var%g*n}   #remove from back
+echo replace ${var/abc/xyz}   #replacement all
+echo replace ${var/#abc/ust} #replace from front
+
 #replacement
 echo "192.168.56.101"|sed 's/101/245/'
 msg=`echo '{"reportType" : ""}' | jq -c --arg reportType "mysetval" '.["reportType"]=$reportType ' `
@@ -32,7 +41,8 @@ function foo {
 }
 foo  
 #for loop
-for i in $( ls ); do
+var="abc cde ghf"
+for i in $var; do
             echo item: $i
         done
 for i in `seq 1 3`;
