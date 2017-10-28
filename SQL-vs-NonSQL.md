@@ -7,7 +7,11 @@ cd etcd-v2.1.0-rc.0-linux-amd64
 ```
 2. Usage etcd
 ```
-etcdctl
+etcdctl ls  /path   //view dir
+etcdctl get  /pathkey  //view data
+etcdctl mkdir /path       //create dir
+etcdctl mk    /pathkey value   //set key value
+etcdctl exec-watch --recursive  /example -- echo "hello"
 ```
 3. Curl etcd
 ```
