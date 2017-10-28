@@ -11,6 +11,7 @@ This wiki will demo cloud related coding and tools shown as followings:
 * [AWS Usage](https://github.com/hqzhang/cloudtestbed/wiki/AWS-Usage)
 * [Gemu vs KVM](https://github.com/hqzhang/cloudtestbed/wiki/Gemu-vs-KVM)
 * [Configure VM using Ansible](https://github.com/hqzhang/cloudtestbed/wiki/Configure-VM-using-Ansible)
+* [Launch VM using Vagrant](https://github.com/hqzhang/cloudtestbed/wiki/Launch-VM-using-Vagrant)
 * [Launch VM using Terraform](https://github.com/hqzhang/cloudtestbed/wiki/Launch-a-VM-using-Terraform)
 * [Launch CoreOS on EXSi](https://github.com/hqzhang/cloudtestbed/wiki/Launch-Coreos-on-ESXi)
 * [Launch CoreOS on VirtualBox](https://github.com/hqzhang/cloudtestbed/wiki/Launch-CoreOS-on-VirtualBox)
