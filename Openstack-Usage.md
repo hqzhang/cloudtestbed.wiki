@@ -1,6 +1,6 @@
-#parameters
-set -x
-
+# Createvm by ShellScript
+```
+   #parameters
     netname=public-net1
     routername=TestRouter
     externalnet=public-floating-601
@@ -26,7 +26,7 @@ set -x
       portid=$(neutron port-create $netname --name $netname|grep id |awk '{print $4}')
       echo $portid
    
-   #4)#create server
+   #2)#create server
       flavorid=$(nova flavor-list|grep $flavorname|awk '{print $2}')
       keypairid=$(nova keypair-list|grep keyname|awk '{print $4}')
       serverid=$(nova list|grep $imagename|awk '{print $2}')
@@ -35,33 +35,33 @@ set -x
      serverid=$(nova boot --flavor $flavorname --key-name $keyname --image $imageid --nic port-id=$portid $servername|grep id|awk '{print $4}')
      echo $serverid
 
-   #10) create router
+   #3) create router
      routerid=$neutron router-list|grep $routername|awk '{print $2}')
      routerid=$(neutron router-create TestRouter|grep id|awk '{print $4}')
      neutron router-gateway-set $routername $externalnet
      neutron router-interface-add $routername $netname
 
-   #14) create floating IP
+   #4) create floating IP
       neutron floatingip-list   //all ips allocated or used
       flipid=$(neutron floatingip-create $externalnet --port-id $portid|grep id|awk '{print $4}')
 
    # add extra interface
-   16) nova --debug interface-attach  --net-id $netid $serverid
+    5) nova --debug interface-attach  --net-id $netid $serverid
 
    #create external network (optional)
-   17)  neutron net-create $exteranlnet --router:external True \
+    6)  neutron net-create $exteranlnet --router:external True \
   --provider:physical_network external --provider:network_type flat
 
-   18) neutron subnet-create $externalnet --name $externalnet \
+    7) neutron subnet-create $externalnet --name $externalnet \
   --allocation-pool start=$FLOATING_IP_START,end=$FLOATING_IP_END \
   --disable-dhcp --gateway $EXTERNAL_NETWORK_GATEWAY $EXTERNAL_NETWORK_CIDR  
 
-   19) neutron subnet-create $externalnet --name $externalnet \
+    8) neutron subnet-create $externalnet --name $externalnet \
   --allocation-pool start=203.0.113.101,end=203.0.113.200 \
   --disable-dhcp --gateway 203.0.113.1 203.0.113.0/24
-  
-14. Deletevm ShellScript
-
+```
+# Deletevm ShellScript
+```
    #delete instance
    1) serverid=(nova list $servername|grep id|awk '{print $2}'
 
@@ -95,3 +95,4 @@ set -x
    12) neutron net-delete $exteranlnet 
 
    13) neutron subnet-delete $externalnet
+```
