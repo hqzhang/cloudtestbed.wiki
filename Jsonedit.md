@@ -1,5 +1,4 @@
-<!DOCTYPE html>
-<!-- saved from url=(0063)https://rawgit.com/jdorn/json-editor/master/examples/basic.html -->
+
 <html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     
     <title>JSON Editor Example1111</title>
