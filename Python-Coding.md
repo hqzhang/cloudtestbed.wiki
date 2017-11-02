@@ -51,10 +51,13 @@ str = raw_input("Enter your input: ");
 print "Received input is : ", str
 
 # Open a file
-fo = open("foo.txt", "wbr+")
-print "Name of the file: ", fo.name
-fo.write( "Python is a great language.\nYeah its great!!\n");
-fo.close()
+try:
+    fo = open("foo.txt", "wbr+")
+    print "Name of the file: ", fo.name
+    fo.write( "Python is a great language.\nYeah its great!!\n");
+    fo.close()
+except Exception as ex:
+    print ex.message()
 fo = open("foo.txt", "r+")
 str = fo.read(10);
 print "Read String is : ", str
