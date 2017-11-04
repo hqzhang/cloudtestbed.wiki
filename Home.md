@@ -29,6 +29,7 @@ This wiki will demo cloud related coding and tools shown as followings:
 * [Setup ETCD Cluster](https://github.com/hqzhang/cloudtestbed/wiki/Setup-ETCD-Cluster)
 * [MongDB usage](https://github.com/hqzhang/cloudtestbed/wiki/MongDB-usage)
 * [MySQL usage](https://github.com/hqzhang/cloudtestbed/wiki/MySQL-usage)
+* [Run Shell remotely](https://github.com/hqzhang/cloudtestbed/wiki/Run-Shell-remotely)
 
 ===Android Programming===
 * [Android Coding](https://github.com/hqzhang/cloudtestbed/wiki/Android-Coding)
