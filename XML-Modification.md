@@ -1,3 +1,4 @@
+```
 #!/usr/bin/python
 # import module
 from lxml import etree
@@ -24,3 +25,4 @@ subroot= root.getchildren()
 subroot[2].insert(2, product_entry)
 # writeback
 tree.write('output.xml')
+```
