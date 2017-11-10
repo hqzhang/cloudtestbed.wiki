@@ -5,8 +5,14 @@ from lxml import etree
 # input xml file
 tree = etree.parse("my.xml")
 root = tree.getroot()
+# scan all nodes
+for var in root:
+    print root.index(var), var.tag,var.text
+    for war in var:
+       print root.index(war), war.tag,war.text
 # search node name
 r = tree.xpath('/Node/Item/Name')
+r = tree.xpath('/ns:Node/ns:Item/ns:Name',namespace=map )
 # get key&val r[0].tag r[0].text
 rtext = tree.xpath('/Node/Item/Name/text()')
 # update node
