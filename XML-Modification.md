@@ -5,12 +5,12 @@ from lxml import etree
 # input xml file
 tree = etree.parse("my.xml")
 root = tree.getroot()
-# scan all nodes
+# scan all nodes(donot care namespace)
 for var in root:
     print root.index(var), var.tag,var.text
     for war in var:
        print root.index(war), war.tag,war.text
-# search node name
+# search node name (need care namespace)
 r = tree.xpath('/Node/Item/Name')
 r = tree.xpath('/ns:Node/ns:Item/ns:Name',namespace=map )
 # get key&val r[0].tag r[0].text
