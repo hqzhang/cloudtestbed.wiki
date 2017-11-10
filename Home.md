@@ -30,7 +30,7 @@ This wiki will demo cloud related coding and tools shown as followings:
 * [MongDB usage](https://github.com/hqzhang/cloudtestbed/wiki/MongDB-usage)
 * [MySQL usage](https://github.com/hqzhang/cloudtestbed/wiki/MySQL-usage)
 * [Run Shell remotely](https://github.com/hqzhang/cloudtestbed/wiki/Run-Shell-remotely)
-
+* [XML Modification](https://github.com/hqzhang/cloudtestbed/wiki/XML Modification)
 ===Android Programming===
 * [Android Coding](https://github.com/hqzhang/cloudtestbed/wiki/Android-Coding)
 * [Android SDK vs NDK](https://github.com/hqzhang/cloudtestbed/wiki/Android-SDK-vs-NDK)
