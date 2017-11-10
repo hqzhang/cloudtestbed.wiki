@@ -4,23 +4,23 @@
 from lxml import etree
 # input xml file
 tree = etree.parse("my.xml")
-root = tree.getroot()
+roots = tree.getroot()
 
 # for scan all nodes(donot care namespace)
-for var in root:
+for var in roots:
     print root.index(var), var.tag,var.text
     for war in var:
        print root.index(war), war.tag,war.text
 
 # xpath search node name (need care namespace)
-node = tree.xpath('/Node/Item/Name') 
-node = tree.xpath('/ns:Node/ns:Item/ns:Name',namespace=map )
+node = tree.xpath('/Node/Item/Name')[0]
+node = tree.xpath('/ns:Node/ns:Item/ns:Name',namespace=map )[0]
 
 # get and set
+node = tree.xpath('/Node/Item/Name')[0]
+print node.text
+node.text=value
 
-rtext = tree.xpath('/Node/Item/Name/text()')
-# update node
-r[0].text=value
 # create information
  product = '''
             <ProductSection mfusion-required="false">
@@ -29,10 +29,9 @@ r[0].text=value
             '''
 # format info
 product_entry = etree.fromstring(product)
-# get position
-subroot= root.getchildren()
 # insert information
-subroot[2].insert(2, product_entry)
+roots[2].insert(2, product_entry)
+
 # writeback
 tree.write('output.xml')
 ```
