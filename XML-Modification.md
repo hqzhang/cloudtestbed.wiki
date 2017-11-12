@@ -43,4 +43,22 @@ parent.insert(2, product_entry)
 
 # writeback
 tree.write('output.xml')
+
+*************
+# json operation
+# load a file
+with open('my.json', 'r') as file:
+#    filedata = file.read()
+     feeds = json.load(file)
+
+# update data
+
+# add information
+node={"Item": {"Name": "Hello",  "Date": "2014-01-01","Hero": "1"    } }
+feeds.append(node)
+
+# write back
+with open('output.json', 'w') as file:
+          file.write(filedata)
+
 ```
