@@ -27,10 +27,19 @@ node.text=value
                 <Info>CoreOS Virtual Appliance</Info>
             </ProductSection> 
             '''
-# format info
 product_entry = etree.fromstring(product)
+
+# create and add node
+node = etree.Element('Product')
+node.text=val
+peer.addnext(node) 
+
+# create and add node2
+node = etree.SubElement(parent, "field1")
+node.text=val
+
 # insert information
-roots[2].insert(2, product_entry)
+parent.insert(2, product_entry)
 
 # writeback
 tree.write('output.xml')
