@@ -48,14 +48,15 @@ tree.write('output.xml')
 # json operation
 # load a file
 with open('my.json', 'r') as file:
-#    filedata = file.read()
-     feeds = json.load(file)
+    cfg = json.load(jsonfile)
 
-# update data
+# get and set data
+print cfg["Node"]["Item"]["Name"]
+cfg["Node"]["Item"]["Name"]="Zhang"
 
 # add information
 node={"Item": {"Name": "Hello",  "Date": "2014-01-01","Hero": "1"    } }
-feeds.append(node)
+cfg.append(node)
 
 # write back
 with open('output.json', 'w') as file:
