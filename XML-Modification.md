@@ -21,15 +21,15 @@ node = tree.xpath('/Node/Item/Name')[0]
 print node.text
 node.text=value
 
-# create information
+# create node
  product = '''
             <ProductSection mfusion-required="false">
                 <Info>CoreOS Virtual Appliance</Info>
             </ProductSection> 
             '''
-product_entry = etree.fromstring(product)
+ product_entry = etree.fromstring(product)
 
-# create and add node
+# create and add node1
 node = etree.Element('Product')
 node.text=val
 peer.addnext(node) 
