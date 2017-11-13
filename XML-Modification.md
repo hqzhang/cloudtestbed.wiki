@@ -55,7 +55,11 @@ print cfg["Node"]["Item"]["Name"]
 cfg["Node"]["Item"]["Name"]="Zhang"
 
 # add information
-node={"Item": {"Name": "Hello",  "Date": "2014-01-01","Hero": "1"    } }
+data={"Item99": {"Name": "Hello",  "Date": "2014-01-01","Hero": "1"    } }
+node=cfg["Node"]
+node.update(data)
+
+# if node is list
 cfg.append(node)
 
 # write back
