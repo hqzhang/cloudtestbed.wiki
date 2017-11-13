@@ -1,3 +1,4 @@
+[[https://github.com/hqzhang/cloudtestbed/blob/master/images/andframework.png|alt=octocat]]
 Two types of JAVA Thread
 1.	runnable  method
 new Thread(new Runnable()
