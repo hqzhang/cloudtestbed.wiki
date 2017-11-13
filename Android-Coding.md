@@ -1,4 +1,5 @@
 [[https://github.com/hqzhang/cloudtestbed/blob/master/images/andframework.jpg|alt=octocat]]
+```
 Two types of JAVA Thread
 1.	runnable  method
 new Thread(new Runnable()
@@ -15,7 +16,7 @@ new Thread()
             System.out.println("blah");
         }
     }.start();
-
+[[https://github.com/hqzhang/cloudtestbed/blob/master/images/activitylifecycle.jpg|alt=octocat]]
 V Android Thread vs Process
 ```
 By default, all components of the same application run in the same process and most applications should not change this. However, if you find that you need to control which process a certain component belongs to, you can do so in the manifest file.
