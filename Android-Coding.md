@@ -16,6 +16,7 @@ new Thread()
             System.out.println("blah");
         }
     }.start();
+```
 [[https://github.com/hqzhang/cloudtestbed/blob/master/images/activitylifecycle.jpg|alt=octocat]]
 V Android Thread vs Process
 ```
