@@ -3,7 +3,8 @@
 # import module
 from lxml import etree
 # input xml file
-tree = etree.parse("my.xml")
+parser = etree.XMLParser(remove_blank_text=True)
+tree = etree.parse("my.xml",parser)
 roots = tree.getroot()
 
 # for scan all nodes(donot care namespace)
