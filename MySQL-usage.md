@@ -55,6 +55,7 @@ wget https://dev.mysql.com/get/Downloads/MySQL-5.7/mysql-5.7.20-macos10.12-x86_6
 ```
 ******
 ```
+#sudo apt-get install python-mysqldb
 import MySQLdb
 db = MySQLdb.connect(host="localhost",    # your host, usually localhost
                      user="root",         # your username
