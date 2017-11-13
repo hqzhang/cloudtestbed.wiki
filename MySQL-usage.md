@@ -27,8 +27,7 @@ wget https://dev.mysql.com/get/Downloads/MySQL-5.7/mysql-5.7.20-macos10.12-x86_6
 ```
 7. create table
 ```
- >CREATE TABLE cats
-  (
+ >CREATE TABLE dogs(
   id              INT unsigned NOT NULL AUTO_INCREMENT, # Unique ID for the record
   name            VARCHAR(150) NOT NULL,                # Name of the cat
   owner           VARCHAR(150) NOT NULL,                # Owner of the cat
@@ -53,4 +52,33 @@ wget https://dev.mysql.com/get/Downloads/MySQL-5.7/mysql-5.7.20-macos10.12-x86_6
    >ALTER TABLE cats ADD gender CHAR(1) AFTER name;
    >SHOW CREATE TABLE cats\G;
    >ALTER TABLE cats DROP gender;
+```
+******
+```
+import MySQLdb
+db = MySQLdb.connect(host="localhost",    # your host, usually localhost
+                     user="root",         # your username
+                     passwd="123456",  # your password
+                     db="testdb")        # name of the data base
+
+# you must create a Cursor object. It will let
+#  you execute all the queries you need
+cur = db.cursor()
+
+# Use all the SQL you like
+cur.execute("drop database testdb")
+cur.execute("create database testdb")
+cur.execute("use testdb")
+cur.execute("CREATE TABLE dogs  \
+  (\
+  id              INT unsigned NOT NULL AUTO_INCREMENT, \
+  name            VARCHAR(150) NOT NULL,                \
+  owner           VARCHAR(150) NOT NULL,                \
+  birth           DATE NOT NULL,                        \
+  PRIMARY KEY     (id)                                  )")
+cur.execute("INSERT INTO dogs ( name, owner, birth) VALUES \
+  ( 'Sandy', 'Lennon', '2015-01-03' ),   \
+  ( 'Charlie', 'River', '2016-05-21' )")
+cur.execute("SELECT * FROM dogs")
+
 ```
