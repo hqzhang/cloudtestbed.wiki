@@ -54,14 +54,14 @@ with open('my.json', 'r') as file:
 print cfg["Node"]["Item"]["Name"]
 cfg["Node"]["Item"]["Name"]="Zhang"
 
-# add information
+# add information into dictory{}
 data={"Item99": {"Name": "Hello",  "Date": "2014-01-01","Hero": "1"    } }
 node=cfg["Node"]
 node.update(data)
 
-# if node is list
+# add information into list[]
 cfg.append(node)
-
+# add information into tuples():impossible
 # write back
 with open('output.json', 'w') as file:
           file.write(filedata)
