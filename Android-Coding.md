@@ -18,19 +18,23 @@ new Thread()
     }.start();
 ```
 [[https://github.com/hqzhang/cloudtestbed/blob/master/images/activitylifecycle.jpg|alt=octocat]]
+
 V Android Thread vs Process
 ```
 By default, all components of the same application run in the same process and most applications should not change this. However, if you find that you need to control which process a certain component belongs to, you can do so in the manifest file.
 The manifest entry for each type of component element—<activity>, <service>, <receiver>, and<provider>—supports an android:process attribute that can specify a process in which that component should run.
+
 •	Interprocess communication have to be the same app user ID
 •	AIDL Example
 AIDL technique is a light weighted client server architecture in form of a service,
+
 1)	AIDL interface IMyService.aidl
 interface IMyService {
     // WE can pass values along with in, out, or inout parameters. 
     // Android Java Primitive datatypes (such as int,, string, boolean, etc.) can only be passed in.
     int add(in int ValueFirst, in int valueSecond);
 }
+
 2)	Implement remote service  MyService.java
    public class MyService extends Service {
 	public MyService() {
@@ -63,6 +67,7 @@ interface IMyService {
     	
     }
 }
+
 3)	Expose service to other local client.
 public class MainActivity extends Activity {
 	//UI
