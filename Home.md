@@ -59,6 +59,7 @@ This wiki will demo cloud related coding and tools shown as followings:
 * [CPP Coding Questions](https://github.com/hqzhang/cloudtestbed/wiki/CPP-Coding-Questions)
 * [Makefile](https://github.com/hqzhang/cloudtestbed/wiki/Makefile)
 
-
+====Ebook====
+* [Ebook](https://github.com/hqzhang/cloudtestbed/wiki/Ebook)
 [[https://github.com/hqzhang/cloudtestbed/blob/master/images/cloud.jpg|alt=octocat]]
 [[https://github.com/hqzhang/cloudtestbed/blob/master/images/Tree.png|alt=octocat]]
