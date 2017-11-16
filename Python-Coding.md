@@ -73,14 +73,15 @@ class baseClass(unittest.TestCase):
 class TestClassC(baseClass):
     def testOne1(self):
         print "#1111 testclassC:test one code"
-        
-        pass
+        self.assertEqual('foo'.upper(), 'FOO')
+
     def testOne2(self):
         print "#2222 testclassC:test one code"
-        pass
+        self.assertTrue('FOO'.isupper())
+       
     def testOne3(self):
         print "#3333 testclassC:test one code"
-        pass
+        self.assertFalse('Foo'.isupper())
 
 if __name__ == '__main__':
     suite = unittest.TestLoader().loadTestsFromTestCase(TestClassC)
