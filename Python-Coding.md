@@ -64,3 +64,25 @@ print "Read String is : ", str
 # Close opend file
 fo.close()
 ```
+#python unit test
+```
+import unittest
+import testedpackage
+class baseClass(unittest.TestCase):
+    env={}
+class TestClassC(baseClass):
+    def testOne1(self):
+        print "#1111 testclassC:test one code"
+        
+        pass
+    def testOne2(self):
+        print "#2222 testclassC:test one code"
+        pass
+    def testOne3(self):
+        print "#3333 testclassC:test one code"
+        pass
+
+if __name__ == '__main__':
+    suite = unittest.TestLoader().loadTestsFromTestCase(TestClassC)
+    results = unittest.TextTestRunner().run(suite)
+```
