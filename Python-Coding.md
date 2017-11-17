@@ -79,11 +79,14 @@ class TestClassC(baseClass):
         print "#2222 testclassC:test one code"
         self.assertTrue('FOO'.isupper())
        
-    def testOne3(self):
-        print "#3333 testclassC:test one code"
-        self.assertFalse('Foo'.isupper())
-
-if __name__ == '__main__':
+   if __name__ == '__main__':
     suite = unittest.TestLoader().loadTestsFromTestCase(TestClassC)
     results = unittest.TextTestRunner().run(suite)
+```
+#python error checking
+````
+find $@ -name "*.py" | xargs pylint '--rcfile=./jenkins/buildsystem/scripts/pylint.rc' '--msg-template={path}:{line}: [{msg_id}({symbol}), {obj}] {msg}' --disable=E0611,E1101,E0401,E1136,C,W
+
+#python format 
+autopep8 --in-place --aggressive --aggressive
 ```
