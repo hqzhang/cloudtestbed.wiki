@@ -1,6 +1,10 @@
 ```
 #!/usr/bin/python
 import time;
+import logging
+logger = logging.getLogger()
+logging.basicConfig(format='%(asctime)s:%(levelname)s:%(filename)s:%(lineno)s:%(funcName)2s(): %(message)s', level=logging.INFO)
+
 def myfoo(a,b):
    print "Hello, Python!",a,b
 class Person:
