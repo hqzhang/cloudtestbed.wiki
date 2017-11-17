@@ -92,5 +92,5 @@ class TestClassC(baseClass):
 find $@ -name "*.py" | xargs pylint '--rcfile=./jenkins/buildsystem/scripts/pylint.rc' '--msg-template={path}:{line}: [{msg_id}({symbol}), {obj}] {msg}' --disable=E0611,E1101,E0401,E1136,C,W
 
 #python format 
-autopep8 --in-place --aggressive --aggressive
+autopep8 --in-place --aggressive --aggressive file.py
 ```
