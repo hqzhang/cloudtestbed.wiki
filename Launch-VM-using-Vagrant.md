@@ -1,3 +1,4 @@
+```
 # -*- mode: ruby -*-
 # vi: set ft=ruby :
 # Require the reboot plugin.
@@ -75,3 +76,4 @@ net.bridge.bridge-nf-call-arptables = 0' >> /etc/sysctl.conf
   end
 end
 
+```
