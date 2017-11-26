@@ -94,3 +94,12 @@ find $@ -name "*.py" | xargs pylint '--rcfile=./jenkins/buildsystem/scripts/pyli
 #python format 
 autopep8 --in-place --aggressive --aggressive file.py
 ```
+#python get and set path
+```
+import dialog
+import inspect
+#get dialog module path
+print inspect.getfile(dialog)
+#set module path
+
+```
