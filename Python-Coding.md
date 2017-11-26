@@ -96,11 +96,14 @@ autopep8 --in-place --aggressive --aggressive file.py
 ```
 #python get and set path
 ```
-import dialog
+
 import inspect
-#get dialog module path
+# set module path
+sys.path.append('/home/hongqi/pyenv/5.9.0/pypy/site-packages/')
+import dialog
+#get module path
 print inspect.getfile(dialog)
-#get module inside
+#get module class/function
 print dir(dialog)
 
 ```
