@@ -100,6 +100,7 @@ import dialog
 import inspect
 #get dialog module path
 print inspect.getfile(dialog)
-#set module path
+#get module inside
+print dir(dialog)
 
 ```
