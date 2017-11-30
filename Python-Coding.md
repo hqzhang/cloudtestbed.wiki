@@ -14,9 +14,9 @@ class Person:
 class Employee(Person):
    'Common base class for all employees'
    empCount = 0
-
-   def __init__(self, name, salary):
+   def __init__(self, name, sex, salary):
       self.name = name
+      self.sex =sex
       self.salary = salary
       Employee.empCount += 1
    
@@ -27,9 +27,9 @@ class Employee(Person):
       print "Name : ", self.name,  ", Salary: ", self.salary
 
 "This would create first object of Employee class"
-emp1 = Employee("Zara", 2000)
+emp1 = Employee("Zara","male" 2000)
 "This would create second object of Employee class"
-emp2 = Employee("Manni", 5000)
+emp2 = Employee("Manni", "female",5000)
 emp1.displayEmployee()
 emp2.displayEmployee()
 print "Total Employee %d" % Employee.empCount
