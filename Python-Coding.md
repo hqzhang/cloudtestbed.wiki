@@ -105,5 +105,61 @@ import dialog
 print inspect.getfile(dialog)
 #get module class/function
 print dir(dialog)
-
 ```
+#ssh python coding
+```
+#!/usr/bin/env python
+import pexpect
+import logging
+logger = logging.getLogger()
+logging.basicConfig(format='%(asctime)s:%(levelname)s:%(filename)s:%(lineno)s:%(funcName)2s(): %(message)s', level=logging.DEBUG)
+import sys
+import time
+# my ssh command line
+def sshlogin(username,ip,password,main_menu,newpass="Admin123",port="22"):
+    logger.info("ssh login with {}:{}@{}".format(password,username,ip))
+    ssh_command="ssh "+username+"@"+str(ip)+" -p "+str(port)
+    ssh_newkey = 'Are you sure you want to continue connecting'
+    p=0;i=0;ii=0
+    try:
+        logger.info("exec 222 {}".format(ssh_command))
+        p=pexpect.spawn(ssh_command)
+        p.logfile = open("/tmp/mylog", "w")
+        logger.info("expect3333 password and yeson")
+        i=p.expect([ssh_newkey,'Password:',main_menu],timeout=5)
+ i=p.expect([ssh_newkey,'Password:',main_menu],timeout=5)
+        logger.info("key:{}".format(i))
+        if i==2:
+           logger.info("LOGIN SUCESS with SSHKEY")
+        elif i==0:
+           logger.info("send yesno")
+           p.sendline('yes')
+           ii=p.expect(['something','Password:'],timeout=5)
+        if i==1 or ii==1:
+           logger.info("send password and wait response...")
+           p.sendline(password)
+           ii=p.expect(['UNIX password:','Password:',main_menu],timeout=5)
+           logger.info(" 666 get key444send password..:{}".format(ii))
+           if ii==0:
+               logger.debug("password need changed!!!")
+               p.sendline(password)
+               p.expect(['Enter new UNIX password:'],timeout=5)
+               p.sendline(newpassword)
+               p.expect(['Retype new UNIX password:'],timeout=5)
+               p.sendline(newpassword)
+               p.expect(main_menu,timeout=5)
+               print "login successful with PASS"
+           elif ii==1:
+              logger.fatal("Wrong USER or PASS")
+           elif ii==2:
+              logger.info("Login main menu UCCESS with PASS")
+    except:
+        logger.fatal( "IP Address is wrong!!!")
+        sys.exit(0)
+ip="192.168.1.26"
+username="coreos"
+password="coreos"
+main_menu="coreos@localhost"
+sshlogin(username,ip,password,main_menu)
+```
+
