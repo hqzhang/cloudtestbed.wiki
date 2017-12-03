@@ -160,4 +160,45 @@ password="coreos"
 main_menu="coreos@localhost"
 sshlogin(username,ip,password,main_menu)
 ```
+#python dialog
+```
+#!/home/hongqi/pyenv/5.9.0/bin/python
+import sys
+import dialog
+import locale
+from dialog import Dialog
+import inspect
 
+locale.setlocale(locale.LC_ALL, '')
+d = Dialog(dialog="dialog")
+d.set_background_title("My little program")
+
+if d.yesno("Are you REALLY sure you want to see this?") == d.OK:
+    d.msgbox("You have been warned...")
+    hostname="myhost"
+    domain="mydomain"
+    display="mydiplay"
+    d.form("Current Configuration", [("Hostname",1,0,hostname,1,15,0,-64),
+                                         ("Domain",  2,0,domain,2,15,0,-64),
+                                         ("NTP Server",3,0,display,3,15,0,0)],
+                   form_height=6,timeout = 10,
+                   no_cancel=False,ok_label="Save")
+    code, tags = d.checklist("What sandwich toppings do you like?",
+                             choices=[("Catsup", "",             False),
+                                      ("Pesto", "",              False),
+                                      ("Mayonnaise", "",         True),
+                                      ("Sun-dried tomatoes", "", True)],
+                             title="Do you prefer ham or spam?",
+                             backtitle="And now, for something "
+                             "completely different...")
+    if code == d.OK:
+        # 'tags' now contains a list of the toppings chosen by the user
+        pass
+else:
+    code, tag = d.menu("OK, then you have two options:",
+                       choices=[("(1)", "Leave this fascinating example"),
+                                ("(2)", "Leave this fascinating example")])
+    if code == d.OK:
+        # 'tag' is now either "(1)" or "(2)"
+        pass
+```                                                    
