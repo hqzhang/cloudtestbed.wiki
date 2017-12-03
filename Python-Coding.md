@@ -178,9 +178,9 @@ if d.yesno("Are you REALLY sure you want to see this?") == d.OK:
     hostname="myhost"
     domain="mydomain"
     display="mydiplay"
-    d.form("Current Configuration", [("Hostname",1,0,hostname,1,15,0,-64),
-                                         ("Domain",  2,0,domain,2,15,0,-64),
-                                         ("NTP Server",3,0,display,3,15,0,0)],
+    d.form("Current Configuration", [("Hostname",1,0,hostname,1,15,64,64),
+                                         ("Domain",  2,0,domain,2,15,64,64),
+                                         ("NTP Server",3,0,display,3,15,64,64)],
                    form_height=6,timeout = 10,
                    no_cancel=False,ok_label="Save")
     code, tags = d.checklist("What sandwich toppings do you like?",
