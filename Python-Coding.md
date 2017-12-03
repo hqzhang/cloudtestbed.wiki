@@ -88,15 +88,13 @@ class TestClassC(baseClass):
     results = unittest.TextTestRunner().run(suite)
 ```
 #python error checking
-````
+```
 find $@ -name "*.py" | xargs pylint '--rcfile=./jenkins/buildsystem/scripts/pylint.rc' '--msg-template={path}:{line}: [{msg_id}({symbol}), {obj}] {msg}' --disable=E0611,E1101,E0401,E1136,C,W
 
 #python format 
 autopep8 --in-place --aggressive --aggressive file.py
-```
-#python get and set path
-```
 
+#python get and set path
 import inspect
 # set module path
 sys.path.append('/home/hongqi/pyenv/5.9.0/pypy/site-packages/')
@@ -106,6 +104,7 @@ print inspect.getfile(dialog)
 #get module class/function
 print dir(dialog)
 ```
+
 #ssh python coding
 ```
 #!/usr/bin/env python
@@ -127,7 +126,6 @@ def sshlogin(username,ip,password,main_menu,newpass="Admin123",port="22"):
         p.logfile = open("/tmp/mylog", "w")
         logger.info("expect3333 password and yeson")
         i=p.expect([ssh_newkey,'Password:',main_menu],timeout=5)
- i=p.expect([ssh_newkey,'Password:',main_menu],timeout=5)
         logger.info("key:{}".format(i))
         if i==2:
            logger.info("LOGIN SUCESS with SSHKEY")
