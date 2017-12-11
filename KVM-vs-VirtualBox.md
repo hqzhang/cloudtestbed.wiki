@@ -26,9 +26,18 @@ sudo apt-get install virt-manager
 
 #Vagrant installation
 ```
+1.need virtualbox as hypervisor
 sudo apt-get install virtualbox
+
+2.install vagrant
 sudo apt-get install vagrant
+
+3.set environemnt
 vagrant box add precise32 http://files.vagrantup.com/precise32.box
+
+4.used default vagrantfile or create on
 vagrant init
+
+5.start deployment
 vagrant up
 ```
