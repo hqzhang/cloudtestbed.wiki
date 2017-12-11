@@ -50,7 +50,7 @@ docker run --name controller -d -t \
           /opt/bin/canal-controller \
           -SelfStoreEndpoint ${IP}:4003 
 ```
-5. Docker compose: 
+5. Docker compose up: 
 ```
 cat <<EOF >> docker-compose.yml
 version: '2'
@@ -67,4 +67,7 @@ services:
       - /etc/cni/net.d/:/etc/cni/net.d/
 EOF
 docker-compose up  
+```
+6. kubernetes run
+```
 ```
