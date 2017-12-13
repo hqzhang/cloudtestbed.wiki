@@ -1,6 +1,13 @@
 ```
 package main
 import "fmt"
+//function def
+func say(s string) {
+	for i := 0; i < 5; i++ {
+		time.Sleep(100 * time.Millisecond)
+		fmt.Println(s)
+	}
+}
 // Here's a basic interface for geometric shapes.
 type Shape interface {
     area() float64
@@ -37,12 +44,19 @@ func main() {
     for i,num := range numbers {
     fmt.Printf("number %d, %d\n", i,num)
    }
-    
+    //start a go thread
+   go say("world")
+   say("hello")
+   //channel communication
 }
 
 ```
 # thread coding
 
 # channal coding
-
+```
+ch <- v    // Send v to channel ch.
+v := <-ch  // Receive from ch, and
+           // assign value to v.
+```
 # web coding
