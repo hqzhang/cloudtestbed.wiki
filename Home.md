@@ -57,7 +57,7 @@ This wiki will demo cloud related coding and tools shown as followings:
 * [Java Coding](https://github.com/hqzhang/cloudtestbed/wiki/Java-Coding)
 * [CPP Coding Questions](https://github.com/hqzhang/cloudtestbed/wiki/CPP-Coding-Questions)
 * [Makefile](https://github.com/hqzhang/cloudtestbed/wiki/Makefile)
-
+* [Golang vs Python](https://github.com/hqzhang/cloudtestbed/wiki/Golang-vs-Python)
 ====Ebook====
 * [Ebook](https://github.com/hqzhang/cloudtestbed/wiki/Ebook)
 [[https://github.com/hqzhang/cloudtestbed/blob/master/images/cloud.jpg|alt=octocat]]
