@@ -48,6 +48,7 @@ func main() {
    go say("world")
    say("hello")
    //channel communication
+   ch := make(chan int)
 }
 
 ```
