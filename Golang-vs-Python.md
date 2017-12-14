@@ -15,5 +15,5 @@ go function return in back vs C:
 go use type T struct as class while py just use class
 go declare variable as reverse order vs c
 go for/if/ without round bracket vs c while 
-
+go defer execute before return
 ```
