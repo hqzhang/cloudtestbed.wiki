@@ -4,5 +4,8 @@ So I will do comparison as followings:
 Go has package name while Py uses file name directly.
 So Go import other package name while py import other file name as module.
 Go use real directory for package while python use Java style package path.
-2. main part
+
+2. function
+go use func while py use def
+go use type T struct  while py use ???
 
