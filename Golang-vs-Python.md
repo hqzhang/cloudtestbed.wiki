@@ -7,5 +7,6 @@ Go use real directory for package while python use Java style package path.
 
 2. function
 go use func while py use def
-go use type T struct  while py use ???
+go use type T struct as class while py just use class
+
 
