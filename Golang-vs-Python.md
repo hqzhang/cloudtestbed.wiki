@@ -9,7 +9,8 @@ Go use real directory for package while python use Java style package path.
 2. function
 go use func while py use def
 go declare variable as reverse order vs c
-go def function return: func foo(par type,)( type1,type2)
+go function return in back vs C:
+     func foo(par type,)( type1,type2)
 go use type T struct as class while py just use class
 go declare variable as reverse order vs c
 
