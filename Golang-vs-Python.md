@@ -23,6 +23,6 @@ go slice var s []int //array without border
 go create slice a := make([]int, 5)
 go append slice append(a,5)
 go for i, v := range slice
-go map: var m map[string]Vertex   while py use dict
+go map: var m map[string]Vertex   while py use dict{}
 go create:m = make(map[string]Vertex)
 ```
