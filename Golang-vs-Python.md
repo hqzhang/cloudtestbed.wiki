@@ -18,4 +18,6 @@ go for/if/ without round bracket vs c while
 go defer execute before return
 
 3. pointer as C
+go array var a [10]int
+go slice var s []int //array without border
 ```
