@@ -200,7 +200,9 @@ else:
         pass
 ```                                                    
 #How to reverse sentence,easy!
+```
 sentence = "Hello World!"
 words = sentence.split()
 sentence_rev = " ".join(reversed(words))#insert space to reversed sentence.
 print sentence_rev
+```
