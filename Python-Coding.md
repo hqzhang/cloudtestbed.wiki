@@ -121,12 +121,10 @@ def sshlogin(username,ip,password,main_menu,newpass="Admin123",port="22"):
     ssh_newkey = 'Are you sure you want to continue connecting'
     p=0;i=0;ii=0
     try:
-        logger.info("exec 222 {}".format(ssh_command))
+        logger.info("exec {}".format(ssh_command))
         p=pexpect.spawn(ssh_command)
         p.logfile = open("/tmp/mylog", "w")
-        logger.info("expect3333 password and yeson")
         i=p.expect([ssh_newkey,'Password:',main_menu],timeout=5)
-        logger.info("key:{}".format(i))
         if i==2:
            logger.info("LOGIN SUCESS with SSHKEY")
         elif i==0:
@@ -137,7 +135,6 @@ def sshlogin(username,ip,password,main_menu,newpass="Admin123",port="22"):
            logger.info("send password and wait response...")
            p.sendline(password)
            ii=p.expect(['UNIX password:','Password:',main_menu],timeout=5)
-           logger.info(" 666 get key444send password..:{}".format(ii))
            if ii==0:
                logger.debug("password need changed!!!")
                p.sendline(password)
