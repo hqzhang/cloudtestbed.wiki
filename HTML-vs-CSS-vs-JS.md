@@ -1,4 +1,4 @@
-<html>
+
 #HTML , CSS and JavaScript:
 ```
 HTML define content, CSS define format(style) and JavaScript define action:
