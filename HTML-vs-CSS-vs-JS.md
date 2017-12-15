@@ -1,3 +1,4 @@
+<html>
 #HTML , CSS and JavaScript:
 ```
 HTML define content, CSS define format(style) and JavaScript define action:
@@ -35,4 +36,3 @@ Click me to display Date and Time.</button>
 <p id="demo"></p>
 </body>
 </html>
-```
