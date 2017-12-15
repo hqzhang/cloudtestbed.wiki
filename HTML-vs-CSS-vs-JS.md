@@ -1,37 +1,38 @@
 #HTML , CSS and JavaScript:
+```
 HTML define content, CSS define format(style) and JavaScript define action:
-
+```
 #myScript.js file
-
+```
 function myFunction() {
    document.getElementById("demo").innerHTML = "Paragraph changed.";
 }
-
+```
 #myStyle.css file
+```
 body {
     background-color: powderblue;
 }
 h1 { color: blue;}
 h2 { color: green; }
 p {  color: red;}
-
+```
 #test.html  file
+```
 <!DOCTYPE html>
 <html>
 <head>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
 <h1>This is a heading</h1>
 <p>This is a paragraph.</p>
 <h2>My First JavaScript</h2>
 <script src="myScript.js"></script>
-
 <button type="button"
 onclick="myFunction()">
 Click me to display Date and Time.</button>
-
 <p id="demo"></p>
 </body>
 </html>
+```
