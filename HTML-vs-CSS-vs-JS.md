@@ -20,7 +20,7 @@ p {  color: red;}
 ```
 #test.html  file
 ```
-<!DOCTYPE html>
+#<!DOCTYPE html>
 <html>
 <head>
   <link rel="stylesheet" href="styles.css">
