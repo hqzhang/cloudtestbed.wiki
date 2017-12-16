@@ -19,7 +19,7 @@ h2 { color: green; }
 p {  color: red;}
 ```
 #test.html  file
-```
+
 #<!DOCTYPE html>
 <html>
 <head>
