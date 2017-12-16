@@ -2,6 +2,7 @@
 #HTML , CSS and JavaScript:
 ```
 HTML define content, CSS define format(style) and JavaScript define action:
+create following 3 files and open test.html, you will see whole web page.
 ```
 #myScript.js file
 ```
@@ -19,8 +20,8 @@ h2 { color: green; }
 p {  color: red;}
 ```
 #test.html  file
-
-#<!DOCTYPE html>
+```
+<!DOCTYPE html>
 <html>
   <head>
     <link rel="stylesheet" href="styles.css">
@@ -36,3 +37,4 @@ p {  color: red;}
     <p id="demo"></p>
   </body>
 </html>
+```
