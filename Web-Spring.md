@@ -94,4 +94,23 @@ public class StudentMapper implements RowMapper<Student> {
       return student;
    }
 }
+5.
+public class MainApp {
+   public static void main(String[] args) {
+      ApplicationContext context = new ClassPathXmlApplicationContext("Beans.xml"); //load beans:
+      StudentJDBCTemplate studentJDBCTemplate = 
+         (StudentJDBCTemplate)context.getBean("studentJDBCTemplate"); //get JDBC class
+      
+      System.out.println("------Records Creation--------" );
+      studentJDBCTemplate.create("Zara", 11);
+      studentJDBCTemplate.create("Nuha", 2);
+
+      System.out.println("------Listing Multiple Records--------" );
+      List<Student> students = studentJDBCTemplate.listStudents();
+      for (Student record : students) {
+         System.out.print("ID : " + record.getId() );
+         System.out.print(", Name : " + record.getName() );
+         System.out.println(", Age : " + record.getAge());
+      }
+}
 ```
