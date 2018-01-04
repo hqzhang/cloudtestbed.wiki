@@ -23,7 +23,8 @@ This wiki will demo cloud related coding and tools shown as followings:
 * [Eclips Usage](https://github.com/hqzhang/cloudtestbed/wiki/Eclips-Usage)
 * [Json Editor and Json Schema](https://github.com/hqzhang/cloudtestbed/wiki/Json-Editor-and-Json-Schema)
 * [Setup a File Server](https://github.com/hqzhang/cloudtestbed/wiki/Setup-a-File-Server)
-* [Web Spring](https://github.com/hqzhang/cloudtestbed/wiki/Web-Spring)
+* [Spring Programming](https://github.com/hqzhang/cloudtestbed/wiki/Spring-Programming)
+
 ===Database Access===
 * [SQL vs NonSQL](https://github.com/hqzhang/cloudtestbed/wiki/SQL-vs-NonSQL)
 * [Setup ETCD Cluster](https://github.com/hqzhang/cloudtestbed/wiki/Setup-ETCD-Cluster)
