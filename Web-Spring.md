@@ -3,17 +3,32 @@
 Example Code:
 https://github.com/hqzhang/cloudtestbed/tree/master/SpringJDBCTemplate
 Step 1 - Setup Java Development Kit (JDK)
-Step 2 - download Apache Common Logging API
-         download Spring package
+Step 2 - Setup Eclipse IDE
+Step 3 - install MySQL and set password
+run: mysql -u root -p  with password
+create database userdb;
+CREATE TABLE user(
+   USER_ID   INT NOT NULL AUTO_INCREMENT,
+   FIRST_NAME VARCHAR(20) NOT NULL,
+   LAST_NAME VARCHAR(20) NOT NULL,
+   GENDER VARCHAR(20) NOT NULL,
+   CITY VARCHAR(20) NOT NULL,
+   PRIMARY KEY (USER_ID)
+);
+REPLACE INTO `user` (`user_id`, `first_name`, `last_name`, `gender`, `city`) VALUES
+ (906, 'Ankush', 'Thakur', 'male', 'gurgaon'),
+ (907, 'Anamika', 'Singh', 'female', 'meerut'); 
+  
+Step 4 - Download all libraries
+         Apache Common Logging API
+         Spring package
          download mysql connector
          https://commons.apache.org/logging/
 
-Step 3 - install MySQL
-
-Step 4 - Setup Eclipse IDE
-https://www.eclipse.org/downloads/
-
-Setp 5 - Open a Project and add libaries above.
+Setp 5 - Creat a Project: Dynamic Web Project
+        and add libraries above into lib directory.
+Web.xml for define  <web-app> /<servlet> 
+Bean.xml/spring-servlet.xml for define <beans> /<bean>
 <?xml version = "1.0" encoding = "UTF-8"?>
 <beans xmlns = "http://www.springframework.org/schema/beans"
    xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance" 
@@ -33,13 +48,13 @@ Setp 5 - Open a Project and add libaries above.
       <property name = "dataSource" ref = "dataSource" />    
    </bean>     
 </beans>
-1.
+1.define object
 public class Student {
    private Integer age;
    private String name;
    private Integer id;
 }
-2.
+2.define access object
 public interface StudentDAO {
    public void setDataSource(DataSource ds);
    public void create(String name, Integer age);
@@ -48,7 +63,7 @@ public interface StudentDAO {
    public void delete(Integer id);
    public void update(Integer id, Integer age);
 }
-3.
+3. define access object implements
 public class StudentJDBCTemplate implements StudentDAO {
    private DataSource dataSource;
    private JdbcTemplate jdbcTemplateObject;
@@ -86,7 +101,7 @@ public class StudentJDBCTemplate implements StudentDAO {
       return;
    }
 }
-4.
+4.define a mapping
 public class StudentMapper implements RowMapper<Student> {
    public Student mapRow(ResultSet rs, int rowNum) throws SQLException {
       Student student = new Student();
@@ -96,7 +111,7 @@ public class StudentMapper implements RowMapper<Student> {
       return student;
    }
 }
-5.
+5. define a main
 public class MainApp {
    public static void main(String[] args) {
       ApplicationContext context = new ClassPathXmlApplicationContext("Beans.xml"); //load beans:
