@@ -1,5 +1,7 @@
 ```
-Step 1 - Setup Java Development Kit (JDK)
+Example Code:
+https://github.com/hqzhang/cloudtestbed/tree/master/SpringJDBCTemplate
+Step 1 - Setup Java Development Kit (JDK)[Spring Example Code](https://github.com/hqzhang/cloudtestbed/tree/master/SpringJDBCTemplate)
 
 Step 2 - download Apache Common Logging API
          download Spring package
