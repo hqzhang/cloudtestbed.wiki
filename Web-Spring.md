@@ -5,9 +5,9 @@ Spring Installation Procedure
 Step 1 - Setup Java Development Kit (JDK)
          http://www.oracle.com/technetwork/java/javase/downloads/index.html
 Step 2 - Setup Eclipse IDE
-         https://www.eclipse.org/downloads/
+         https://www.eclipse.org/downloads/download.php?file=/oomph/epp/oxygen/R2/eclipse-inst-win64.exe
 Step 3 - install MySQL and set password
-         https://dev.mysql.com/downloads/file/?id=473309
+         https://dev.mysql.com/get/Downloads/MySQL-5.5/mysql-5.5.58-win32.msi
    run: mysql -u root -p  with password
    create database userdb;
    CREATE TABLE user(
@@ -23,9 +23,12 @@ REPLACE INTO `user` (`user_id`, `first_name`, `last_name`, `gender`, `city`) VAL
  (907, 'Anamika', 'Singh', 'female', 'meerut'); 
   
 Step 4 - Download all libraries
-         Apache Common Logging API: https://commons.apache.org/logging/
-         Spring package: https://repo.spring.io/release/org/springframework/spring/5.0.2.RELEASE/spring-framework-5.0.2.RELEASE-dist.zip
-         download mysql connector:https://dev.mysql.com/downloads/connector/j/
+         1.Apache Common Logging API: 
+             http://www-eu.apache.org/dist//commons/logging/binaries/commons-logging-1.2-bin.zip
+         2. Spring package: 
+             https://repo.spring.io/release/org/springframework/spring/5.0.2.RELEASE/spring-framework-5.0.2.RELEASE-dist.zip
+         3. download mysql connector:
+             https://dev.mysql.com/get/Downloads/Connector-J/mysql-connector-java-5.1.45.zip
          
 Setp 5 - Creat a Project: Dynamic Web Project
         and add libraries above into lib directory.
