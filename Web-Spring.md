@@ -1,13 +1,16 @@
+
+Spring Installation Procedure
 [Spring Example Code](https://github.com/hqzhang/cloudtestbed/tree/master/SpringJDBCTemplate)
 ```
-Example Code:
-https://github.com/hqzhang/cloudtestbed/tree/master/SpringJDBCTemplate
 Step 1 - Setup Java Development Kit (JDK)
+         http://www.oracle.com/technetwork/java/javase/downloads/index.html
 Step 2 - Setup Eclipse IDE
+         https://www.eclipse.org/downloads/
 Step 3 - install MySQL and set password
-run: mysql -u root -p  with password
-create database userdb;
-CREATE TABLE user(
+         https://dev.mysql.com/downloads/file/?id=473309
+   run: mysql -u root -p  with password
+   create database userdb;
+   CREATE TABLE user(
    USER_ID   INT NOT NULL AUTO_INCREMENT,
    FIRST_NAME VARCHAR(20) NOT NULL,
    LAST_NAME VARCHAR(20) NOT NULL,
@@ -20,11 +23,10 @@ REPLACE INTO `user` (`user_id`, `first_name`, `last_name`, `gender`, `city`) VAL
  (907, 'Anamika', 'Singh', 'female', 'meerut'); 
   
 Step 4 - Download all libraries
-         Apache Common Logging API
-         Spring package
-         download mysql connector
-         https://commons.apache.org/logging/
-
+         Apache Common Logging API: https://commons.apache.org/logging/
+         Spring package: https://repo.spring.io/release/org/springframework/spring/5.0.2.RELEASE/spring-framework-5.0.2.RELEASE-dist.zip
+         download mysql connector:https://dev.mysql.com/downloads/connector/j/
+         
 Setp 5 - Creat a Project: Dynamic Web Project
         and add libraries above into lib directory.
 Web.xml for define  <web-app> /<servlet> 
