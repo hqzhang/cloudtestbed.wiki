@@ -6,7 +6,7 @@ Step 1 - Setup Java Development Kit (JDK)
          http://www.oracle.com/technetwork/java/javase/downloads/index.html
 Step 2 - Setup Eclipse IDE
          https://www.eclipse.org/downloads/download.php?file=/oomph/epp/oxygen/R2/eclipse-inst-win64.exe
-Step 3 - install MySQL and set password
+Step 3 - install MySQL and create table
          https://dev.mysql.com/get/Downloads/MySQL-5.5/mysql-5.5.58-win32.msi
    run: mysql -u root -p  with password
    create database userdb;
