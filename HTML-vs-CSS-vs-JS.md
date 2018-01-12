@@ -1,4 +1,5 @@
-
+How to Test
+Create three file test.html, myScript.js and myStyle and open test.html using chrome brawser.
 #HTML , CSS and JavaScript:
 ```
 HTML define content, CSS define format(style) and JavaScript define action:
