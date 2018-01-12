@@ -1,9 +1,8 @@
-How to Test
-Create three file test.html, myScript.js and myStyle and open test.html using chrome brawser.
+
 #HTML , CSS and JavaScript:
 ```
 HTML define content, CSS define format(style) and JavaScript define action:
-create following 3 files and open test.html, you will see whole web page.
+create following 3 files and open test.html using chrome brawser, you will see whole web page.
 ```
 #myScript.js file
 ```
