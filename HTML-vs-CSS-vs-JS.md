@@ -1,4 +1,3 @@
-```
 <html>
 <head>
    <title>C/C++ | Lingfa Yang
@@ -12,6 +11,7 @@
 <center><h1>C/C++: Basic to Advanced</h1>
 <a href="../index.html">Lingfa Yang</a>
 </center>
+</html>
 ```
 #HTML , CSS and JavaScript:
 ```
