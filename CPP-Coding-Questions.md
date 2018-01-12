@@ -1,7 +1,4 @@
-#thsijsfaf
-```
-afaf
-```
+
 <html>
 <head>
    <title>C/C++ | Lingfa Yang
