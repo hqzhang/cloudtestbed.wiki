@@ -28,3 +28,35 @@ func main() {
     fmt.Println("response Body:", string(body))
 }
 ```
+```
+import (
+    "encoding/json"
+    "log"
+    "net/http"
+    "io/ioutil"
+)
+
+type test_struct struct {
+    Test string
+}
+
+func test(rw http.ResponseWriter, req *http.Request) {
+    log.Println("enter handle()....")
+    body, err := ioutil.ReadAll(req.Body)
+    if err != nil {
+        panic(err)
+    }
+    log.Println(string(body))
+    var t test_struct
+    err = json.Unmarshal(body, &t)
+    if err != nil {
+         panic(err)
+    }
+    log.Println(t.Test)
+}
+
+func main() {
+    http.HandleFunc("/test", test)
+    log.Fatal(http.ListenAndServe(":8090",nil))
+}
+```
