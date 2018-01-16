@@ -137,4 +137,4 @@ public class MainApp {
 }
 ```
 Hibernate Procedure
-[Hibernate Example Code](https://github.com/hqzhang/cloudtestbed/tree/master/HibernateProj)
+[Hibernate Example Code](https://github.com/hqzhang/cloudtestbed/tree/master/HibernetProj)
