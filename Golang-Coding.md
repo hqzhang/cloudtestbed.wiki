@@ -3,27 +3,24 @@ package main
 import "fmt"
 //function def
 func say(s string) {
-	for i := 0; i < 5; i++ {
-		time.Sleep(100 * time.Millisecond)
-		fmt.Println(s)
-	}
+    for i := 0; i < 5; i++ {
+	time.Sleep(100 * time.Millisecond)
+	fmt.Println(s)
+    }
 }
 // Here's a basic interface for geometric shapes.
 type Shape interface {
     area() float64
 }
-
 type rect struct {
     width, height float64
 }
 type circle struct {
     radius float64
 }
-
 func (r rect) area() float64 {
     return r.width * r.height
 }
-
 func measure(g Shape) {
     fmt.Println(g)
     fmt.Println(g.area())
@@ -72,16 +69,129 @@ v := <-ch  // Receive from ch, and
 # sentence reverse
 ```
 package main
-import ("fmt"
-	"strings")
+
+import (
+       "fmt"
+       "time"
+       "log"
+       "runtime"
+       "math"
+       "strings"
+       )
+func add(a int,b int)int{
+    return a+b
+}
+func swap(a,b string)(string,string){
+    return b, a
+}
+func reverse(s string) string {
+	chars := []rune(s)
+	for i, j := 0, len(chars)-1; i < j; i, j = i+1, j-1 {
+		chars[i], chars[j] = chars[j], chars[i]
+	}
+	return string(chars)
+}
 func reverse_words(s string) string {
+        //make sentence to array
 	words := strings.Fields(s)
+        fmt.Println(words)
+        //swap the words
 	for i, j := 0, len(words)-1; i < j; i, j = i+1, j-1 {
 		words[i], words[j] = words[j], words[i]
 	}
 	return strings.Join(words, " ")
 }
-func main() {
-	fmt.Println(reverse_words("one two three"))
+func sumchannel(s []int, c chan int) {
+	sum := 0
+	for _, v := range s {
+		sum += v
+	}
+	c <- sum // send sum to c
+}
+
+type Pointer struct{
+     X float64
+     Y float64
+}
+type AbsIf interface {
+	Abs() float64
+}
+func (v *Pointer) Abs() float64 {
+	return math.Sqrt(v.X*v.X + v.Y*v.Y)
+}
+func main(){
+    //defer print
+    defer log.Println("Finally Hello world!") 
+    //time
+    fmt.Println("The time is", time.Now())
+    //log
+    log.Println("my log")
+    //debug
+    function, file, line, _ := runtime.Caller(1)
+    log.Printf("[debug] %s:%s %d", file, runtime.FuncForPC(function).Name(), line)
+    //math
+    log.Printf("sq root:%g : %d\n", math.Sqrt(2),add(6,4) )
+    //function
+    log.Println(swap("hi","world") )
+    //reverse
+    s := "Hello, playground"
+    fmt.Println(reverse_words(s))
+    //struct
+    pt:=Pointer{
+        X:8,
+        Y:7,
+    }
+    log.Println(pt)
+    log.Println(Pointer{5,9} )
+    //array vs slice
+    var myarr [10]int
+    myslice := make([]int,0, 10)
+    for i:=0; i<10; i++ {
+       myslice=append(myslice,i)
+    }
+    //slice changable
+    my:=myslice[5:9]
+    my[3]=99
+    for _,c:=range myslice {
+       log.Println(c)
+    }
+    //slice changable
+
+    log.Printf("%d,%d",len(myarr),cap(myarr) )
+    log.Printf("%d,%d",len(myslice),cap(myslice) )
+    
+    //map
+    m := make(map[string]Pointer)
+    m["Bell Labs"] = Pointer{
+		40, -74,
+    }
+    log.Println( m)
+    //method: (r receiver)function(param,...)
+    //interface
+    log.Println("Interface....")
+    var a AbsIf
+    v:=Pointer{3,4}
+    a=&v
+    log.Println(a.Abs())
+    
+    //interface type confirm
+    var b interface{} ="mystring"
+    t,ok:=b.(string)
+    log.Println(t,ok)
+    //flow control
+    //for without bracket no while
+    //if else without bracket(round)
+    //switch defer
+    //go routine
+    go reverse_words("hello world")
+    //ch <- v    // Send v to channel ch.
+    //v := <-ch  // Receive from ch, and
+    ss := []int{7, 2, 8, -9, 4, 0}
+    
+    c := make(chan int)
+    go sumchannel(ss[len(ss)/2:], c)
+    x := <-c // receive from c
+
+    fmt.Println(x )
 }
 ```
