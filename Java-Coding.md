@@ -1,16 +1,20 @@
 ```
 import java.util.*; 
-class Base {
+abstract class Base { //use extends for abstract method declaration and variable
    Base(){
      System.out.println("enter Base()");
    }
+   abstract void draw();  
 }
-interface Shape {
+interface Shape {    //use implements for method declaration
    void run();
 }
-class Derive extends Base implements Shape {
+class Derive extends Base implements Shape {  //for abstract and interface
    public Derive() {
      System.out.println("enter Derive()");
+   }
+   public void draw(){
+     System.out.println("enter draw()");
    }
    public void run(){
      System.out.println("enter run()");
@@ -64,9 +68,10 @@ public class Hello {
            String aValue = map.get(aKey);
            System.out.println("" + aKey + ":" + aValue);
         } 
-        //show object
+        //show object from inheritence and implement from abstract and interface.
         Derive dv=new Derive();
         dv.run();
+        dv.draw();
   }
 }
 
