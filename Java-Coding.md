@@ -8,9 +8,7 @@ class Base {
 interface Shape {
    void run();
 }
-
 class Derive extends Base implements Shape {
-  
    public Derive() {
      System.out.println("enter Derive()");
    }
@@ -18,10 +16,7 @@ class Derive extends Base implements Shape {
      System.out.println("enter run()");
    }
 }
-
-
 public class Hello {
-
     public static void main(String[] args) {
         // Prints "Hello, World" to the terminal window.
         // show List 
@@ -76,4 +71,36 @@ public class Hello {
 }
 
 ```
-# thread coding
+# java test
+public class MessageUtil {
+   private String message;
+   public MessageUtil(String message){
+      this.message = message;
+   }
+   public String printMessage(){
+      System.out.println(message);
+      return message;
+   }   
+}  
+#test code
+import org.junit.Test;
+import org.junit.runner.JUnitCore;
+import org.junit.runner.Result;
+import org.junit.runner.notification.Failure;
+import static org.junit.Assert.assertEquals;
+
+public class TestJunit {
+   String message = "Hello World";	
+   MessageUtil messageUtil = new MessageUtil(message);
+   @Test
+   public void testPrintMessage() {
+      assertEquals(message,messageUtil.printMessage());
+   }
+   public static void main(String[] args) {
+	      Result result = JUnitCore.runClasses(TestJunit.class);		
+	      for (Failure failure : result.getFailures()) {
+	         System.out.println(failure.toString());
+	      }	
+	      System.out.println(result.wasSuccessful());
+	   }
+}
