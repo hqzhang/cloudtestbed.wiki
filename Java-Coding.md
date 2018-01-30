@@ -77,6 +77,7 @@ public class Hello {
 
 ```
 # java test
+```
 public class MessageUtil {
    private String message;
    public MessageUtil(String message){
@@ -87,7 +88,9 @@ public class MessageUtil {
       return message;
    }   
 }  
+```
 #test code
+```
 import org.junit.Test;
 import org.junit.runner.JUnitCore;
 import org.junit.runner.Result;
@@ -109,3 +112,4 @@ public class TestJunit {
 	      System.out.println(result.wasSuccessful());
 	   }
 }
+```
