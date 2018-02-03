@@ -195,3 +195,28 @@ func main(){
     fmt.Println(x )
 }
 ```
+#Remove Dumplicate
+```
+func removeDuplicates(elem []int) []int {
+    // Use map to record duplicates as we find them.
+    flag := map[int]bool{}
+    result := []int{}
+    for idx := range elem {
+        if flag[elem[idx]] != true {
+            // Record this element as an encountered element.
+            flag[elem[idx]] = true
+            // Append to result slice.
+            result = append(result, elem[idx])
+        }
+    }
+    // Return the new slice.
+    return result
+}
+func main() {
+    elements := []int{1,2,2,3,3,3,4,4,4,4}
+    fmt.Println(elements)
+    // Test our method.
+    result := removeDuplicates(elements)
+    fmt.Println(result)
+}
+```
