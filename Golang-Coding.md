@@ -220,3 +220,6 @@ func main() {
     fmt.Println(result)
 }
 ```
+#Stack implement
+```
+```
