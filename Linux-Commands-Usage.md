@@ -56,9 +56,14 @@ var="foo"
 if [ "$var" = "foo" ]; then
     echo expression evaluated as true
 fi
-#input
+#input Name
 echo Please, enter your name
-#read NAME
+read NAME
 echo "Hi $NAME!" 
+
+#operation
+a=1
+b=2
+c=$(($a+$b))
 
 ```
