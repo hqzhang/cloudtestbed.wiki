@@ -19,9 +19,8 @@ logging.
 # Kubernetes Layers
 ```
 service --(kube-proxy) label: myapp
-selector: myapp
 endpointer --
-ReplicationController  --( controller-manager)
-selector: myapp
+ReplicationController:selector: myapp; label: mayapp--( controller-manager)
+deployment label: myapp; selector myapp
 pod--(docker) label: myapp
 ```
