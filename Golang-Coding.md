@@ -262,3 +262,27 @@ func main(){
     fmt.Println(s.Pop())
 }
 ```
+# Unit Testing
+```
+hello.go:
+package main
+import "fmt"
+func Sum(x int, y int) int {
+    return x + y
+}
+func main() {
+    fmt.Println("5+5=",Sum(5, 5))
+}
+
+hello_test.go
+package main
+import "testing"
+func TestSum(t *testing.T) {
+    total := Sum(5, 5)
+    if total != 10 {
+       t.Errorf("Sum was incorrect, got: %d, want: %d.", total, 10)
+    }
+}
+# do testing
+go test
+```
