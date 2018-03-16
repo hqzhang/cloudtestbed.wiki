@@ -1,5 +1,22 @@
 ```
+notes for golang
+#create a keypair map
+m=make(map[string]interface{})
+#function with interface
+func myprint(a interface{}){
+     fmt.Println(a)
+}
+#basic type
+int  int8  int16  int32  int64
+uint uintN uintptr
+byte = uint8
+rune = int32
+float32 floatN
+complex64 complexN
+#
+
 package main
+
 import "fmt"
 //function def
 func say(s string) {
