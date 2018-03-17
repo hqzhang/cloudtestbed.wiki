@@ -1,5 +1,5 @@
 ```
-notes for golang
+#Notes for golang
 #create a keypair map
 m=make(map[string]interface{})
 #function with interface
@@ -34,6 +34,11 @@ p := make([][]uint8, dy)
 for i := 0; i < dy; i++ {
 p[i] = make([]uint8, dx)
 }
+//function and method
+(v X)function()==function(v X)
+//interface
+var a Abser //interface
+a.Abs()     // interface to specified
 // draw
 for y, _ := range p {
     for x, _ := range p[y] {
