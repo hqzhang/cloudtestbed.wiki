@@ -37,7 +37,9 @@ p[i] = make([]uint8, dx)
 //function and method
 (v X)function()==function(v X)
 //interface
-var a Abser //interface
+var a Shape //interface
+var b circle //class
+a=b
 a.Abs()     // interface to specified
 // draw
 for y, _ := range p {
