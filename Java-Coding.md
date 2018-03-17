@@ -15,6 +15,11 @@ ll.remove(val) or remove(2)
 HashMap<Integer,String> hm=new HashMap<Integer,String>()
 hm.put("name","emily")
 hm.remove(key)
+//for loop
+String array[] = {"Ron", "Harry", "Hermoine"};
+for (String x:array){
+      System.out.println(x);
+}
 
 ```
 ```
