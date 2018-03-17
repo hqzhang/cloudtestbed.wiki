@@ -1,4 +1,19 @@
 ```
+#PYthon Notes:
+#Standard Data type
+Numbers
+String
+List
+Tuple
+Dictionary
+#Basic type
+counter = 100          # An integer assignment
+miles   = 1000.0       # A floating point
+name    = "John"       # A string
+#advanced type
+
+```
+```
 #!/usr/bin/python
 import time;
 import logging
