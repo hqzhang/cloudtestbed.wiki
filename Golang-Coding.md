@@ -13,10 +13,11 @@ byte = uint8
 rune = int32
 float32 floatN
 complex64 complexN
-# advanced type
+# struc type
 type A struct
 a:=A{a,b,c,d}
 a:=A{A:a,B:b,C:c,D:d}
+# array
 var a [10]int
 a:=[10]int{1,2,3,4,5,6,7,8,9,0}
 #slice,point to arrays
@@ -24,6 +25,10 @@ var []int
 a:=[]int{1,2,3,4,5}
 a=append(a,6)
 a := make([]int, 0, 5)
+# maps
+a:=make(map[string]interface{})
+a["name"]="emily"
+a["age"]=18
 delete(m, key)
 val, ok=a[key]
 #range
