@@ -6,7 +6,7 @@ m=make(map[string]interface{})
 func myprint(a interface{}){
      fmt.Println(a)
 }
-#basic type
+#basic number type
 int  int8  int16  int32  int64
 uint uintN uintptr
 byte = uint8
