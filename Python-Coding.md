@@ -1,11 +1,15 @@
 ```
 #PYthon Notes:
 #Standard Data type
-Numbers
-String
-List
-Tuple
-Dictionary
+Numbers: int/long/float/complex
+String: name = "John"
+List[]: list = [ 'abcd', 786 , 2.23, 'john', 70.2 ]
+Tuple():  tuple = ( 'abcd', 786 , 2.23, 'john', 70.2  ) //const cannot be changed
+Dictionary:
+tinydict = {'name': 'john','code':6734, 'dept': 'sales'}
+dict = {}
+dict['one'] = "This is one"
+dict[2]     = "This is two"
 #Basic type
 counter = 100          # An integer assignment
 miles   = 1000.0       # A floating point
