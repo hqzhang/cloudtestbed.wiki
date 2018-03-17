@@ -22,7 +22,22 @@ a:=[10]int{1,2,3,4,5,6,7,8,9,0}
 #slice,point to arrays
 var []int
 a:=[]int{1,2,3,4,5}
-
+a=append(a,6)
+a := make([]int, 0, 5)
+#range
+for i, v := range a
+#picture
+// allocate
+p := make([][]uint8, dy)
+for i := 0; i < dy; i++ {
+p[i] = make([]uint8, dx)
+}
+// draw
+for y, _ := range p {
+    for x, _ := range p[y] {
+        p[y][x] = uint8(x^y)
+    }
+}
 package main
 
 import "fmt"
