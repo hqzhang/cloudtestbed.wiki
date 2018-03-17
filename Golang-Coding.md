@@ -41,6 +41,16 @@ var a Shape //interface
 var b circle //class
 a=b
 a.Abs()     // interface to specified
+//channel
+c := make(chan int,10) //create buffer
+go sum(c) // c<-ch
+x:=<-c
+#mutex
+sync.Mutex
+Lock() Unlock(()
+//initialize
+var a int=1
+a:=1
 // draw
 for y, _ := range p {
     for x, _ := range p[y] {
