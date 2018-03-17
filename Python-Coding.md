@@ -5,6 +5,8 @@ Numbers: int/long/float/complex
 String: name = "John"
 List[]: list = [ 'abcd', 786 , 2.23, 'john', 70.2 ]
 Tuple():  tuple = ( 'abcd', 786 , 2.23, 'john', 70.2  ) //const cannot be changed
+for var in list/tuple:
+    print var
 Dictionary:
 tinydict = {'name': 'john','code':6734, 'dept': 'sales'}
 dict = {}
