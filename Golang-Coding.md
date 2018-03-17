@@ -24,6 +24,8 @@ var []int
 a:=[]int{1,2,3,4,5}
 a=append(a,6)
 a := make([]int, 0, 5)
+delete(m, key)
+val, ok=a[key]
 #range
 for i, v := range a
 #picture
@@ -38,6 +40,8 @@ for y, _ := range p {
         p[y][x] = uint8(x^y)
     }
 }
+```
+```
 package main
 
 import "fmt"
