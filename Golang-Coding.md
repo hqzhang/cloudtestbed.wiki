@@ -13,7 +13,15 @@ byte = uint8
 rune = int32
 float32 floatN
 complex64 complexN
-#
+# advanced type
+type A struct
+a:=A{a,b,c,d}
+a:=A{A:a,B:b,C:c,D:d}
+var a [10]int
+a:=[10]int{1,2,3,4,5,6,7,8,9,0}
+#slice,point to arrays
+var []int
+a:=[]int{1,2,3,4,5}
 
 package main
 
