@@ -12,6 +12,7 @@ tinydict = {'name': 'john','code':6734, 'dept': 'sales'}
 dict = {}
 dict['one'] = "This is one"
 dict[2]     = "This is two"
+delete dict['one']
 #Basic type
 counter = 100          # An integer assignment
 miles   = 1000.0       # A floating point
