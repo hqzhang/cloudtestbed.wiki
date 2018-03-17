@@ -1,4 +1,13 @@
 ```
+Java Notes:
+byte/short/int/long/float/double/boolean/char;
+int[] intArray = new int[10];
+int[] intArray = new int[]{ 1,2,3,4,5,6,7,8,9,10 }; 
+String greeting = "Hello world!";
+char[] helloArray = { 'h', 'e', 'l', 'l', 'o', '.' };
+String helloString = new String(helloArray);  
+```
+```
 import java.util.*; 
 abstract class Base { //use extends for abstract method declaration and variable
    Base(){
