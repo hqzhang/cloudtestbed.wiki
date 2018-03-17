@@ -40,6 +40,12 @@ for y, _ := range p {
         p[y][x] = uint8(x^y)
     }
 }
+//wordCount
+m := make(map[string]int)
+	a := strings.Fields(s)
+	for _, v := range a {
+		m[v]++
+	}
 ```
 ```
 package main
