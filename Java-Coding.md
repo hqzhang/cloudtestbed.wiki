@@ -9,6 +9,13 @@ String helloString = new String(helloArray);
 Hashtable is synchronized, whereas HashMap is not. 
 Hashtable does not allow null keys/values.  .
 HashMap could easily swap out the HashMap for a LinkedHashMap. 
+LinkedList<String> ll=new LinkedList<String>()
+ll.add(val)
+ll.remove(val) or remove(2)
+HashMap<Integer,String> hm=new HashMap<Integer,String>()
+hm.put("name","emily")
+hm.remove(key)
+
 ```
 ```
 import java.util.*; 
