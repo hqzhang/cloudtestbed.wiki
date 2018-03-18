@@ -26,8 +26,12 @@ pod--(docker) label: myapp
 ```
 
 #Paas Program: Povital Cloud Foundry
+  OSI:
+  SaaS: App/Data/Runtime/Middleware/OS/Virtualization/Server/storage/Network
+  PaaS: App/Data//Runtime/Middleware/OS/Virtualization/Server/storage/Network
+  IaaS: App/Data/Runtime/Middleware/OS//Virtualization/Server/storage/Network
+ Deploy PCF  
   signup with https://account.run.pivotal.io/z/uaa/sign-up
-
   570  git clone https://github.com/cloudfoundry-samples/cf-sample-app-spring.git
   573  cd cf-sample-app-spring/
   576  cf login -a https://api.run.pivotal.io
