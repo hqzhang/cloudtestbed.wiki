@@ -45,5 +45,14 @@ pod--(docker) label: myapp
   588  cf restart cf-spring
   589  cf services
 brawser:
-http://cf-spring-tired-emu.cfapps.io/
+route http://cf-spring-tired-emu.cfapps.io/
+app: cf-spring (in manifest.yml)
+member: zhanghongqi@hotmail.com
+org: zhq-org
+space: development
+domains: apps.internal   SHARED
+         cf-tcpapps.io   SHARED
+         cfapps.io     SHARED
+
+
 ```
