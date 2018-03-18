@@ -24,3 +24,20 @@ ReplicationController:selector: myapp; label: mayapp--( controller-manager)
 deployment label: myapp; selector myapp
 pod--(docker) label: myapp
 ```
+
+#Paas Program: Povital Cloud Foundry
+  signup with https://account.run.pivotal.io/z/uaa/sign-up
+
+  570  git clone https://github.com/cloudfoundry-samples/cf-sample-app-spring.git
+  573  cd cf-sample-app-spring/
+  576  cf login -a https://api.run.pivotal.io
+  582  cf push
+  583  cf logs cf-spring --recent
+  584  cf logs cf-spring
+  585  cf marketplace -s elephantsql
+  586  cf create-service elephantsql turtle cf-spring-db
+  587  cf bind-service cf-spring cf-spring-db
+  588  cf restart cf-spring
+  589  cf services
+brawser:
+http://cf-spring-tired-emu.cfapps.io/
