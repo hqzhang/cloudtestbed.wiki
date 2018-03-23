@@ -18,6 +18,23 @@ logging.
 ```
 # Kubernetes Layers
 ```
+#Deploy a app
+1. deploy kube cluster
+   minikube start
+   kubectl get nodes
+2 Deploying an App by deployment
+   kubectl run kubernetes-bootcamp --image=gcr.io/google-samples/kubernetes-bootcamp:v1 --port=8080
+   kubectl get deployments
+   kubectl get rs
+   kubectl get pods
+   kubectl proxy ; curl http://localhost:8001/version
+3. expose App by service
+   kubectl expose deployment/kubernetes-bootcamp --type="NodePort" --port 8080
+   kubectl get services
+   export NODE_PORT=$(kubectl get services/kubernetes-bootcamp -o go-template='{{(index .spec.ports 0).nodePort}}')
+   echo NODE_PORT=$NODE_PORT
+   curl $(minikube ip):$NODE_PORT
+
 service --(kube-proxy) label: myapp
 endpointer --
 ReplicationController:selector: myapp; label: mayapp--( controller-manager)
