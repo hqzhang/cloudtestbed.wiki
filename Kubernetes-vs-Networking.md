@@ -18,7 +18,7 @@ logging.
 ```
 # Kubernetes Layers
 ```
-#Deploy a app
+#Deploy a app using CMD
 1. deploy kube cluster
    minikube start
    kubectl get nodes
@@ -38,6 +38,42 @@ logging.
    curl $(minikube ip):$NODE_PORT
 4. add more label or override.
    kubectl label --overwrite pod $POD_NAME app=v1
+
+#Deploy a app using YML
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx
+  labels:
+    app: nginx
+spec:
+  containers:
+  - name: nginx
+    image: nginx
+    ports:
+    - containerPort: 80
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-deployment
+spec:
+  selector:
+    matchLabels:
+      app: nginx
+  replicas: 2 # tells deployment to run 2 pods matching the template
+  template: # create pods using pod definition in this template
+    metadata:
+      # unlike pod-nginx.yaml, the name is not included in the meta data as a unique name is
+      # generated from the deployment name
+      labels:
+        app: nginx
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:1.7.9
+        ports:
+        - containerPort: 80
+
 
 service --(kube-proxy) label: myapp
 endpointer --
