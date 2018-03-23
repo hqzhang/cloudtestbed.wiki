@@ -24,18 +24,21 @@ logging.
    kubectl get nodes
 2 Deploying an App by deployment
    kubectl run kubernetes-bootcamp --image=gcr.io/google-samples/kubernetes-bootcamp:v1 --port=8080
+   (kubectl create -f demployment.yml)
    kubectl get deployments
    kubectl get rs
    kubectl get pods
    kubectl proxy ; curl http://localhost:8001/version
 3. expose App by service
    kubectl expose deployment/kubernetes-bootcamp --type="NodePort" --port 8080
+   (kubectl create -f service.yml)
    kubectl get services
    export NODE_PORT=$(kubectl get services/kubernetes-bootcamp -o go-template='{{(index .spec.ports 0).nodePort}}')
    echo NODE_PORT=$NODE_PORT
    curl $(minikube ip):$NODE_PORT
-4. add more label
-   kubectl label pod $POD_NAME app=v1
+4. add more label or override.
+   kubectl label --overwrite pod $POD_NAME app=v1
+
 service --(kube-proxy) label: myapp
 endpointer --
 ReplicationController:selector: myapp; label: mayapp--( controller-manager)
