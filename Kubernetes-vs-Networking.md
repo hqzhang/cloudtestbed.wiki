@@ -40,18 +40,7 @@ logging.
    kubectl label --overwrite pod $POD_NAME app=v1
 
 #Deploy a app using YML
-apiVersion: v1
-kind: Pod
-metadata:
-  name: nginx
-  labels:
-    app: nginx
-spec:
-  containers:
-  - name: nginx
-    image: nginx
-    ports:
-    - containerPort: 80
+
 apiVersion: apps/v1
 kind: Deployment
 metadata:
