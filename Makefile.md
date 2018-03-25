@@ -47,6 +47,7 @@ public class App {
 
 compiling and running
 mvn compile
+mvn dependency:tree
 java -cp target/classes com.jenkov.app.App
 
 mvn package
