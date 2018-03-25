@@ -45,13 +45,15 @@ public class App {
         }
 }
 
-compiling and running
-mvn compile
-mvn dependency:tree
+
+mvn compile     //compile it
+mvn dependency:tree  //show deps
 java -cp target/classes com.jenkov.app.App
 
-mvn package
+mvn package    // jar it
 java -cp target/my-app-1.0-SNAPSHOT.jar com.jenkov.app.App
+
+mvn exec:exec   //run it
 
 ```
 6. ant compiler
