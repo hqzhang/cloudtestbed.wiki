@@ -26,7 +26,7 @@ $(SUBDIRS):
 
 5. maven compiler
 ```
-write pom.xml file:
+1). write pom.xml file:
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
@@ -37,9 +37,9 @@ write pom.xml file:
     <version>1.0.0</version>
 </project>
 
-write helloworld.java file into mkdir src/java/main/helloworld/
-package helloworld;
-public class HelloWorld {
+2). write helloworld.java file into mkdir src/main/java/com/jenkov/app
+package com.jenkov.app;
+public class App {
         public static void main(String args[]){
                 System.out.println("Hello World, Maven");
         }
@@ -47,10 +47,10 @@ public class HelloWorld {
 
 compiling and running
 mvn compile
-java -cp target/classes helloworld.HelloWorld
+java -cp target/classes com.jenkov.app.App
 
 mvn package
-java -cp target/my-app-1.0-SNAPSHOT.jar helloworld.HelloWorld
+java -cp target/my-app-1.0-SNAPSHOT.jar com.jenkov.app.App
 
 ```
 6. ant compiler
