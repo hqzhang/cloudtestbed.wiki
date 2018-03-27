@@ -1,3 +1,10 @@
+#Java compiling and executing
+```
+javac helloworld.java
+java -cp "entry:library:path" helloworld
+or export CLASSPATH=entry:library:path
+then java helloworld
+```
 ```
 Java Notes:
 byte/short/int/long/float/double/boolean/char;
