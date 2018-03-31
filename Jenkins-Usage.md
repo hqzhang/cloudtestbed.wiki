@@ -48,11 +48,11 @@ It is a center of continuous integration and continuous delivery for software de
 ```
 1.install jenkins 2.0
 2.create pipeline Job
-3.paste the jenkinsfile:
+3.create jenkinsfile in https://github.com/hqzhang/Mytest.git:
+     set jenkinsfile from github above and filename: jenkinsfile
 4.build now:
-pipeline {
+pipeline {it
     agent any
-
     stages {
         stage('Build') {
             steps {
