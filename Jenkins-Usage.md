@@ -49,6 +49,7 @@ It is a center of continuous integration and continuous delivery for software de
 1.install jenkins 2.0
 2.create pipeline Job
 3.paste the jenkinsfile:
+4.build now:
 pipeline {
     agent any
 
