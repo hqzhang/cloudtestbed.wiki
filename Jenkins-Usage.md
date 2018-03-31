@@ -45,3 +45,26 @@ It is a center of continuous integration and continuous delivery for software de
   Post-build Actions: Archive artifacts
 ```
 # About Jenkins pipeline and Jenkinsfile
+```
+pipeline {
+    agent any
+
+    stages {
+        stage('Build') {
+            steps {
+                echo 'Building..'
+            }
+        }
+        stage('Test') {
+            steps {
+                echo 'Testing..'
+            }
+        }
+        stage('Deploy') {
+            steps {
+                echo 'Deploying....'
+            }
+        }
+    }
+}
+```
