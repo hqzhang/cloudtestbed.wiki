@@ -46,6 +46,9 @@ It is a center of continuous integration and continuous delivery for software de
 ```
 # About Jenkins pipeline and Jenkinsfile
 ```
+1.install jenkins 2.0
+2.create pipeline Job
+3.paste the jenkinsfile:
 pipeline {
     agent any
 
