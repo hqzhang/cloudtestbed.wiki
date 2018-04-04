@@ -130,7 +130,23 @@ func main() {
 
 ```
 # thread coding
-
+func main() {
+    var wg sync.WaitGroup
+    for i := 0; i < 10; i++ {
+        wg.Add(1)
+        go func() {
+            longOp()
+            wg.Done()
+        }()
+    }
+    // will wait until wg.Done is called 10 times
+    // since we made wg.Add(1) call 10 times
+    wg.Wait()
+}
+func longOp() {
+    time.Sleep(time.Second * 2)
+    fmt.Println("long op done")
+}
 # channal coding
 ```
 ch <- v    // Send v to channel ch.
