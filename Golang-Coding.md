@@ -130,6 +130,7 @@ func main() {
 
 ```
 # thread coding
+```
 func main() {
     var wg sync.WaitGroup
     for i := 0; i < 10; i++ {
@@ -147,6 +148,7 @@ func longOp() {
     time.Sleep(time.Second * 2)
     fmt.Println("long op done")
 }
+```
 # channal coding
 ```
 ch <- v    // Send v to channel ch.
