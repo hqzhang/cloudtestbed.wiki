@@ -19,6 +19,8 @@ DNS
 WebUI
 monitoring
 logging.
+monitor:
+cAdviser---->heapster----infuxdb(Grafana)
 ```
 # Kubernetes Layers
 ```
