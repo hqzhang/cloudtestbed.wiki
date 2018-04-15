@@ -1,3 +1,21 @@
+# Networking Shell Script
+```
+#bridge
+"sudo brctl addbr br0;",
+"sudo ip link set br0 up;",
+"sudo brctl addif br0 eth0;",
+"sudo ip addr add \"" + contIP + "\" dev br0;",
+"sudo ip addr del \"" + TargIP + "\" dev eth0;",
+"sudo ip route add \"" + routeIP + "\" dev br0;",
+"sudo ip link add webi0 type veth peer name webe0;",
+"sudo brctl addif br0 webe0;",
+"sudo ip link set netns $(exec docker inspect --format '{{ .State.Pid }}' " + contName + ") dev webi0;",
+"sudo nsenter -t $(exec docker inspect --format '{{ .State.Pid }}' " + contName + ") -n ip link set webi0 up;",
+"sudo nsenter -t $(exec docker inspect --format '{{ .State.Pid }}' " + contName + ") -n ip addr add \"" + TargIP + "\" dev webi0",
+"#sudo nsenter -t $(exec docker inspect --format '{{ .State.Pid }}' " + contName + ") -n ip route del default;",
+"#sudo nsenter -t $(exec docker inspect --format '{{ .State.Pid }}' " + contName + ") -n ip route add default via \"172.17.42.1\" dev webi0;",
+```
+
 # Docker Container Networking
 ```
 https://raw.githubusercontent.com/jpetazzo/pipework/master/pipework
