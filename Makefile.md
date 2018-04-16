@@ -37,7 +37,8 @@ $(SUBDIRS):
     <version>1.0.0</version>
 </project>
 
-2). write helloworld.java file into mkdir src/main/java/com/jenkov/app
+2). mkdir -p src/main/java/com/jenkov/app 
+and then create App.java in it
 package com.jenkov.app;
 public class App {
         public static void main(String args[]){
@@ -45,15 +46,15 @@ public class App {
         }
 }
 
+3) mvn compile     //compile it into target/classes
 
-mvn compile     //compile it
-mvn dependency:tree  /f/show deps
-java -cp target/classes com.jenkov.app.App
+4) mvn dependency:tree  /f/show deps
 
-mvn package    // jar it
+5) mvn package     // jar it into target/
 
-mvn exec:exec   //run it
-java -cp target/my-app-1.0-SNAPSHOT.jar com.jenkov.app.App //run it
+6) mvn exec:exec   //run it by pom.xml
+   java -cp target/classes  com.jenkov.app.App               //run it by class
+   java -cp target/my-app-1.0-SNAPSHOT.jar com.jenkov.app.App //run it by jar
 
 ```
 6. ant compiler
