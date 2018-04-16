@@ -47,13 +47,13 @@ public class App {
 
 
 mvn compile     //compile it
-mvn dependency:tree  //show deps
+mvn dependency:tree  /f/show deps
 java -cp target/classes com.jenkov.app.App
 
 mvn package    // jar it
-java -cp target/my-app-1.0-SNAPSHOT.jar com.jenkov.app.App
 
 mvn exec:exec   //run it
+java -cp target/my-app-1.0-SNAPSHOT.jar com.jenkov.app.App //run it
 
 ```
 6. ant compiler
