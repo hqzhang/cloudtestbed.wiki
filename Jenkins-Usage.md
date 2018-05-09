@@ -1,8 +1,9 @@
-# start
+# start Jenkins on mac
 sudo launchctl load /Library/LaunchDaemons/org.jenkins-ci.plist
 
-# stop
+# stop Jenkins on mac
 sudo launchctl unload /Library/LaunchDaemons/org.jenkins-ci.plist
+
 #****************How to Install Jenkins***********
 ```
 Jenkins is a schedulor server for executing git or shell script.
