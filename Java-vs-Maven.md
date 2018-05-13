@@ -42,7 +42,7 @@ java -jar ExecutableOne.jar
                        -DartifactId=my-main       \
                        -DarchetypeArtifactId=maven-archetype-quickstart   \
                        -DinteractiveMode=false
-   1) add ExecutableOne.jar under libs
+   1) add ExecutableOne.jar under out/libs
    2) add com.exec.two.App.java
   package com.exec.two;                                                                                                                                                                  
 import com.exec.one.service.MagicService;                                                                                                                                              
@@ -60,6 +60,8 @@ Class-Path: .
 Main-Class: com.exec.two.App
 
 4. Compile , package and run the code
+javac -cp ./src/main/java:./libs/ExecutableOne.jar ./src/main/java/com/exec/two/*.java -d ./out/
+
 ```
 
 
