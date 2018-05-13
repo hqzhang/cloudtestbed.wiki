@@ -56,12 +56,13 @@ public class App {
 }
    3) add manifest.mf
 Manifest-Version: 1.0                                                                                                                                                                  
-Class-Path: .                                                                                                                                                                          
+Class-Path: lib/ExecutableOne.jar                                                                                                                                                                         
 Main-Class: com.exec.two.App
 
 4. Compile , package and run the code
 javac -cp ./src/main/java:./libs/ExecutableOne.jar ./src/main/java/com/exec/two/*.java -d ./out/
-
+jar cvfm ExecutableTwo.jar META-INF/MANIFEST.MF -C ./out/ .
+java -jar ExecutableTwo.jar
 ```
 
 
