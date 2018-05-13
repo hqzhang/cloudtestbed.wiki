@@ -28,7 +28,7 @@ This wiki will demo cloud related coding and tools shown as followings:
 * [Web Spring and Hibernate](https://github.com/hqzhang/cloudtestbed/wiki/Web-Spring)
 
 ===Database Access===
-* [SQL vs NonSQL](https://github.com/hqzhang/cloudtestbed/wiki/SQL-vs-NonSQL)
+* [Java vs Maven](https://github.com/hqzhang/cloudtestbed/wiki/Java-vs-Maven)
 * [Setup ETCD Cluster](https://github.com/hqzhang/cloudtestbed/wiki/Setup-ETCD-Cluster)
 * [MongDB usage](https://github.com/hqzhang/cloudtestbed/wiki/MongDB-usage)
 * [MySQL usage](https://github.com/hqzhang/cloudtestbed/wiki/MySQL-usage)
