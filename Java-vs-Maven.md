@@ -30,11 +30,11 @@ public class MagicService {
 3) add manifest.mf
 Manifest-Version: 1.0                                                                                                                                                                  
 Class-Path: .                                                                                                                                                                          
-Main-Class: com.exec.one.App
+Main-Class: com.exec.one.Main
 
 2. Compile the Code and pacakge and run
 javac -cp ./src/main/java  ./src/main/java/com/exec/one/*.java ./src/main/java/com/exec/one/**/*.java -d ./out/
-jar cvfm ExecutableOne.jar ./src/main/resources/META-INF/MANIFEST.MF -C ./out/ .
+jar cvfm ExecutableOne.jar src/main/resources/META-INF/MANIFEST.MF -C ./out/ .
 java -jar ExecutableOne.jar
 
 3. Use the Jar as Libray
@@ -44,24 +44,38 @@ java -jar ExecutableOne.jar
                        -DinteractiveMode=false
    1) add ExecutableOne.jar under out/libs
    2) add com.exec.two.App.java
-  package com.exec.two;                                                                                                                                                                  
-import com.exec.one.service.MagicService;                                                                                                                                              
-public class App {                                                                                                                                                                    
-    public static void main(String[] args){                                                                                                                                            
-        System.out.println("Executable-Two Main");                                                                                                                                     
-        MagicService service = new MagicService();                                                                                                                                     
-        System.out.println("MagicService from Executable-ONE");                                                                                                                        
-        System.out.println("MESSAGE: " + service.getMessage());                                                                                                                        
-     }                                                                                                                                                                                  
+package com.exec.two;
+
+import com.exec.one.service.MagicService;
+import com.google.common.hash.Hashing;
+import java.nio.charset.StandardCharsets;
+public class Main {
+    public static void main(String[] args){
+        System.out.println("Executable-Two Main");
+        MagicService service = new MagicService();
+        System.out.println("MagicService from Executable-ONE");
+        System.out.println("MESSAGE: " + service.getMessage());
+        String ssn="999-99-999";
+        String dob="02/03/1966";
+        System.out.println(generateHashed(ssn,dob));
+    }
+    public static String generateHashed(String ssn, String dob) {
+        String sum=ssn+dob;
+        final String hash = Hashing.sha256()
+                            .hashString(sum, StandardCharsets.UTF_8).toString();
+        return hash;
+   }
 }
    3) add manifest.mf
 Manifest-Version: 1.0                                                                                                                                                                  
-Class-Path: lib/ExecutableOne.jar                                                                                                                                                                         
+Class-Path: libs/ExecutableOne.jar libs/guava-20.0.jar                                                                                                                                                                       
 Main-Class: com.exec.two.App
 
 4. Compile , package and run the code
-javac -cp ./src/main/java:./libs/ExecutableOne.jar ./src/main/java/com/exec/two/*.java -d ./out/
-jar cvfm ExecutableTwo.jar META-INF/MANIFEST.MF -C ./out/ .
+mkdir out
+javac -cp ./src/main/java:./libs/* ./src/main/java/com/exec/two/*.java -d ./out/
+cp -r libs out/
+jar cvfm ExecutableTwo.jar ./src/main/resources/META-INF/MANIFEST.MF -C ./out/ .
 java -jar ExecutableTwo.jar
 ```
 
