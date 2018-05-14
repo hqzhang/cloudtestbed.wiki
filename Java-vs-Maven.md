@@ -94,6 +94,84 @@ jar cvfm ExecutableTwo.jar ./src/main/resources/META-INF/MANIFEST.MF -C ./out/ .
 3) execute
 java -jar ExecutableTwo.jar
 ```
+#Using Maven to do the same thing
+```
+<project>
+ <modelVersion>4.0.0</modelVersion>
+ <groupId>localdomain.localhost.tutorial</groupId>
+ <artifactId>java-archive</artifactId>
+ <version>1.0-SNAPSHOT</version>
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <jdk.version>1.8</jdk.version>
+        <commons-lang3.version>3.7</commons-lang3.version>
+        <lombok.version>1.16.20</lombok.version>
+    </properties>
 
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>4.11</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Google Guava -->
+        <dependency>
+            <groupId>com.google.guava</groupId>
+            <artifactId>guava</artifactId>
+            <version>20.0</version>
+        </dependency>
+
+        <!-- Lombok -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>1.16.20</version>
+        </dependency>
+    </dependencies>
+    <build>
+        <plugins>
+            <plugin>
+                 <groupId>org.apache.maven.plugins</groupId>
+                 <artifactId>maven-dependency-plugin</artifactId>
+                 <executions>
+                    <execution>
+                      <id>copy-dependencies</id>
+                      <phase>prepare-package</phase>
+                        <goals>
+                           <goal>copy-dependencies</goal>
+                        </goals>
+                        <configuration>
+                            <outputDirectory>${project.build.directory}/classes/lib</outputDirectory>
+                            <overWriteReleases>false</overWriteReleases>
+                            <overWriteSnapshots>false</overWriteSnapshots>
+                            <overWriteIfNewer>true</overWriteIfNewer>
+                        </configuration>
+                      </execution>
+                  </executions>
+             </plugin>
+
+             <plugin>
+                 <groupId>org.apache.maven.plugins</groupId>
+                 <artifactId>maven-jar-plugin</artifactId>
+                 <configuration>
+                     <archive>
+                         <manifest>
+                              <addClasspath>true</addClasspath>
+
+                              <classpathPrefix>lib</classpathPrefix>
+                              <!-- Jar file entry point -->
+                              <mainClass>com.mycompany.api.utilities.sharedUtils</mainClass>
+
+                         </manifest>
+                      </archive>
+                 </configuration>
+             </plugin>
+        </plugins>
+    </build>
+</project>
+
+```
 
 
