@@ -33,8 +33,11 @@ Class-Path: .
 Main-Class: com.exec.one.Main
 
 2. Compile the Code and pacakge and run
+1) compile 
 javac -cp ./src/main/java  ./src/main/java/com/exec/one/*.java ./src/main/java/com/exec/one/**/*.java -d ./out/
-jar cvfm ExecutableOne.jar src/main/resources/META-INF/MANIFEST.MF -C ./out/ .
+2) package
+ jar cvfm ExecutableOne.jar src/main/resources/META-INF/MANIFEST.MF -C ./out/ .
+3) execute
 java -jar ExecutableOne.jar
 
 3. Use the Jar as Libray
@@ -45,7 +48,6 @@ java -jar ExecutableOne.jar
    1) add ExecutableOne.jar under out/libs
    2) add com.exec.two.App.java
 package com.exec.two;
-
 import com.exec.one.service.MagicService;
 import com.google.common.hash.Hashing;
 import java.nio.charset.StandardCharsets;
@@ -72,10 +74,13 @@ Class-Path: libs/ExecutableOne.jar libs/guava-20.0.jar
 Main-Class: com.exec.two.App
 
 4. Compile , package and run the code
+1) compile
 mkdir out
 javac -cp ./src/main/java:./libs/* ./src/main/java/com/exec/two/*.java -d ./out/
+2) package
 cp -r libs out/
 jar cvfm ExecutableTwo.jar ./src/main/resources/META-INF/MANIFEST.MF -C ./out/ .
+3) execute
 java -jar ExecutableTwo.jar
 ```
 
