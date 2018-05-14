@@ -4,7 +4,7 @@
 gcc -C main.c
 javac -cp ./src/main/java  ./src/main/java/com/exec/one/*.java ./src/main/java/com/exec/one/**/*.java -d ./out/
 2) package
-gcc  -Wall main.c -o main -lCPPfile //-Idir for header files . -Ldir for search dir
+gcc  -Wall main.c -o main -llib //-Idir for headerfiles . -Llibdir for search dir
 jar 
 2)link and package
 
