@@ -107,7 +107,6 @@ java -jar ExecutableTwo.jar
         <commons-lang3.version>3.7</commons-lang3.version>
         <lombok.version>1.16.20</lombok.version>
     </properties>
-
     <dependencies>
         <dependency>
             <groupId>junit</groupId>
@@ -115,14 +114,12 @@ java -jar ExecutableTwo.jar
             <version>4.11</version>
             <scope>test</scope>
         </dependency>
-
         <!-- Google Guava -->
         <dependency>
             <groupId>com.google.guava</groupId>
             <artifactId>guava</artifactId>
             <version>20.0</version>
         </dependency>
-
         <!-- Lombok -->
         <dependency>
             <groupId>org.projectlombok</groupId>
@@ -151,7 +148,6 @@ java -jar ExecutableTwo.jar
                       </execution>
                   </executions>
              </plugin>
-
              <plugin>
                  <groupId>org.apache.maven.plugins</groupId>
                  <artifactId>maven-jar-plugin</artifactId>
@@ -159,11 +155,9 @@ java -jar ExecutableTwo.jar
                      <archive>
                          <manifest>
                               <addClasspath>true</addClasspath>
-
                               <classpathPrefix>lib</classpathPrefix>
                               <!-- Jar file entry point -->
                               <mainClass>com.mycompany.api.utilities.sharedUtils</mainClass>
-
                          </manifest>
                       </archive>
                  </configuration>
