@@ -1,3 +1,14 @@
+#Compare with Gcc and Java
+```
+1)compile
+gcc -C main.c
+javac -cp ./src/main/java  ./src/main/java/com/exec/one/*.java ./src/main/java/com/exec/one/**/*.java -d ./out/
+2) package
+gcc  -Wall main.c -o main -lCPPfile //-Idir for header files . -Ldir for search dir
+jar 
+2)link and package
+
+```
 #Play Java using CLI
 ```
 1. Create Project with pom.xml
