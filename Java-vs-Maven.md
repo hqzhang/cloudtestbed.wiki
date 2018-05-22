@@ -3,10 +3,11 @@
 1)compile
 gcc -C main.c
 javac -cp ./src/main/java  ./src/main/java/com/exec/one/*.java ./src/main/java/com/exec/one/**/*.java -d ./out/
-2) package
+2) copy necessary files into ./out for java
+
+3) Link or package
 gcc  -Wall main.c -o main -llib //-Idir for headerfiles . -Llibdir for search dir
-jar 
-2)link and package
+jar jar cvfm ExecutableOne.jar src/main/resources/META-INF/MANIFEST.MF -C ./out/ .
 
 ```
 #Play Java using CLI
@@ -45,10 +46,12 @@ Main-Class: com.exec.one.Main
 
 2. Compile the Code and pacakge and run
 1) compile 
-javac -cp ./src/main/java  ./src/main/java/com/exec/one/*.java ./src/main/java/com/exec/one/**/*.java -d ./out/
-2) package
- jar cvfm ExecutableOne.jar src/main/resources/META-INF/MANIFEST.MF -C ./out/ .
-3) execute
+    javac -cp ./src/main/java  ./src/main/java/com/exec/one/*.java ./src/main/java/com/exec/one/**/*.java -d ./out/
+2) copy necessary files into ./out
+
+3) tar a package
+   jar cvfm ExecutableOne.jar src/main/resources/META-INF/MANIFEST.MF -C ./out/ .
+4) run/execute
 java -jar ExecutableOne.jar
 
 3. Use the Jar as Libray
