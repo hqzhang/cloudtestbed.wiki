@@ -1,5 +1,15 @@
 #Java compiling and executing
 ```
+complex one
+set -x
+rm -r out
+mkdir out
+javac -cp ./src/main/java:./libs/* ./src/main/java/com/exec/two/*.java -d ./out/
+cp -r libs out/
+jar cvfm ExecutableTwo.jar ./src/main/resources/META-INF/MANIFEST.MF -C ./out/ .
+java -jar ExecutableTwo.jar
+
+simple one
 javac helloworld.java
 java -cp "entry:library:path" helloworld
 or export CLASSPATH=entry:library:path
