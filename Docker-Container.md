@@ -23,6 +23,19 @@ Right now I can use lightweight virtual machine: docker container to do the same
    5) docker network create -d bridge my-bridge-network   //create a network
    6) docker build -t name:tag -f dockerfile              //create docker image
    7) docker volume create my-vol                           //create a docker volume
+   8) docker system info
+   9) docker inspect contid
+   10) docker service ls
+   11) docker container ls
+   12) docker checkpoint ls contid
+   13) docker plugin ls
+   14) Swarm command
+  secret      Manage Docker secrets
+  stack       Manage Docker stacks
+  service     Manage services
+  stack       Manage Docker stacks
+  swarm       Manage Swarm
+  node        Manage Swarm nodes
 ```
 3. How to create image from dockerfile
 ```
