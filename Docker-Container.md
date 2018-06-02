@@ -29,7 +29,16 @@ Right now I can use lightweight virtual machine: docker container to do the same
    11) docker container ls
    12) docker checkpoint ls contid
    13) docker plugin ls
-   14) Swarm command
+   14) docker deploy(run/create) option
+       1)network
+       2)volume
+       3)portmap
+       4)name
+       5)image
+       6)entryport
+15e601838c9d        couchbase           "/entrypoint.sh co..."   3 weeks ago         Up 11 minutes       0.0.0.0:8091-8094->8091-8094/tcp, 11207/tcp, 11211/tcp, 0.0.0.0:11210->11210/tcp, 18091-18094/tcp   db
+       
+   15) Swarm command
   secret      Manage Docker secrets
   stack       Manage Docker stacks
   service     Manage services
