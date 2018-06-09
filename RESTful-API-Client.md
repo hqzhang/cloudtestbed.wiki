@@ -1,5 +1,11 @@
 #RESTClient in Golang
 ```
+func main() {
+   logging.InitLogger(os.Stdout, os.Stdout, os.Stdout, os.Stderr)
+   ksClient := restclient.NewrestClient("http://localhost:8888/hello")
+   ksClient.DoRequest("")
+}
+
 package restclient
 import (
         "bytes"
