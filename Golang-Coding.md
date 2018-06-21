@@ -1,3 +1,4 @@
+More example [Go tour example](https://github.com/hqzhang/cloudtestbed/tree/master/gotour)
 ```
 #Notes for golang
 #create a keypair map
