@@ -1,3 +1,4 @@
+#create file myfirst.js
 ```
 var http = require('http');  //import http as http
 var formidable = require('formidable'); //import formidable as formidable
@@ -24,4 +25,8 @@ http.createServer(function (req, res) {
     return res.end();
   }
 }).listen(8088);      //listen port 8088
+```
+# run the nodejs server
+```
+node myfirst.js
 ```
