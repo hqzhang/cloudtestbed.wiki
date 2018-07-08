@@ -353,7 +353,7 @@ func main(){
     fmt.Println(s.Pop())
 }
 ```
-# Unit Testing
+# Unit Testing vs BenchMark Test
 ```
 hello.go:
 package main
@@ -376,4 +376,16 @@ func TestSum(t *testing.T) {
 }
 # do testing
 go test
+
+#benchmark is to test performance(running time)
+package main
+import ("testing")
+func BenchmarkFib10(b *testing.B) {
+        // run the Fib function b.N times
+        for n := 0; n < b.N; n++ {
+                Fib(10)
+        }
+}
+
+go test -bench=.
 ```
