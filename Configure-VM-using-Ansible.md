@@ -1,7 +1,9 @@
 00. Get all facts of target
+```
 ansible -m setup all
-
+```
 0. hosts vs modules
+```
 Ansible is similar with ssh and consists of Hosts and modules
 if we want execute command in remote target:
 ssh user@target command
@@ -19,12 +21,13 @@ ie. /Library/Python/2.7/site-packages/ansible/modules
         state: present
       environment:
         RUNLEVEL: 1
-
+```
 1. install ansible
+```
 sudo apt-add-repository -y ppa:ansible/ansible;
 sudo apt-get update;
 sudo apt-get install -y ansible;
-
+```
 2. create inventory file
 ```
 cat <<EOF > /etc/ansible/hosts
