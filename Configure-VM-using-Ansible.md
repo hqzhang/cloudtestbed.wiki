@@ -1,3 +1,25 @@
+00. Get all facts of target
+ansible -m setup all
+
+0. hosts vs modules
+Ansible is similar with ssh and consists of Hosts and modules
+if we want execute command in remote target:
+ssh user@target command
+for ansible equalence is:
+hosts==user@target
+modules=command
+in yamal file, apt is modues
+its location is in python library/modules path
+ie. /Library/Python/2.7/site-packages/ansible/modules
+- hosts: webserver
+  tasks:
+     -name: install apache
+      apt:
+        name: apache2
+        state: present
+      environment:
+        RUNLEVEL: 1
+
 1. install ansible
 sudo apt-add-repository -y ppa:ansible/ansible;
 sudo apt-get update;
