@@ -3,6 +3,7 @@ Welcome to the cloudtestbed wiki!
 This wiki will demo cloud related coding and tools shown as followings:
 
 ===Cloud Programming===
+* [Openshift vs kubernetes](https://github.com/hqzhang/cloudtestbed/wiki/Openshift)
 * [Spring Boot and Pivotal CloudFoundry](https://github.com/hqzhang/cloudtestbed/wiki/Spring-Boot)
 * [Ansible, Puppet and Shef](https://github.com/hqzhang/cloudtestbed/wiki/Config-Tools)
 * [Docker Container](https://github.com/hqzhang/cloudtestbed/wiki/Docker-Container)
