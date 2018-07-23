@@ -1,9 +1,13 @@
 # start Jenkins on mac
+```
 sudo launchctl load /Library/LaunchDaemons/org.jenkins-ci.plist
 
 # stop Jenkins on mac
 sudo launchctl unload /Library/LaunchDaemons/org.jenkins-ci.plist
+#add the default parameters - this will edit /Library/Preferences/org.jenkins-ci.plist
 
+sudo defaults write /Library/Preferences/org.jenkins-ci httpPort 7070
+```
 #****************How to Install Jenkins***********
 ```
 Jenkins is a schedulor server for executing git or shell script.
