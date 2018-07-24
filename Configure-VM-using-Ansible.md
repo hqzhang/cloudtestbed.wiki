@@ -1,13 +1,22 @@
 00. Get all facts of target
 ```
 ansible tasks list
+add_host: hostname={{ HOSTNAME }}
 command:
 shell:
 file: path=/etc/systemd/network/static.network state=absent
-copy: src=../../coreos/config/10-dhcp.network dest=/etc/systemd/network/10-dhcp.network force=yes mode=0644
+copy/fetch:src=../../coreos/config/10-dhcp.network dest=/etc/systemd/network/10-dhcp.network force=yes mode=0644
       command: sync
       pause: seconds=10
-
+pip: name=docker-py version=1.1.0
+template: src="{{ CONFIG_DIR }}/50-insecure-registry.conf" dest= . //replate variable defined inside file
+git:
+        accept_hostkey: yes
+        repo: https://fusionmgmtbuild-gen/something.git
+docker:
+get_url:
+    url: http://example.com/path/file.conf
+    dest: /etc/foo.conf
 ansible -m setup all
 ```
 0. hosts vs modules
