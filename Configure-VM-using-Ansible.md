@@ -4,6 +4,9 @@ ansible tasks list
 add_host: hostname={{ HOSTNAME }}
 command:
 shell:
+apt:
+    name: foo
+    update_cache: yes
 file: path=/etc/systemd/network/static.network state=absent
 copy/fetch:src=../../coreos/config/10-dhcp.network dest=/etc/systemd/network/10-dhcp.network force=yes mode=0644
       command: sync
