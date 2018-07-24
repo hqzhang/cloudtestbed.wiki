@@ -1,5 +1,13 @@
 00. Get all facts of target
 ```
+ansible tasks list
+command:
+shell:
+file: path=/etc/systemd/network/static.network state=absent
+copy: src=../../coreos/config/10-dhcp.network dest=/etc/systemd/network/10-dhcp.network force=yes mode=0644
+      command: sync
+      pause: seconds=10
+
 ansible -m setup all
 ```
 0. hosts vs modules
