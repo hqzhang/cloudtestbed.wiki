@@ -44,7 +44,6 @@ Right now I can use lightweight virtual machine: docker container to do the same
   secret      Manage Docker secrets
   stack       Manage Docker stacks
   service     Manage services
-  stack       Manage Docker stacks
   swarm       Manage Swarm
   node        Manage Swarm nodes
 ```
