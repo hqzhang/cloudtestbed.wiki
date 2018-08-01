@@ -3,6 +3,10 @@ Right now I can use lightweight virtual machine: docker container to do the same
 ```
 0. Mac remotely
    socat -d TCP-LISTEN:2376,range=127.0.0.1/32,reuseaddr,fork UNIX:/var/run/docker.sock
+start: 
+open /Applications/Docker.app
+stop:
+killall Docker
 ```
 1. Install Docker
 ```
