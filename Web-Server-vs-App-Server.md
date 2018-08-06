@@ -8,6 +8,11 @@ sudo systemctl enable apache2.service;
 
 2. install mySQL
 apt-get install mysql-server mysql-client -y
-
+mysql -u root -p
+create database drupaldb;
+create user drupaluser@localhost identified by 'drupaluser@';
+grant all privileges on drupaldb.* to drupaluser@localhost identified by 'drupaluser@';
+flush privileges;
+exit
 
 ```
