@@ -1,4 +1,4 @@
-'''
+
 1. install docker :
   curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
   sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"
@@ -14,4 +14,3 @@ docker run --name myadmin  -d  -p 8899:80 \
 
 3. access with brawser
  curl http://localhost:8899
-'''
