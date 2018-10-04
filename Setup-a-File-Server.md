@@ -40,6 +40,10 @@ File server is a good way to shared file to other. One can download a file use w
      IncludeOptional conf-enabled/*.conf
      # Include the virtual host configurations:
      IncludeOptional sites-enabled/*.conf
+     # Include the modules installed
+     IncludeOptional mods-enabled/*.conf
+     command: a2enconf  a2enmod a2ensite 
+     Copy stuff from dir: xxxx-available into dir: xxxx-enabled
    2) include file: /etc/apache2/site-enableed/000-default.conf
    <VirtualHost *:80>
         ServerAdmin webmaster@localhost
