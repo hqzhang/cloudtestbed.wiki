@@ -67,7 +67,7 @@ This wiki will demo cloud related coding and tools shown as followings:
 * [CPP Coding Questions](https://github.com/hqzhang/cloudtestbed/wiki/CPP-Coding-Questions)
 * [Makefile vs maven](https://github.com/hqzhang/cloudtestbed/wiki/Makefile)
 * [Golang vs Python](https://github.com/hqzhang/cloudtestbed/wiki/Golang-vs-Python)
-* [Embedded](https://github.com/hqzhang/cloudtestbed/wiki/Embedded)
+* [Setup NFS](https://github.com/hqzhang/cloudtestbed/wiki/Setup-NFS)
 ====Ebook====
 * [Ebook](https://github.com/hqzhang/cloudtestbed/wiki/Ebook)
 [[https://github.com/hqzhang/cloudtestbed/blob/master/images/cloud.jpg|alt=octocat]]
