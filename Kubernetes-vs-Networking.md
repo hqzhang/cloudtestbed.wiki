@@ -1,3 +1,9 @@
+# Kubectl Playing
+1. create deploy
+kubectl create deployment nginx --image=nginx
+2. create service
+kubectl create service nodeport nginx --tcp=80:80
+
 # Networking Shell Script
 ```
 #bridge
