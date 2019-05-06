@@ -1,4 +1,5 @@
 # Kubectl Playing
+```
 1. create deploy
 kubectl create deployment nginx --image=nginx
 2. create service(nodeport)
@@ -10,6 +11,7 @@ curl localhost:30938
 3. create service with ingress
 kubectl expose deployment/nginx
 
+```
 # Networking Shell Script
 ```
 #bridge
