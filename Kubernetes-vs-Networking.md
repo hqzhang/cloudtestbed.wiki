@@ -9,7 +9,10 @@ nginx          NodePort    10.110.83.26     <none>        80:30938/TCP   5m
 2.2 test 
 curl localhost:30938
 3. create service with ingress
-kubectl expose deployment/nginx
+kubectl create service clusterip nginx --tcp=80:80
+
+3.2 test
+curl localhost:80
 
 ```
 # Networking Shell Script
