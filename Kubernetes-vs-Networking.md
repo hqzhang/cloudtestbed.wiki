@@ -10,6 +10,7 @@ nginx          NodePort    10.110.83.26     <none>        80:30938/TCP   5m
 curl localhost:30938
 3. create service with ingress
 kubectl create service clusterip nginx --tcp=80:80
+3.1 create ingress
 
 3.2 test
 curl localhost:80
