@@ -1,13 +1,22 @@
 # Kubectl Playing
+kubectl can use yaml to create objects such as deploy/service/ingress,
+also kubectl can use command line to create objects.
 ```
+0. create ssl secret
+openssl req -x509 -nodes -days 365 -newkey rsa:2048 -out my.crt -keyout my.key \
+       -subj "/C=CA/ST=Ontario/L=Ottawa/O=CBS Inc./OU=IT/CN=www.example.com"
+kubectl create secret tls custom-tls-cert --key my.key --cert my.crt
+
 1. create deploy
 kubectl create deployment nginx --image=nginx
+
 2. create service(nodeport)
 kubectl create service nodeport nginx --tcp=80:80
 kubectl get svc
 nginx          NodePort    10.110.83.26     <none>        80:30938/TCP   5m
 2.2 test 
 curl localhost:30938
+
 3. create service with ingress
 kubectl create service clusterip nginx --tcp=80:80
 3.1 create ingress
