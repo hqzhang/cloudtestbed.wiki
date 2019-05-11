@@ -11,7 +11,9 @@ kubectl create secret tls custom-tls-cert --key my.key --cert my.crt
 kubectl create deployment nginx --image=nginx
 
 2. create service(nodeport)
+
 kubectl create service nodeport nginx --tcp=80:80
+(or kubectl expose deployment nginx --target-port=8080 --type=NodePort)
 kubectl get svc
 nginx          NodePort    10.110.83.26     <none>        80:30938/TCP   5m
 2.2 test 
