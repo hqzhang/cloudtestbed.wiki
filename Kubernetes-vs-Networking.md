@@ -17,9 +17,12 @@ nginx          NodePort    10.110.83.26     <none>        80:30938/TCP   5m
 2.2 test 
 curl localhost:30938
 
-3. create service with ingress
+3. expose service alternatives
+  1) Service.Type=LoadBalancer
+  2) Service.Type=NodePort
+  3) Use a Port Proxy
+  4) Use ingress
 ingress uses a service of type Service.Type=NodePort or Service.Type=LoadBalancer.
-kubectl create service clusterip nginx --tcp=80:80
 3.1 create ingress
 
 3.2 test
