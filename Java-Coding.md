@@ -1,3 +1,22 @@
+# Java Thread
+```
+ types of JAVA Thread 
+1. runnable  method 
+new Thread(new Runnable() 
+  { 
+        @Override 
+        public void run() { 
+            System.out.println("blah"); 
+        } 
+    }).start(); 
+2. Thread method 
+new Thread() 
+  { 
+        public void run() { 
+            System.out.println("blah"); 
+        } 
+    }.start(); 
+```
 #Java compiling and executing
 ```
 complex one
