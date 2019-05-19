@@ -1,3 +1,35 @@
+# Java Test
+```
+import java.util.*;
+class Count {
+  public static void main(String[] args) {
+       HashMap <String, String> hm = new HashMap <String, String>();
+       hm.put("hongqi","male");
+       hm.put("qingyang","femal");
+       for (Map.Entry var : hm.entrySet()) {
+                    System.out.println(var.getKey() + " = " + var.getValue());
+       }
+
+       int numbs[] = new int[]{ 1, 3, 5,  8 , 9, 6 ,5 ,8 ,3 ,7 ,5 ,4 ,9 ,7 };
+       int result[] = new int[]{0,0,0,0,0,0,0,0,0,0};
+       int another[] = new int[10];
+       for(int var: numbs) {
+         if ( var >=0 | var < 10) {
+              result[var]=result[var]+1;
+           }
+       }
+       for( int i=0; i< result.length; i++) {
+           System.out.println( i + " - " + result[i] );
+       }
+       int i=0;
+       for( int var: result) {
+           System.out.println( i++ + " - " + var );
+       } 
+
+  } 
+    
+}    
+```
 # Java Thread
 ```
  types of JAVA Thread 
