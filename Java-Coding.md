@@ -33,7 +33,10 @@ class Count {
 # Java Thread
 ```
  types of JAVA Thread 
-1. runnable  method 
+1. runnable  method
+        Runnable runnable = new RunnableExample();
+        Thread thread = new Thread(runnable);
+        thread.start(); 
 new Thread(new Runnable() 
   { 
         @Override 
@@ -42,6 +45,8 @@ new Thread(new Runnable()
         } 
     }).start(); 
 2. Thread method 
+        Thread thread = new ThreadExample();
+        thread.start();
 new Thread() 
   { 
         public void run() { 
