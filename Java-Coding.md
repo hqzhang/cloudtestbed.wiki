@@ -18,17 +18,37 @@ class Count {
               result[var]=result[var]+1;
            }
        }
-       for( int i=0; i< result.length; i++) {
-           System.out.println( i + " - " + result[i] );
-       }
        int i=0;
        for( int var: result) {
            System.out.println( i++ + " - " + var );
-       } 
+       }
+       ////runnable thread////
+       Thread td = new Thread(new Runnable() {
+          @Override
+          public void run() {
+            for(;;) {
+              try {
+                Thread.sleep(1000);
+              }
+              catch (InterruptedException e) {
+                // TODO Auto-generated catch block
+                e.printStackTrace();
+              }
+              System.out.println("Thread running...");
+            }
+          }
+       });
+       td.start();
+       try {
+            td.join(2000);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
 
-  } 
-    
-}    
+  }
+
+}
+
 ```
 # Java Thread
 ```
