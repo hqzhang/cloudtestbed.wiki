@@ -1,9 +1,63 @@
 #Config Tools Usages
 ```
-First study the chef.
-Recipe
-Cookbook
-Resource
+Ansible task list
+Ansible server -m ping
+Action: command ls
+Command: ls
+Service: 
+   name: https
+   State: restarted
+1.Ping Module.
+
+ansible test-servers -m ping -u ec2-user
+
+2 Setup Module- get facts
+The setup module is used when we want to see the information of all the hosts, their configuration, and detailed information.
+
+ansible test-servers -m setup -u ec2-user
+
+3. Copy/File Module
+The copy module is often used in writing playbooks when we want to copy a file from a remote server to destination nodes.
+
+ansible test-servers -m copy -a 'src=/home/knoldus/Personal/blogs/blog3.txt dest=/tmp' -u ec2-user
+
+4. Yum Module
+ansible test-servers -m yum -a 'name=httpd state=present' -become -u ec2-user
+e is that we have to use -become, which is new in version 2.6; before, we had to use -s.
+
+5. Shell Module*
+
+ansible test-servers -m shell -a 'ls -la' -u ec2-user
+https://gist.github.com/slathia15/be3f84fa101ab39fb0d1969b8a99fe5d
+
+This will display all the files present in our machine with their permissions.
+
+6. Service Module
+When we want to ensure the state of a service that is service is running we use the service module.
+
+ansible test-servers -m service -a 'name=httpd state=started' -become -u ec2-user
+
+https://gist.github.com/slathia15/339cc8f6784bdec5037481f7dc225bbb
+
+Apache2 is up on my machine.
+
+7. Debug Module
+To print a msg on hosts we use Debug module.
+
+ansible test-servers -m debug -a 'msg=Hello' -u ec2-user
+
+https://gist.github.com/slathia15/d408ac54c5cc1cddbf07d6b14abcaa3b
+
+Hello, a message is printed on my machine.
+
+8. Template Module
+The Template module is used to copy a configuration file from the local system to the host server. It is the same as the copy module, but it dynamically binds group variables defined by us.
+
+9. Include Module
+When we want to include another playbook in our playbook, then we use the Include module.
+
+10. User Module
+To add a particular user to our module we can use User module. Here, we have added a user named Sachin to our module.
 
 
 ```
