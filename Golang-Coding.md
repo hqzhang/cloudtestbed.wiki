@@ -1,5 +1,25 @@
 More example [Go tour example](https://github.com/hqzhang/cloudtestbed/tree/master/gotour)
 ```
+func findDuplication(Array []int) [] int {
+  //flag := make(map[int] bool{})
+  my:=false
+  flag:= make(map[int] interface{})
+  dup:=[]int{}
+  for _, v:= range Array {     
+    if   flag[v]!= true {
+         flag[v]=true
+    } else {
+      for _, vv:=range dup {
+          if v==vv { 
+             my=true
+             break
+          }
+      } 
+      if my==false {dup=append(dup,v) }   
+     }
+  }
+  return dup
+}
 #Notes for golang
 #create a keypair map
 m=make(map[string]interface{})
