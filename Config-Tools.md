@@ -1,3 +1,36 @@
+# Shef Tutorial
+```
+1)Install Chefdk: https://packages.chef.io/files/stable/chefdk/4.0.60/mac_os_x/10.14/chefdk-4.0.60-1.dmg
+
+2) Write recipe file
+ Mkdir -p chef-repo/cookboods
+ Chef generate cookbook sample
+ Vim sample/recipes/default.rb
+ package 'httpd'
+ service 'httpd' do
+ action [:enable, :start]
+ end
+
+ file '/var/www/html/index.html' do
+ content 'Welcome! You have succesfully configured your node'
+ end
+
+3) Register user at https://manage.chef.io. Organization: wave cloud
+   Download starter-kit to workspace
+   Unzip chef-starter.zip merge into chef-repo dir.
+
+4) Upload recipe file to Server
+   Knife cookbook upload sample
+
+5) config target node info
+   knife bootstrap 192.168.99.102 --ssh-user root --ssh-password a568Pqt --node-name centos
+   Add recipe into node.
+   knife node run_list add hongqi-VirtualBox "recipe[sample]"
+
+5) Deploy recipe: run chef-client at node.
+   knife ssh 'root:hongqi-VirtualBox' 'chef-client' -x root
+```
+
 #Config Tools Usages
 ```
 Ansible task list
