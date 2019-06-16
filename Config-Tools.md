@@ -1,3 +1,33 @@
+# Puppet Tutorial
+```
+1. Puppet tutorial
+1) Install puppetserver
+  rpm -Uvh https://yum.puppetlabs.com/puppet-release-el-8.noarch.rpm
+  yum install puppetserver
+  Vim /etc/sysconfig/puppetserver
+  Systemctl start  puppetserver
+  Systemctl enable puppet server
+
+2)Install puppet-agent
+  rpm -Uvh https://yum.puppetlabs.com/puppet-release-el-8.noarch.rpm
+  yum install puppet-agent
+  /opt/puppetlabs/bin/puppet resource service puppet ensure=running enable=true
+  Vim /etc/hosts
+  Put 192.168.99.102 peppet puppet-master
+
+3) certificate sign at server
+  sudo /opt/puppetlabs/bin/puppet cert list
+  sudo /opt/puppetlabs/bin/puppet cert sign localhost.local
+  sudo vim /etc/puppetlabs/code/environments/production/manifests/sample.pp
+  node localhost.local {
+  package{ 'httpd' :
+      ensure=> installed,
+    }
+  }
+4) Deploy puppet:
+  /opt/puppetlabs/bin/puppet agent --test
+4) client: /opt/puppetlabs/bin/puppet agent --test
+```
 # Shef Tutorial
 ```
 1)Install Chefdk: https://packages.chef.io/files/stable/chefdk/4.0.60/mac_os_x/10.14/chefdk-4.0.60-1.dmg
