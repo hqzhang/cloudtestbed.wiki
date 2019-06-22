@@ -1,3 +1,9 @@
+# install kubectl Dashboard and ingress on MacOS
+```
+
+```
+
+
 # Kubectl Playing
 kubectl can use yaml to create objects such as deploy/service/ingress,
 also kubectl can use command line to create objects.
