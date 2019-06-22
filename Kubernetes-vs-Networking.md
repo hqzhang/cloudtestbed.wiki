@@ -1,6 +1,15 @@
 # install kubectl Dashboard and ingress on MacOS
 ```
-
+1)kubectl create -f https://raw.githubusercontent.com/kubernetes/dashboard/master/src/deploy/recommended/kubernetes-dashboard.yaml
+2)kubectl proxy
+3)http://localhost:8001/api/v1/namespaces/kube-system/services/https:kubernetes-dashboard:/proxy/
+4)create token
+kubectl create serviceaccount dashboard -n default
+kubectl create clusterrolebinding dashboard-admin -n default --clusterrole=cluster-admin --serviceaccount=default:dashboard
+kubectl get secret $(kubectl get serviceaccount dashboard -o jsonpath="{.secrets[0].name}") -o jsonpath="{.data.token}" | base64 --decode
+5)login dashboard
+http://localhost:8001/api/v1/namespaces/kube-system/services/https:kubernetes-dashboard:/proxy/ with tokeb
+eyJhbGciOiJSUzI1NiIsImtpZCI6IiJ9.eyJpc3MiOiJrdWJlcm5ldGVzL3NlcnZpY2VhY2NvdW50Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9uYW1lc3BhY2UiOiJkZWZhdWx0Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9zZWNyZXQubmFtZSI6ImRhc2hib2FyZC10b2tlbi16a3hzcyIsImt1YmVybmV0ZXMuaW8vc2VydmljZWFjY291bnQvc2VydmljZS1hY2NvdW50Lm5hbWUiOiJkYXNoYm9hcmQiLCJrdWJlcm5ldGVzLmlvL3NlcnZpY2VhY2NvdW50L3NlcnZpY2UtYWNjb3VudC51aWQiOiJjM2FiMGIyYi05NGExLTExZTktYmUxOC0wMjUwMDAwMDAwMDEiLCJzdWIiOiJzeXN0ZW06c2VydmljZWFjY291bnQ6ZGVmYXVsdDpkYXNoYm9hcmQifQ.QPsLLwL3UvY8v8rEOdqIA_-Zmr_l3l7cqK5-MFu86YApNuWSLWkumbdF5v7L0dhsXNwi74Y5wKRt5KrQmVEvLTekBjqs3WD-xqeCrNAp2GZujAGaC1rgE4VBbN_7YufDCH33-nR_YyGLo65t0-wHNP4bndVj3-86Y3VBxJ86SSegrpcHGX1xJAA2-xVXRP3PxkWKG1mNyIgoSojrKZ-_BBV9jh7iiNnNdF1caDFbE8uaxdoD8eUf1LjRIal286q6Ar7pnkWdRJEDnN5CJg2XyiUl2-l_fZCS6o9CockMfXT13145_6S-r27XnxnYuAHA68kdnJXnLUslHiemM_ewMg
 ```
 
 
