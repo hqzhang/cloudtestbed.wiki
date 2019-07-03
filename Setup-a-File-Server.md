@@ -76,25 +76,3 @@ File server is a good way to shared file to other. One can download a file use w
         CustomLog ${APACHE_LOG_DIR}/access.log combined
    </VirtualHost>
 ```
-7. config reverse proxy(incomimg)
-```
-server (
-   listen 80
-   location /some/path/ {
-      proxy_set_header Host $host;
-      proxy_set_header X-Real-IP $remote_addr;
-      proxy_pass http://localhost:8000;
-}
-)
-```
-8. config forward proxy(outgoing)
-```
-server {
-    listen       8888;
-    location / {
-        resolver 8.8.8.8; # may or may not be necessary.
-        proxy_pass http://$http_host$uri$is_args$args;
-    }
-}
-```
-
