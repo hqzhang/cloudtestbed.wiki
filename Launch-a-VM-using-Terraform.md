@@ -2,7 +2,12 @@
 0. login AWS account (setup an AWS account if not)
 ```
   https://aws.amazon.com/console/
-  click users,  add user and create aws_access_key_id and aws_secret_access_key
+  create user perssion, otherwise request refuse with 403
+  1) create group attached permission for users.( Maybe)
+  2) create role attached permission for launch ec2(Maybe) 
+  3) create policy attached permission for users (Maybe)
+  4) create users attached group/policy 
+  5) create aws_access_key_id and aws_secret_access_key
   cat <<EOF > ~/.aws/credentials
 [default]
 aws_access_key_id = XXXXXXXXXXXX
