@@ -1,4 +1,4 @@
-# Puppet Tutorial
+# Puppet: Agent-Server Mode
 ```
 1. Puppet tutorial
 1) Install puppetserver
@@ -28,7 +28,7 @@
   /opt/puppetlabs/bin/puppet agent --test
 4) client: /opt/puppetlabs/bin/puppet agent --test
 ```
-# Shef Tutorial
+# Shef: Github Mode
 ```
 1)Install Chefdk: https://packages.chef.io/files/stable/chefdk/4.0.60/mac_os_x/10.14/chefdk-4.0.60-1.dmg
 
@@ -61,7 +61,7 @@
    knife ssh 'root:hongqi-VirtualBox' 'chef-client' -x root
 ```
 
-#Config Tools Usages
+#Ansible Client mode
 ```
 Ansible task list
 Ansible server -m ping
