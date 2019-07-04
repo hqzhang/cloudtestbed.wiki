@@ -1,3 +1,20 @@
+# AWS vs OS
+```
+1)dashboard     Console vs Horizon
+2)orchestration Cloudformation vs Head
+3)database      RDS    vs  Trove
+4) Object storage
+Store files: media, documents, images etc
+               Swift   vs   S3 - Simple Storage Service
+5) Block storage
+Create virtual disk drives (volumes). 
+               Cinder    vs  EBS - Elastic Block Storage
+5) Identity    Keystone  vs  IAM 
+6) Security    keypair/securitygroup vs keypair/security``
+7) monitoring  Ceilometer  vs Cloudwatch
+8) networking  Neutron .   vs VPC
+9) Compute .   Glance   vs AMI
+```
 Use a daemon/service can garentee an app always running, there are two kind of service used in ubuntu system are described as following:
 
 1) Upstart Service
