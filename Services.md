@@ -1,3 +1,53 @@
+# Install Kube AKS
+```
+az provider register -n Microsoft.ContainerService
+Az group create --name myaks --location east's
+
+Az aks create --resource-group my-aks --name kubelive --node-count 1 --generate-ssh-keys
+Az aks install-cli
+Az aks get-credentials --resource-group my-aks --name kubelive
+
+Kc get cs
+Kc cluster-info
+
+Kc create -f azure_vote.yaml
+Kc get pod --watch
+Kc get svc --watch
+
+Kc run --image=nginx mewed
+Kc get pods
+Kc expose pod mewed-xxxxx --port=80 --type=LoadBalancer
+
+
+```
+# Install Kube EKS
+```
+00) create eks cluster
+1) create iam role for eke
+   EKSclusterpolicy
+   EKSservicepolicy
+
+2) create vpc and security group by heat (cloud formation) 
+   https://amazon-eks.s3-us-west-2.amazonaws.com/cloudformation/2019-02-11/amazon-eks-vpc-sample.yaml
+      i)SecurityGroups	sg-0cdbe8bff2aaf5ef2	 
+      ii)SubnetIds	     	
+      subnet-0aeb1d53ce3ea04b0,subnet-053d6b9a16c5025b7,subnet-0361a2922852eba79	
+      iii) VpcId vpc-01d8c73d2029f1b77
+
+3) create eks cluster
+ 
+4) install kubectl and aws-iam-authenticator
+
+5) config kubeconfig
+    aws eks --region us-west-2 update-kubeconfig --name nginxcluster --role-arn "arn:aws:iam::186454388355:role/eksrole"    
+
+11) deploy worker nodes
+  https://amazon-eks.s3-us-west-2.amazonaws.com/cloudformation/2019-02-11/amazon-eks-nodegroup.yaml
+
+22) let workers join cluster
+curl -o aws-auth-cm.yaml https://amazon-eks.s3-us-west-2.amazonaws.com/cloudformation/2019-02-11/aws-auth-cm.yaml
+```
+
 # AWS vs OS
 ```
 1)dashboard     Console vs Horizon
