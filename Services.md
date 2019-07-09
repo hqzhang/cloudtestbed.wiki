@@ -1,3 +1,18 @@
+# DevOps automation
+```
+DevOps automation can be achieved by repackaging platforms, systems, and applications into reusable building blocks through the use of technologies such as virtual machines and containerization.[59][unreliable source?][60]
+
+Implementation of DevOps automation in the IT-organization is heavily dependent on tools, [13][61][unreliable source?]which are required[citation needed] to cover different areas of the systems development lifecycle (SDLC):
+
+Infrastructure as code — Ansible, Terraform, Puppet, Chef
+CI/CD — Jenkins, TeamCity, Shippable, Bamboo, Azure DevOps
+Test automation — Selenium, Cucumber, Apache JMeter
+Containerization — Docker, Rocket, Unik
+Orchestration — Kubernetes, Swarm, Mesos
+Software deployment — Elastic Beanstalk, Octopus, Vamp
+Measurement — Datadog, DynaTrace, Kibana, NewRelic, ServiceNow
+ChatOps — Hubot, Lita, Cog
+```
 # Install Kube AKS
 ```
 az provider register -n Microsoft.ContainerService
