@@ -5,17 +5,23 @@ reusable building blocks through the use of technologies such as virtual machine
 containerization.
 
 Implementation of DevOps automation in the IT-organization is heavily dependent on tools, 
-[unreliable source?]which are required[citation needed] to cover different 
+[unreliable source?]which are required to cover different 
 areas of the systems development lifecycle (SDLC):
 
-Infrastructure as code — Ansible, Terraform, Puppet, Chef
-CI/CD — Jenkins, TeamCity, Shippable, Bamboo, Azure DevOps
-Test automation — Selenium, Cucumber, Apache JMeter
-Containerization — Docker, Rocket, Unik
-Orchestration — Kubernetes, Swarm, Mesos
-Software deployment — Elastic Beanstalk, Octopus, Vamp
-Measurement — Datadog, DynaTrace, Kibana, NewRelic, ServiceNow
-ChatOps — Hubot, Lita, Cog
+1)Infrastructure as code — Ansible, Terraform, Puppet, Chef
+
+2)CI/CD — Jenkins, TeamCity, Shippable, Bamboo, Azure DevOps
+
+3)Test automation — Selenium, Cucumber, Apache JMeter
+
+4)Containerization — Docker, Rocket, Unik
+
+5)Orchestration — Kubernetes, Swarm, Mesos
+
+6) Software deployment — Elastic Beanstalk, Octopus, Vamp
+
+7) Measurement — Datadog, DynaTrace, Kibana, NewRelic, ServiceNow
+8) ChatOps — Hubot, Lita, Cog
 ```
 # Install Kube AKS
 ```
