@@ -312,12 +312,12 @@ func removeDuplicates(elem []int) []int {
     // Use map to record duplicates as we find them.
     flag := map[int]bool{}
     result := []int{}
-    for idx := range elem {
-        if flag[elem[idx]] != true {
+    for _,v := range elem {
+        if flag[v] != true {
             // Record this element as an encountered element.
-            flag[elem[idx]] = true
+            flag[v] = true
             // Append to result slice.
-            result = append(result, elem[idx])
+            result = append(result, v])
         }
     }
     // Return the new slice.
