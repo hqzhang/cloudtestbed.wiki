@@ -1,3 +1,34 @@
+# Docker Container Model
+```
+# build stage
+FROM golang:1.12.5-alpine3.9 as build-stage
+WORKDIR /app
+
+COPY main.go ./
+RUN go build main.go
+
+# production stage
+FROM alpine:3.9
+LABEL authors="Hongqi Zhang <zhanghongqi@hotmail.com>"
+ARG user=myuser
+ARG group=mygroup
+
+RUN addgroup  ${group} \
+  && adduser -G ${group} -s /bin/bash -D ${user}
+
+RUN apk update && apk add --no-cache --virtual tzdata \
+  && cp /usr/share/zoneinfo/America/New_York /etc/localtime \
+  && echo "America/New_York" > /etc/timezone   \
+  && apk del tzdata && rm -rf /var/cache/apk/*
+
+COPY --from=build-stage /app/main /
+
+EXPOSE 8080
+USER ${user}
+
+CMD ["/main"]
+#CMD while true;do echo "wait 2..";sleep 2; done
+```
 # Kubernetes Data Model
 ```
 #!/bin/bash
