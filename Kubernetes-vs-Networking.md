@@ -1,9 +1,24 @@
 # Docker Container Model
 ```
+GOLANG code:
+package main
+import ("fmt"
+	"net/http"
+)
+func main() {
+    http.HandleFunc("/", func (w http.ResponseWriter, r *http.Request) {
+	fmt.Fprintf(w, "Welcome to my website!\n")
+    })
+    fs := http.FileServer(http.Dir("static/"))
+    http.Handle("/static/", http.StripPrefix("/static/", fs))
+    http.ListenAndServe(":8080", nil)
+}
+///////////
+DOCKERFILE code:
+
 # build stage
 FROM golang:1.12.5-alpine3.9 as build-stage
 WORKDIR /app
-
 COPY main.go ./
 RUN go build main.go
 
