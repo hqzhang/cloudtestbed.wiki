@@ -1,6 +1,7 @@
 # Docker Container Model
 ```
 GOLANG code:
+
 package main
 import ("fmt"
 	"net/http"
@@ -118,8 +119,8 @@ EOF
  CERT_FILE=example.crt
  CERT_NAME=mytlskey
  HOST=www.example.com
+
  echo "generate cert and key"
- #openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout ${KEY_FILE} -out ${CERT_FILE} -subj "/CN=${HOST}/O=${HOST}"
  openssl req -x509 -nodes -days 365 -newkey rsa:2048 -out ${CERT_FILE} -keyout ${KEY_FILE} \
        -subj "/C=CA/ST=Ontario/L=Ottawa/O=CBS Inc./OU=IT/CN=www.example.com"
 
@@ -127,6 +128,7 @@ EOF
  kubectl delete secret ${CERT_NAME}
  kubectl create secret tls ${CERT_NAME} --key ${KEY_FILE} --cert ${CERT_FILE}
 
+ echo "create docker image"
  APP=wavecloud/myhello-app
  docker build -f Dockerfile -t $APP  .
 
