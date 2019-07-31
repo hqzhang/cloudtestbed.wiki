@@ -65,6 +65,50 @@ spec:
 EOF
 
 ```
+# Deploy Application on kubernetes
+```
+ set -x
+ KEY_FILE=example.key
+ CERT_FILE=example.crt
+ CERT_NAME=mytlskey
+ HOST=www.example.com
+ echo "generate cert and key"
+ #openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout ${KEY_FILE} -out ${CERT_FILE} -subj "/CN=${HOST}/O=${HOST}"
+ openssl req -x509 -nodes -days 365 -newkey rsa:2048 -out ${CERT_FILE} -keyout ${KEY_FILE} \
+       -subj "/C=CA/ST=Ontario/L=Ottawa/O=CBS Inc./OU=IT/CN=www.example.com"
+
+ echo "create secret for key"
+ kubectl delete secret ${CERT_NAME}
+ kubectl create secret tls ${CERT_NAME} --key ${KEY_FILE} --cert ${CERT_FILE}
+
+ APP=wavecloud/myhello-app
+ docker build -f Dockerfile -t $APP  .
+
+ echo "push and remove docker images"
+ docker login -uzhanghongqi -pa568Pqt
+ docker push $APP
+
+ kubectl delete deploy web
+ #kubectl run web --image=$APP --port=8080
+ kubectl apply -f deploy.yaml
+
+ kubectl delete svc web
+# kubectl expose deployment web --target-port=8080 --type=NodePort
+ kubectl apply -f service.yaml
+
+ kubectl apply -f ingress.yaml
+
+ sleep 10
+ #port=$(kubectl get svc web | grep web | cut -d'/' -f1|cut -d':' -f2 )
+ result="Welcome to my website!"
+ res=$(curl -Lk https://www.example.com)
+
+ if [[ "$res" == "$result" ]];
+    then echo "TEST PASS!"
+ else echo "TEST ERROR!"
+ fi
+
+``` 
 # Install Kubernetes System
 ```
 1. Kubernetes tutorial
