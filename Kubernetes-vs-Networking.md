@@ -1,3 +1,70 @@
+# Kubernetes Data Model
+```
+#!/bin/bash
+
+cat > deploy.yaml <<EOF
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+      - name: web
+        image: wavecloud/myhello-app
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 8080
+          protocol: TCP
+        resources: {}
+EOF
+cat > service.yaml <<EOF
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: web
+  name: web
+spec:
+  ports:
+  - port: 8080
+    protocol: TCP
+    targetPort: 8080
+  selector:
+    app: web
+  type: NodePort
+EOF
+cat > ingress.yaml <<EOF
+apiVersion: extensions/v1beta1
+kind: Ingress
+metadata:
+  name: example-ingress
+  annotations:
+    ingress.kubernetes.io/rewrite-target: /
+spec:
+  rules:
+  - host: www.example.com
+    http:
+      paths:
+        - path: /
+          backend:
+            serviceName: web
+            servicePort: 8080
+  tls:
+    - secretName: mytlskey
+      hosts:
+         - www.example.com
+EOF
+
+```
 # Install Kubernetes System
 ```
 1. Kubernetes tutorial
