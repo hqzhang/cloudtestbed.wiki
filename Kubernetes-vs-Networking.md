@@ -1,6 +1,62 @@
 # Install Kubernetes System
 ```
-TBD
+1. Kubernetes tutorial
+1) set hostname and firewall
+hostnamectl set-hostname 'k8s-master'
+exec bash
+setenforce 0
+sed -i --follow-symlinks 's/SELINUX=enforcing/SELINUX=disabled/g' /etc/sysconfig/selinux
+//6443 10250
+firewall-cmd --permanent --add-port=6443/tcp
+firewall-cmd --permanent --add-port=2379-2380/tcp
+firewall-cmd --permanent --add-port=10250/tcp    
+firewall-cmd --permanent --add-port=10251/tcp
+firewall-cmd --permanent --add-port=10252/tcp
+firewall-cmd --permanent --add-port=10255/tcp
+firewall-cmd --reload
+modprobe br_netfilter
+echo '1' > /proc/sys/net/bridge/bridge-nf-call-iptables
+///node///
+firewall-cmd --permanent --add-port=10250/tcp
+firewall-cmd --permanent --add-port=10255/tcpr
+firewall-cmd --permanent --add-port=30000-32767/tcp
+firewall-cmd --permanent --add-port=6783/tcp
+firewall-cmd  --reload
+  /etc/hosts
+192.168.99.102 k8s-master
+192.168.99.103 worker-node1
+192.168.99.105 worker-node2
+2)  Disable SWAP
+swapoff -a
+vim /etc/fstab
+
+3) /etc/yum.repos.d/kubernetes.repo
+[kubernetes]
+name=Kubernetes
+baseurl=https://packages.cloud.google.com/yum/repos/kubernetes-el7-x86_64
+enabled=1
+gpgcheck=1
+repo_gpgcheck=1
+gpgkey=https://packages.cloud.google.com/yum/doc/yum-key.gpg
+        https://packages.cloud.google.com/yum/doc/rpm-package-key.gpg
+////node/////
+[kubernetes]
+name=Kubernetes
+baseurl=https://packages.cloud.google.com/yum/repos/kubernetes-el7-x86_64
+enabled=1
+gpgcheck=1
+repo_gpgcheck=1
+gpgkey=https://packages.cloud.google.com/yum/doc/yum-key.gpg
+        https://packages.cloud.google.com/yum/doc/rpm-package-key.gpg
+
+4) install
+  yum install kubelet kubeadm docker -y
+  systemctl restart docker && systemctl enable docker
+  systemctl  restart kubelet && systemctl enable kubelet
+
+5) kubeadm init.  #for master
+   kubeadm join --token a3bd48.1bc42347c3b35851 192.168.99.102:6443 //for node1
+   kubeadm join --token a3bd48.1bc42347c3b35851 192.168.99.102:6443. //for node2
 ```
 # Install Ingress on Kubernetes
 ```
