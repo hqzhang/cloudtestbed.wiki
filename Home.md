@@ -3,13 +3,13 @@ Welcome to the cloudtestbed wiki!
 This wiki will demo cloud related coding and tools shown as followings:
 
 ===Cloud Programming===
-* [DevOps Automation](https://github.com/hqzhang/cloudtestbed/wiki/Services)
+* [Kubernetes on BareMetal](https://github.com/hqzhang/cloudtestbed/wiki/Kubernetes-vs-Networking)
+* [Kubernetes on AWS](https://github.com/hqzhang/cloudtestbed/wiki/Services)
 * [Openshift vs kubernetes](https://github.com/hqzhang/cloudtestbed/wiki/Openshift)
 * [Spring Boot and Pivotal CloudFoundry](https://github.com/hqzhang/cloudtestbed/wiki/Spring-Boot)
 * [Ansible, Puppet and Shef](https://github.com/hqzhang/cloudtestbed/wiki/Config-Tools)
 * [Docker Container](https://github.com/hqzhang/cloudtestbed/wiki/Docker-Container)
 * [KVM-vs-VirtualBox](https://github.com/hqzhang/cloudtestbed/wiki/KVM-vs-VirtualBox)
-* [Kubernetes vs Networking](https://github.com/hqzhang/cloudtestbed/wiki/Kubernetes-vs-Networking)
 * [VMWare vs EXSi](https://github.com/hqzhang/cloudtestbed/wiki/VMWare-vs-EXSix)
 * [Openstack Usage](https://github.com/hqzhang/cloudtestbed/wiki/Openstack-Usage)
 * [AWS Usage](https://github.com/hqzhang/cloudtestbed/wiki/AWS-Usage)
