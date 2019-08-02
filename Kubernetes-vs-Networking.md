@@ -1,3 +1,43 @@
+# Install Kubernetes on Ubuntu16
+```
+1) vi /etc/hosts
+192.16899.106 master-node
+192.168.0.107 slave-node
+
+2) vi /etc/hostname for master-node and slave-node
+
+3)swapoff -a
+  vi /etc/fstabe and comment swap line.
+
+4)install docker
+apt-get install apt-transport-https ca-certificates curl software-properties-common -y
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | apt-key add -
+add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"
+apt-get update -y
+apt-get install docker-ce -y
+
+5)install kubernetes
+curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | apt-key add -
+echo 'deb http://apt.kubernetes.io/ kubernetes-xenial main' | sudo tee /etc/apt/sources.list.d/kubernetes.list
+apt-get update -y
+apt-get install kubelet kubeadm kubectl -y
+
+6) install master node
+kubeadm init --pod-network-cidr=10.244.0.0/16 --apiserver-advertise-address=192.168.99.106
+
+7) Add network
+  mkdir -p $HOME/.kube
+  sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
+  sudo chown $(id -u):$(id -g) $HOME/.kube/config
+  kubectl apply -f https://raw.githubusercontent.com/coreos/flannel/master/Documentation/kube-flannel.yml
+8) taint nodes
+   kubectl taint nodes --all dedicated
+
+9) install slave node
+  kubeadm join 192.168.99.106:6443 --token r0d2h5.4xyzwcjzwggbz1ng \
+    --discovery-token-ca-cert-hash sha256:3f125b681ec356674d45bbcd32352d62c83a11b36b167b449c63b2879219628d
+10) end
+```
 # Docker Container Model
 ```
 GOLANG code:
