@@ -197,9 +197,8 @@ EOF
  fi
 
 ``` 
-# Install Kubernetes System
+# Install Kubernetes on CentOS
 ```
-1. Kubernetes tutorial
 1) set hostname and firewall
 hostnamectl set-hostname 'k8s-master'
 exec bash
@@ -227,7 +226,7 @@ firewall-cmd  --reload
 192.168.99.105 worker-node2
 2)  Disable SWAP
 swapoff -a
-vim /etc/fstab
+vim /etc/fstab and comment swap line
 
 3) /etc/yum.repos.d/kubernetes.repo
 [kubernetes]
