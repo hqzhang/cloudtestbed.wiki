@@ -1,36 +1,37 @@
 # Openstack Introduction
 ```
 Openstack can offer cloud-computing services running on standard hardware.
-1. Compute (Nova)
+1. Compute (Nova)      
 It is designed to manage and automate pools of computer resources and can work with widely available virtualization technologies, as well as bare metal and high-performance computing (HPC) configurations. 
 
-2. Networking (Neutron)
+2. Networking (Neutron) .                VPC(aws) ELB (Elastic Load Balancing) Route53(DNS)
 OpenStack Networking (Neutron) is a system for managing networks and IP addresses. 
 
-3. Block/Object storage (Cinder/Swift)
+3. Block/Object storage (Cinder/Swift)   EBS(Elastic Block Storage)S3(aws)
 OpenStack Block Storage (Cinder) provides persistent block-level storage devices for use with OpenStack compute instances.  Snapshots can be restored or used to create a new block storage volume. Object can provide redundancy storage. 
 
-4. Identity (Keystone)
+4. Identity (Keystone) .                  IAM(aws)
 OpenStack Identity (Keystone) provides a central directory of users mapped to the OpenStack services they can access. It acts as a common authentication system across the cloud operating system and can integrate with existing backend directory services like LDAP. It supports multiple forms of authentication.
 
-5. Image (Glance)
+5. Image (Glance) .                        AMI(aws)
 OpenStack Image (Glance) provides discovery, registration, and delivery services for disk and server images. Stored images can be used as a template. It can also be used to store and catalog an unlimited number of backups. The Image Service can store disk and server images in a variety of back-ends, including Swift. The Image Service API provides a standard REST interface for querying information about disk images and lets clients stream the images to new servers.
 
 Glance adds many enhancements to existing legacy infrastructures. For example, if integrated with VMware, Glance introduces advanced features to the vSphere family such as vMotion, high availability and dynamic resource scheduling (DRS). vMotion is the live migration of a running VM, from one physical server to another, without service interruption. Thus, it enables a dynamic and automated self-optimizing datacenter, allowing hardware maintenance for the underperforming servers without downtimes.[58][59]
 
 Other OpenStack modules that need to interact with Images, for example Heat, must communicate with the images metadata through Glance. Also, Nova can present information about the images, and configure a variation on an image to produce an instance. However, Glance is the only module that can add, delete, share, or duplicate images.[60]
 
-6. Dashboard (Horizon)
+6. Dashboard (Horizon)             Console(aws)
 
-7. Orchestration (Heat)
+7. Orchestration (Heat)            CloudFormation(aws)
 
-8.Workflow (Mistral)
+8. Workflow (Mistral)
 
-9.Telemetry (Ceilometer)
+9. Telemetry (Ceilometer)             Cloudwatch(aws)
 
-10. Database (Trove)
+10. Database (Trove)                 RDS(aws)
+                              Relational Database Service (RDS) with MySQL, Oracle, SQL Server, and PostgreSQL
 
-11.Elastic map reduce (Sahara)
+11.Elastic map reduce (Sahara) .     EMR(aws)
 
 12.Bare metal (Ironic)
 
