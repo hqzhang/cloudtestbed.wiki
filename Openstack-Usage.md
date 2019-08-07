@@ -35,6 +35,9 @@ Other OpenStack modules that need to interact with Images, for example Heat, mus
 
 12.Bare metal (Ironic)
 
+13. Amazon CloudHSM Hardware Security Module for data security and for meeting regulatory compliance requirements
+14.AWS Key Management Service (KMS) for creating and managing encryption keys
+
 Messaging (Zaqar)
 Shared file system (Manila)
 DNS (Designate)
