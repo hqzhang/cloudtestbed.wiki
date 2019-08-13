@@ -36,7 +36,46 @@ kubeadm init --pod-network-cidr=10.244.0.0/16 --apiserver-advertise-address=192.
 9) install slave node
   kubeadm join 192.168.99.106:6443 --token r0d2h5.4xyzwcjzwggbz1ng \
     --discovery-token-ca-cert-hash sha256:3f125b681ec356674d45bbcd32352d62c83a11b36b167b449c63b2879219628d
-10) end
+10) verification
+  kubectl get nodes
+NAME             STATUS   ROLES    AGE   VERSION
+master-node   Ready    master   9d    v1.14.3
+slave-node   Ready     slave    9d    v1.14.3
+11) end
+```
+# Deploy with Helm tool
+```
+1.Install Helm
+1) install. Brew
+/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+
+2) install helm
+Brew install Kubernetes-helm
+
+3) install tiller
+Helm init
+
+4) deploy directly without chart
+helm install --name dashboard-demo stable/kubernetes-dashboard
+
+5) create a chart
+Helm create my-demo
+├── Chart.yaml
+├── charts
+├── templates
+│   ├── NOTES.txt
+│   ├── _helpers.tpl
+│   ├── deployment.yaml
+│   ├── ingress.yaml
+│   ├── service.yaml
+│   └── tests
+│       └── test-connection.yaml
+└── values.yaml
+
+5) deploy with chart (parameter set by value.yaml)
+helm install --dry-run --debug ./my-demo
+helm install --name example ./my-demo --set service.type=NodePort
+
 ```
 # Docker Container Model
 ```
