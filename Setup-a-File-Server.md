@@ -1,5 +1,24 @@
-# Config reverse proxy(incoming)
+# Config nginx Server
 ```
+////
+1) run goserver
+#! /usr/bin/env gorun
+package main
+import (
+        "fmt"
+        "net/http"
+)
+func main() {
+        http.HandleFunc("/", func (w http.ResponseWriter, r *http.Request) {
+                fmt.Fprintf(w, "Welcome to my website!\n")
+        })
+        fs := http.FileServer(http.Dir("static/"))
+        http.Handle("/static/", http.StripPrefix("/static/", fs))
+        http.ListenAndServe(":8222", nil)
+}
+
+////
+2)change nginx config and run
 vim /usr/local/etc/nginx/nginx.conf
 #user  nobody;
 worker_processes  1;
@@ -81,6 +100,7 @@ http {
     #    }
     #}
 }
+2
 ```
 # Config file server
 ```
@@ -119,6 +139,12 @@ File server is a good way to shared file to other. One can download a file use w
         autoindex on;
         ......
    }
+3) sudo nginx -s stop; sudo nginx
+4) testing
+i) curl localhost:9090/common
+ii) curl localhost:9090/forward
+iii) brawse proxy setting 127.0.0.1:9090 and then input
+     www.google.com
 ```
 6. apache2 config file
   ```
