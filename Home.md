@@ -28,7 +28,7 @@ This wiki will demo cloud related coding and tools shown as followings:
 * [Tomcat vs Apach server](https://github.com/hqzhang/cloudtestbed/wiki/Tomcat-vs-Apach-server)
 * [Eclips Usage](https://github.com/hqzhang/cloudtestbed/wiki/Eclips-Usage)
 * [Json Editor and Json Schema](https://github.com/hqzhang/cloudtestbed/wiki/Json-Editor-and-Json-Schema)
-* [Nginx Server](https://github.com/hqzhang/cloudtestbed/wiki/Setup-a-File-Server)
+* [Nginx Proxy Server](https://github.com/hqzhang/cloudtestbed/wiki/Setup-a-File-Server)
 * [Web Spring and Hibernate](https://github.com/hqzhang/cloudtestbed/wiki/Web-Spring)
 
 ===Database Access===
