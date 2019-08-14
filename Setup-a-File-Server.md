@@ -100,7 +100,13 @@ http {
     #    }
     #}
 }
-2
+3)sudo ngnix -s stop; sudo nginx
+4)testing
+curl localhost:9090/reverse    for reverse proxy
+curl localhost:9090/common .   for regular server
+chrome brawser setting proxy: 127.0.0.1:9090
+and input www.google.com on chrome  for forward proxy
+
 ```
 # Config file server
 ```
