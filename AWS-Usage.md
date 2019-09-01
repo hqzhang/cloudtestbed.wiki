@@ -1,4 +1,13 @@
 [How to setup AWS](http://mantl.readthedocs.io/en/latest/getting_started/aws.html)
+AWS ELASTICSEARCH
+```
+aws es create-elasticsearch-domain --domain-name ${DOMAIN_NAME} \ 
+   --elasticsearch-version 7.1 \ 
+   --elasticsearch-cluster-config  InstanceType=r5.large.elasticsearch,InstanceCount=3,\ 
+DedicatedMasterEnabled=true,DedicatedMasterType=r5.large.elasticsearch,DedicatedMasterCount=3 \ 
+   --ebs-options EBSEnabled=true,VolumeType=gp2,VolumeSize=10 \ 
+   --access-policies '{"Version": "2012-10-17","Statement": [{"Effect": "Allow", "Principal": {"AWS": "*"}, "Action": "es:*","Resource": "arn:aws:es:us-west-2:1864543xxxx:domain/'${DOMAIN_NAME}'/*","Condition": {"IpAddress": {"aws:SourceIp": "'${ip}'"}}}]}
+```
 #AWS CLI for CloudFormation
 ```
  0) create mackey as keypair and create default vac
