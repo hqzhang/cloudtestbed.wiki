@@ -1,3 +1,17 @@
+# Special Items for Kubernetes
+```
+kubectl create configmap game-config-2 --from-file=file.properties
+      env:
+        # Define the environment variable
+        - name: SPECIAL_LEVEL_KEY
+          valueFrom:
+            configMapKeyRef:
+              # The ConfigMap containing the value you want to assign to SPECIAL_LEVEL_KEY
+              name: game-config-2
+              # Specify the key associated with the value
+              key: special.how
+```
+
 # Install Kubernetes on Ubuntu16
 ```
 1) vi /etc/hosts
