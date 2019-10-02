@@ -25,6 +25,15 @@ areas of the systems development lifecycle (SDLC):
 ```
 # Install Kube AKS
 ```
+#create vm
+az group create --name myResourceGroup --location eastus
+az vm create \
+    --resource-group myResourceGroup \
+    --name myVM \
+    --image win2016datacenter \
+    --admin-username azureuser \
+    --admin-password myPassword
+#create aks
 az provider register -n Microsoft.ContainerService
 Az group create --name myaks --location east's
 
