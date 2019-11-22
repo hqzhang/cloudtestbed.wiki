@@ -381,7 +381,7 @@ kubectl create service nodeport nginx --tcp=80:80
 kubectl get svc
 nginx          NodePort    10.110.83.26     <none>        80:30938/TCP   5m
 2.2 test 
-curl localhost:30938
+curl podNodeIP:30938
 
 3. expose service alternatives
   1) Service.Type=LoadBalancer
