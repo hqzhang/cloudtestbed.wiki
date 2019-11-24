@@ -29,16 +29,16 @@ kubectl create configmap game-config-2 --from-file=file.properties
 
 # Install Kubernetes on Ubuntu16
 ```
+0) vi /etc/hostname for master-node and slave-node
+hostnamectl set-hostname master-node
+hostnamectl set-hostname slave-node
+
 1) vi /etc/hosts
 192.16899.106 master-node
 192.168.0.107 slave-node
 
-2) vi /etc/hostname for master-node and slave-node
-hostnamectl set-hostname master-node
-hostnamectl set-hostname slave-node
-
-3)swapoff -a
-  vi /etc/fstabe and comment swap line.
+2)swapoff -a
+3) vi /etc/fstabe and comment swap line.
 
 4)install docker
 apt-get install apt-transport-https ca-certificates curl software-properties-common -y
