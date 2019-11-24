@@ -34,6 +34,8 @@ kubectl create configmap game-config-2 --from-file=file.properties
 192.168.0.107 slave-node
 
 2) vi /etc/hostname for master-node and slave-node
+hostnamectl set-hostname master-node
+hostnamectl set-hostname slave-node
 
 3)swapoff -a
   vi /etc/fstabe and comment swap line.
