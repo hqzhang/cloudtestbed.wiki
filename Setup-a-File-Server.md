@@ -1,4 +1,4 @@
-# Config nginx Server
+# Config nginx Forward/Reverse Proxy
 ```
 ////
 1) run goserver
@@ -44,18 +44,23 @@ http {
         listen       9090;
         server_name  localhost;
         #access_log  logs/host.access.log  main;
-
+```
+#Forward Proxy
         #setting proxy(forward) by configure chrome with proxy  127.0.0.1:9090
+```
         location / {
             resolver 8.8.8.8; # may or may not be necessary.
             proxy_pass http://$http_host$uri$is_args$args;
         }
-
+```
         #setting reverse proxy using curl localhost:9090/reverse
+```
         location /reverse {
             proxy_pass   http://127.0.0.1:8222;
         }
+```
         #setting common file server
+```
         location /common {
             root   html;
             index  index.html index.htm;
