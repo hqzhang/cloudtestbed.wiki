@@ -193,8 +193,13 @@ public class Hello {
 }
 
 ```
-# java test
+# Java Unit Test
+
 ```
+1. download and install junit.jar and hamcrest-core.jar
+```
+#put source into like wavecloud.com
+package wavecloud.com
 public class MessageUtil {
    private String message;
    public MessageUtil(String message){
@@ -206,8 +211,9 @@ public class MessageUtil {
    }   
 }  
 ```
-#test code
+#put test code under test(directly)
 ```
+package test
 import org.junit.Test;
 import org.junit.runner.JUnitCore;
 import org.junit.runner.Result;
@@ -229,18 +235,8 @@ public class TestJunit {
 	      System.out.println(result.wasSuccessful());
 	   }
 }
-# test object
-public class MessageUtil {
-   private String message;
-   public MessageUtil(String message){
-      this.message = message;
-   }
-   public String printMessage(){
-      System.out.println(message);
-      return message;
-   }   
-}  
-#test case
+ 
+#test case(use testrunner)
 import org.junit.Test;
 import static org.junit.Assert.assertEquals;
 public class TestJunit {
@@ -251,7 +247,8 @@ public class TestJunit {
       assertEquals(message,messageUtil.printMessage());
    }
 }
-#test runner
+#use test runner
+package test
 import org.junit.runner.JUnitCore;
 import org.junit.runner.Result;
 import org.junit.runner.notification.Failure;
