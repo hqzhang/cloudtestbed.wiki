@@ -235,8 +235,9 @@ public class TestJunit {
 	      System.out.println(result.wasSuccessful());
 	   }
 }
- 
+ ```
 #test case(use testrunner)
+```
 import org.junit.Test;
 import static org.junit.Assert.assertEquals;
 public class TestJunit {
