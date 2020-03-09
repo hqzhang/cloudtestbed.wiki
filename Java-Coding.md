@@ -74,7 +74,7 @@ new Thread()
         } 
     }.start(); 
 ```
-#Java compiling and executing
+# Java compiling and executing
 ```
 complex one
 set -x
@@ -194,11 +194,10 @@ public class Hello {
 
 ```
 # Java Unit Test
-
-```
 1. download and install junit.jar and hamcrest-core.jar
 ```
-#put source into like wavecloud.com
+
+# put source into like wavecloud.com
 package wavecloud.com
 public class MessageUtil {
    private String message;
@@ -211,7 +210,7 @@ public class MessageUtil {
    }   
 }  
 ```
-#put test code under test(directly)
+# put test code under test(directly)
 ```
 package test
 import org.junit.Test;
@@ -235,8 +234,8 @@ public class TestJunit {
 	      System.out.println(result.wasSuccessful());
 	   }
 }
- ```
-#test case(use testrunner)
+```
+# test case(use testrunner)
 ```
 import org.junit.Test;
 import static org.junit.Assert.assertEquals;
