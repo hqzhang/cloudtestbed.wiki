@@ -44,3 +44,25 @@ resource "aws_key_pair" "deployer" {
 }
 Usage: module.ssh-key.aws_key_pair.deployer
 ```
+#Terraform Item List
+```
+├── hostedzone
+│   └── main.tf
+├── iam
+│   └── main.tf
+├── instance
+│   └── main.tf
+├── route53
+│   └── dns
+│       └── main.tf
+├── security_groups
+│   └── main.tf
+├── ssh
+│   ├── main.tf
+│   ├── terraform.tfstate
+│   └── terraform.tfstate.backup
+├── terraform.tfstate
+├── terraform.tfstate.backup
+└── vpc
+    └── main.tf
+```
