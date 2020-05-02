@@ -3,7 +3,7 @@ Welcome to the cloudtestbed wiki!
 This wiki will demo cloud related coding and tools shown as followings:
 
 ===Cloud Programming===
-* [Terraform on AWS](https://github.com/hqzhang/cloudtestbed/wiki/Kubernetes-vs-Networking)
+* [Terraform on AWS](https://github.com/hqzhang/cloudtestbed/wiki/Kubernetes-on-AWS)
 * [Kubernetes on BareMetal](https://github.com/hqzhang/cloudtestbed/wiki/Kubernetes-vs-Networking)
 * [Kubernetes on AWS](https://github.com/hqzhang/cloudtestbed/wiki/Services)
 * [Openshift vs kubernetes](https://github.com/hqzhang/cloudtestbed/wiki/Openshift)
