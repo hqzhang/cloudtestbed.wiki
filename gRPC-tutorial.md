@@ -1,9 +1,17 @@
-https://github.com/hqzhang/cloudtestbed/wiki/Setup-NF
+source https://github.com/hqzhang/grpctest.git
 # grpctest
 # install dep
 ```
 go get google.golang.org/grpc@v1.28.1
 go get -u github.com/golang/protobuf/{proto,protoc-gen-go}
+brew install protobuf
+brew upgrade protobuf
+or
+PROTOC_ZIP=protoc-3.7.1-linux-x86_64.zip
+curl -OL https://github.com/protocolbuffers/protobuf/releases/download/v3.7.1/$PROTOC_ZIP
+sudo unzip -o $PROTOC_ZIP -d /usr/local bin/protoc
+sudo unzip -o $PROTOC_ZIP -d /usr/local 'include/*'
+rm -f $PROTOC_ZIP
 ```
 #mkdir myprotoc and touch service.go
 ```
