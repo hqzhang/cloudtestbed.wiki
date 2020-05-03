@@ -221,3 +221,9 @@ output "control_iam_instance_profile" {
   value = "${aws_iam_instance_profile.control_profile.name}"
 }
 ```
+#6. route53
+```
+```
+#7. instance
+```
+```
