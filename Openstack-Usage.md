@@ -47,6 +47,32 @@ Container orchestration (Magnum)
 Root Cause Analysis (Vitrage)
 Rule-based alarm actions (Aodh)
 ```
+# Networking Graph
+```
++-----------------------+
+|  network4             |
+|  (external=True)      |
++------------------+----+
+                   |router gateway port
+                   |(its primary address is gw-ip)
+         +---------+--------------------------------------------+
+         |      floating-ip-A                                   |
+         |    router                                            |
+         |    (enable_snat=True)                                |
+         |                                        floating-ip-B |
+         +----+-----------------+--------------------+----------+
+              |router           |router              |router
+              |interface        |interface           |interface
+  +-----------+-----+    +------+----------+    +----+------------+
+  | network1        |    | network2        |    | network3        |
+  | (external=False)|    | (external=False)|    | (external=True) |
+  +-----+-----------+    +--------+--------+    +------+----------+
+        |                         |                    |
+    +---+-------+             +---+-------+        +---+-------+
+    |fixed-ip-X |             |fixed-ip-Y |        |fixed-ip-Z |
+    +-----------+             +-----------+        +-----------+
+       VM-X                      VM-Y                 VM-Z
+```
 # Createvm by ShellScript
 ```
    #parameters
