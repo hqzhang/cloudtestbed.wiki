@@ -1,4 +1,12 @@
 Terraform Tutorial
+# Terraform Installation
+```
+  Terraform is an excellent tool for AWS manipulation, however different version affect the syntax of code. So firstly, we can install multiple version as following:
+  brew install warrensbox/tap/tfswitch
+  (curl -L https://raw.githubusercontent.com/warrensbox/terraform-switcher/release/install.sh | bash)
+  then
+  tfswitch to choose version
+``` 
 # EKS Installation
 ```
 EKS Installation
@@ -15,9 +23,11 @@ EKS Installation
   aws eks list-clusters
   "clusters": [ "terraform-eks-demo"]
 
-3) Create kube config
+3) Create kube config and verify nodes
   aws eks update-kubeconfig --name terraform-eks-demo
   /Users/hongqizhang/.kube/config
+  Verify Nodes
+  kubectl get nodes
 
 4) Install metric server 
    wget -O v0.3.6.tar.gz https://codeload.github.com/kubernetes-sigs/metrics-server/tar.gz/v0.3.6 
