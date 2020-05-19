@@ -1,5 +1,65 @@
 Terraform Tutorial
+# Terraform Resource(Object)
+```
+## ASG
+resource "aws_autoscaling_group"-->resource "aws_launch_configuration"
+                                -->resource "aws_elb"
+## RDS
+resource "aws_db_instance"-->resource "aws_db_subnet_group"
 
+## ELB
+aws_lb_cookie_stickiness_policy-->resource "aws_elb"-->resource "aws_instance"
+
+## VPC
+resource "aws_route_table_association"-->resource "aws_route_table"-->resource "aws_internet_gateway"
+                                      -->resource "aws_subnet"-->resource "aws_vpc"
+
+## ECS
+resource "aws_ecs_service"-->resource "aws_ecs_task_definition"-->data "template_file"
+                          -->resource "aws_ecs_cluster"
+## IAM
+resource "aws_iam_instance_profile"-->resource "aws_iam_role"
+resource "aws_iam_role_policy"-->resource "aws_iam_role"
+
+## Security
+resource "aws_security_group"
+
+## ALB
+resource "aws_alb_listener" -->resource "aws_alb_target_group"-->resource "aws_vpc"
+                            -->resource "aws_alb"-->resource "aws_security_group"
+## CloudWatch Logs
+resource "aws_cloudwatch_log_group" 
+
+## STORAGE
+resource "aws_volume_attachment"-->resource "aws_ebs_volume"
+                                -->resource "aws_instance"
+
+resource "aws_s3_bucket_object"-->resource "aws_s3_bucket" 
+
+## API gateway
+resource "aws_api_gateway_deployment"-->resource "aws_api_gateway_rest_api"
+                                     ---resource "aws_api_gateway_integration"
+## Lambda
+resource "aws_lambda_function"-->data "archive_file"
+
+resource "aws_api_gateway_integration"
+resource "aws_api_gateway_method"
+resource "aws_api_gateway_resource"
+
+Alexa is cloud based voice system.
+AWS Cognito is a user account control service
+AWS alb for app load balancer
+RDS for rational da
+tabase service
+
+Resource "aws_vpc"
+Resource "aws_subnet"-->Resource "aws_vpc"
+Resource "aws_internet_gateway"-->Resource "aws_vpc"
+Resource "aws_route_table"-->Resource "aws_internet_gateway
+Resource "aws_route"-->Resource "aws_internet_gateway"
+
+
+```
 #0. Variable define variable
 ```
 variable "control_count" { default = 1 }
@@ -31,7 +91,14 @@ output "aws_hosted_zone" {
 }
 Usage:no
 ```
-#5. Module define code reuseVVVV
+#5 Data define struct of variable
+```
+data "template_file" "cloud_config" {
+  template = "${file("${path.module}/cloud-config.yml")}"
+
+
+```
+#6. Module define code reuseVVVV
 ```
 module "ssh-key" {
   source ="./terraform/aws/ssh"
