@@ -13,7 +13,6 @@ aws_lb_cookie_stickiness_policy-->resource "aws_elb"-->resource "aws_instance"
 ## VPC
 resource "aws_route_table_association"-->resource "aws_route_table"-->resource "aws_internet_gateway"
                                       -->resource "aws_subnet"-->resource "aws_vpc"
-
 ## ECS
 resource "aws_ecs_service"-->resource "aws_ecs_task_definition"-->data "template_file"
                           -->resource "aws_ecs_cluster"
@@ -57,49 +56,40 @@ Resource "aws_subnet"-->Resource "aws_vpc"
 Resource "aws_internet_gateway"-->Resource "aws_vpc"
 Resource "aws_route_table"-->Resource "aws_internet_gateway
 Resource "aws_route"-->Resource "aws_internet_gateway"
-
-
+```
+# Terraform Keywords
 ```
 #0. Variable define variable
-```
 variable "control_count" { default = 1 }
 Usage: "${var.control_count}"
-```
+
 #1.Provider define provider
-```
 provider "aws" {
   region = "${var.region}"
 }
 Usage:no
-```
-#2.variable define variableVVVVVV
-```
+
+#2.variable define variable
 variable "control_count" { default = 1 }
 Usage: "${var.control_count}"
-```
-#3.resource declare and define object VVVVVVVV
-```
+
+#3.resource declare and define object 
 resource "aws_route53_zone" "primary" {
   name = "wavecloud.com"
 }
 Usage:"${aws_route53_zone.primary.zone_id}"
-```
+
 #4.output define variable with print
-```
 output "aws_hosted_zone" {
   value = "${aws_route53_zone.primary.zone_id}"
 }
-Usage:no
-```
+Usage:Usage: "${aws_hosted_zone}"
+
 #5 Data define struct of variable
-```
 data "template_file" "cloud_config" {
   template = "${file("${path.module}/cloud-config.yml")}"
 
-
-```
-#6. Module define code reuseVVVV
-```
+#6. Module define code reuse
 module "ssh-key" {
   source ="./terraform/aws/ssh"
   short_name = "${var.short_name}"
@@ -110,9 +100,8 @@ resource "aws_key_pair" "deployer" {
   public_key = "${file(var.ssh_key)}"
 }
 Usage: module.ssh-key.aws_key_pair.deployer
-```
+
 #Terraform Item List
-```
 ├── hostedzone
 │   └── main.tf
 ├── iam
@@ -133,14 +122,14 @@ Usage: module.ssh-key.aws_key_pair.deployer
 └── vpc
     └── main.tf
 ```
-#1. route53_zone
+# Terraform Instance Items
 ```
+#1. route53_zone
 resource "aws_route53_zone" "primary" {
   name = "${var.dns_domain}"
 }
-```
+
 #2. ssh-key
-```
 variable "ssh_key" {default = "~/.ssh/id_rsa.pub"}
 resource "aws_key_pair" "deployer" {
   short_name = "${var.short_name}"
@@ -150,9 +139,8 @@ resource "aws_key_pair" "deployer" {
 output "ssh_key_name" {
         value = "${aws_key_pair.deployer.key_name}"
 }
-```
+
 #3. router53
-```
 resource "aws_route53_record" "dns-control" {
   count = "${var.control_count}"
   zone_id = "${var.hosted_zone_id}"
@@ -175,9 +163,8 @@ resource "aws_route53_record" "dns-control-group" {
 output "control_fqdn" {
   value = "${join(",", aws_route53_record.dns-control.*.fqdn)}"
 }
-```
+
 #4. network vpc
-```
 resource "aws_vpc" "main" {
   cidr_block = "${var.vpc_cidr}"
   enable_dns_hostnames = true
@@ -236,9 +223,8 @@ output "default_security_group" {
 output "vpc_id" {
   value = "${aws_vpc.main.id}"
 }
-```
+
 #5. iam profile
-```
 resource "aws_iam_instance_profile" "control_profile" {
   name = "${var.short_name}-control-profile"
   role = "${aws_iam_role.control_role.name}"
@@ -287,9 +273,8 @@ EOF
 output "control_iam_instance_profile" {
   value = "${aws_iam_instance_profile.control_profile.name}"
 }
-```
+
 #6. secutiry group
-```
 resource "aws_security_group" "control" {
   name = "${var.short_name}-control"
   description = "Allow inbound traffic for control nodes"
@@ -355,9 +340,7 @@ output "control_security_group" {
   value = "${aws_security_group.control.id}"
 }
 
-```
 #7. instance
-```
 resource "aws_ebs_volume" "ebs" {
   availability_zone = "${element(split(",", var.availability_zones), count.index)}"
   #count = "${var.count}"
