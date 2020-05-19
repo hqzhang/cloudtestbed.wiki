@@ -1,7 +1,9 @@
 Terraform Tutorial
 # Terraform Installation
 ```
-  Terraform is an excellent tool for AWS manipulation, however different version affect the syntax of code. So firstly, we can install multiple version as following:
+  Terraform is an excellent tool for AWS manipulation, however 
+different version affect the syntax of code. So firstly, 
+we can install multiple version as following:
   brew install warrensbox/tap/tfswitch
   (curl -L https://raw.githubusercontent.com/warrensbox/terraform-switcher/release/install.sh | bash)
   then
