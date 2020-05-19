@@ -1,4 +1,42 @@
 Terraform Tutorial
+# EKS Installation
+```
+```
+# ECS Deployment
+```
+0) Conception
+   Task Definition — This a blueprint that describes how a docker container should launch
+   Task — This is a running container with the settings 
+   Service — Defines long running tasks of the same Task Definition. This can be 1 running container or multiple       running containers all using the same Task Definition.
+   Cluster — A logic group of EC2 instances
+
+1) Git code
+   git clone https://github.com/terraform-providers/terraform-provider-aws.git
+   Cd terraform-provider-aws/examples/ecs-alb/
+
+2) Execute code
+   terraform plan \
+	-var admin_cidr_ingress='"10.0.0.0/32"' \
+	-var key_name=mykeypair
+   terraform destroy \
+	-var admin_cidr_ingress='"10.0.0.0/32"' \
+	-var key_name=mykeypair 
+Outputs:
+asg_name = tf-test-asg
+elb_hostname = tf-example-alb-ecs-1134876372.us-west-2.elb.amazonaws.com
+instance_security_group = sg-009e7deceabd4f311
+launch_configuration = terraform-20200519024351237700000001
+
+ 3) Verification
+   aws ecs list-clusters
+   aws ecs list-services --cluster terraform_example_ecs_cluster
+   aws ecs list-tasks --cluster terraform_example_ecs_cluster
+ 
+ 4) Access app
+   Curl  http://tf-example-alb-ecs-1134876372.us-west-2.elb.amazonaws.com/
+   Ghost app 
+
+```
 # Terraform Resource(Object)
 ```
 ## ASG
