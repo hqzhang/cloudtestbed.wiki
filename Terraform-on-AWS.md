@@ -1,6 +1,46 @@
 Terraform Tutorial
 # EKS Installation
 ```
+EKS Installation
+(https://learn.hashicorp.com/terraform/kubernetes/provision-eks-cluster)
+
+0) Git code
+   git clone https://github.com/terraform-providers/terraform-provider-aws.git
+   dd terraform-provider-aws/examples/eks-getting-started
+1) Execute code  
+   Terraform plan
+   Terraform apply
+
+2) Verify list eks
+  aws eks list-clusters
+  "clusters": [ "terraform-eks-demo"]
+
+3) Create kube config
+  aws eks update-kubeconfig --name terraform-eks-demo
+  /Users/hongqizhang/.kube/config
+
+4) Install metric server 
+   wget -O v0.3.6.tar.gz https://codeload.github.com/kubernetes-sigs/metrics-server/tar.gz/v0.3.6 
+   tar -xzf v0.3.6.tar.gz
+   kubectl apply -f metrics-server-0.3.6/deploy/1.8+/
+
+5) Install dashboard
+   kubectl apply -f https://raw.githubusercontent.com/kubernetes/dashboard/v2.0.0-beta8/aio/deploy/recommended.yaml
+
+6) Set kube proxy
+   kubectl proxy
+
+7) Dashboard UI
+   http://127.0.0.1:8001/api/v1/namespaces/kubernetes-dashboard/services/https:kubernetes-dashboard:/proxy/
+
+8) Auth login token
+   kubectl apply -f https://raw.githubusercontent.com/hashicorp/learn-terraform-provision-eks-cluster/master/kubernetes-dashboard-admin.rbac.yaml
+   kubectl -n kube-system describe secret $(kubectl -n kube-system get secret | grep service-controller-token | awk '{print $1}')
+
+eyJhbGciOiJSUzI1NiIsImtpZCI6InJsZFQzQ3FscDM4NXVoVl9VOWZNYlplUTRXdG5yN2g2NzViVHBMMGIzOHcifQ.eyJpc3MiOiJrdWJlcm5ldGVzL3NlcnZpY2VhY2NvdW50Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9uYW1lc3BhY2UiOiJrdWJlLXN5c3RlbSIsImt1YmVybmV0ZXMuaW8vc2VydmljZWFjY291bnQvc2VjcmV0Lm5hbWUiOiJzZXJ2aWNlLWNvbnRyb2xsZXItdG9rZW4tbXpzNzIiLCJrdWJlcm5ldGVzLmlvL3NlcnZpY2VhY2NvdW50L3NlcnZpY2UtYWNjb3VudC5uYW1lIjoic2VydmljZS1jb250cm9sbGVyIiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9zZXJ2aWNlLWFjY291bnQudWlkIjoiNTM3ODM3OTEtYjRkNi00MTUxLWExYTMtOWE1YTBiODllZWEwIiwic3ViIjoic3lzdGVtOnNlcnZpY2VhY2NvdW50Omt1YmUtc3lzdGVtOnNlcnZpY2UtY29udHJvbGxlciJ9.rKXpr3MHqeg2DJkD4C9O4IgktLf5sLm0XKDuGM1oJXa1qoB9yK6Svs5YYDAixsqzzul-BP98gL6K8qRxHi9ck8CzQwm41BxDZwu0JTitAEYD_jqruR1UUfu-bUyvVNcRSDFdz-Dwo00yfjFJc3bcQ-PDA0Y4N2zAecfBJqWTw6TV7ctKJgfAdpUD79rDL9NlKJlLAE58779FBHdPFOX4HXG_2-Zz822L9DDmNhNW9t9xPg9t2v4nShypSoAHHuB1pbgTtTgbAwW7FI-JnULIOWT0tD2IH_qs5ynd93_bL6tBiFKhN3XjgJ_ZXDfme_OH-ciKg_umls6dO5iBjNF6-w
+
+9) login dashbaord with token
+
 ```
 # ECS Deployment
 ```
