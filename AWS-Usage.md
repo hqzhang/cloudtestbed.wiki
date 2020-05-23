@@ -1,4 +1,85 @@
 [How to setup AWS](http://mantl.readthedocs.io/en/latest/getting_started/aws.html)
+AWS and Kubernet RBAC(role based access control)
+```
+AWS/Kubernetes Concept 
+1.Kubernetes Access Control
+Two kind of users: normal users managed by an outside (sshkey/token)
+                              service accounts managed by Kubernetes
+Namespaces are a way to divide cluster resources between multiple users
+Deployment:
+          ServiceAccount is used to control POD access.
+               Role/ClusterRole: is used to define permissions
+               RoleBinding is used to link them together
+               ClusterRoleBinding is used to link them togetherI
+
+2.AWS Access Control
+ 
+Users – with access key(token)
+                      Was account id             user name
+arn:aws:iam::1864543883xx:user/zhanghongqi@hotmail.com
+
+User attach Permission(policy) and group
+
+Policy —define permission
+
+Groups – attach policy 
+
+Roles – Use IAM roles for Amazon EC2 instances, like service account in hibernates
+
+Permissions – Grant least privilege.
+Auditing – Turn on AWS CloudTrail.
+Password – Configure a strong password policy.
+MFA – Enable MFA for privileged users.
+Roles – Use IAM roles for Amazon EC2 instances.
+Sharing – Use IAM roles to share access.
+Rotate – Rotate security credentials regularly.
+Conditions – Restrict privileged access further with conditions.
+Root – Reduce or remove use of root.
+resource "aws_instance" "instance" {
+   iam_profile—-aws_iam_instance_profile(control_profile)
+              —-aws_iam_role(control_role)
+           xxx"aws_iam_role_policy" “control_policy"
+
+3. StatfulSet used to like deployments but 
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: web
+spec:
+  selector:
+    matchLabels:
+      app: nginx # has to match .spec.template.metadata.labels
+  serviceName: "nginx"
+  replicas: 3 # by default is 1
+  template:
+    metadata:
+      labels:
+        app: nginx # has to match .spec.selector.matchLabels
+    spec:
+      terminationGracePeriodSeconds: 10
+      containers:
+      - name: nginx
+        image: k8s.gcr.io/nginx-slim:0.8
+        ports:
+        - containerPort: 80
+          name: web
+        volumeMounts:
+        - name: www
+          mountPath: /usr/share/nginx/html
+  volumeClaimTemplates:
+  - metadata:
+      name: www
+    spec:
+      accessModes: [ "ReadWriteOnce" ]
+      storageClassName: "my-storage-class"
+      resources:
+        requests:
+          storage: 1Gi
+
+
+```
+
+
 AWS ELASTICSEARCH
 ```
 aws es create-elasticsearch-domain --domain-name ${DOMAIN_NAME} \ 
