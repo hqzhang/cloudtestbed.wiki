@@ -328,12 +328,9 @@ gpgkey=https://packages.cloud.google.com/yum/doc/yum-key.gpg
 ```
 # Install Ingress on Kubernetes
 ```
-1.install kube ingress
-1) kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/master/deploy/static/mandatory.yaml
-kubectl delete -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/master/deploy/static/mandatory.yaml
-2) kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/master/deploy/static/provider/cloud-generic.yaml
-kubectl delete -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/master/deploy/static/provider/cloud-generic.yaml
-3). Ingress check
+1).install kube ingress
+kubectl apply -f kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/master/deploy/static/provider/baremetal/deploy.yaml
+2). Ingress check
 kubectl get pods --all-namespaces -l app.kubernetes.io/name=ingress-nginx --watch
 
 ```
