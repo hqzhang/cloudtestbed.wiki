@@ -22,17 +22,17 @@ https://github.com/hqzhang/eipwebtest.git
 3.ELB with web # Load ballence
 https://github.com/hqzhang/elbwebtest.git 
 
-4. Lambda = Lambdafunction
+4. Lambda      # Lambdafunction
 https://github.com/hqzhang/lambdatest.git
 
-5.Auto-Scaling, 
+5.Auto-Scaling. # Scaling up/down
 https://github.com/hqzhang/asgwebtest.git
 
-6.ECS
+6.ECS.         # Docker Container
 1)Finish and upload
 Https://github.com/hqzhang/ecsalbtest.git
 
-7.Implement Web with RDS 
+7. RDS         # database with web
 Https://github.com/hqzhang/webrdstest.git
 
 8.
