@@ -9,6 +9,36 @@ we can install multiple version as following:
   then
   tfswitch to choose version
 ``` 
+# Terraform Tutorial on AWS
+```
+You can get tutorial I made on github.
+
+1. EKS         $kubernetes
+https://github.com/hqzhang/awsekstest.git
+
+2.Elastic IP   #floating IP=public IP
+https://github.com/hqzhang/eipwebtest.git
+
+3.ELB with web # Load ballence
+https://github.com/hqzhang/elbwebtest.git 
+
+4. Lambda = Lambdafunction
+https://github.com/hqzhang/lambdatest.git
+
+5.Auto-Scaling, 
+https://github.com/hqzhang/asgwebtest.git
+
+6.ECS
+1)Finish and upload
+Https://github.com/hqzhang/ecsalbtest.git
+
+7.Implement Web with RDS 
+Https://github.com/hqzhang/webrdstest.git
+
+8.
+9.
+10.
+```
 # EKS Installation
 ```
 EKS Installation
