@@ -53,7 +53,7 @@ This wiki will demo cloud related coding and tools shown as followings:
 
 ===Devops===
 * [Git Commands](https://github.com/hqzhang/cloudtestbed/wiki/Git-Commands)
-* [Jenkins Usage](https://github.com/hqzhang/cloudtestbed/wiki/Jenkins-Usage)
+* [Jenkins Programming](https://github.com/hqzhang/cloudtestbed/wiki/Jenkins-Usage)
 * [Github Pull Request](https://github.com/hqzhang/cloudtestbed/wiki/Github-Pull-Request)
 * [Setup Jenkins](https://github.com/hqzhang/cloudtestbed/wiki/Setup-Jenkins)
 * [TCP/IP and Applications](https://github.com/hqzhang/cloudtestbed/wiki/TCP/IP-and-Applications)
