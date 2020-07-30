@@ -1,3 +1,59 @@
+# Jenkinsfile vs Groovy
+```
+Jenkinsfile is coded by Groovy, I will introduce as following
+1. Shared Library
+2. File Read/write
+3. Docker Ops
+4. Openshift Ops
+   def amap = ['something': 'my datas',
+                    'size': 3,
+                    'isEmpty': false]
+                    sh "rm datas.yaml output.json"
+                   writeYaml(file: 'datas.yaml', data: amap)
+                   writeJSON( file: 'output.json', json: amap, pretty: 4)
+                   sh "cat output.json"
+                   sh "cat datas.yaml"
+                   def read = readJSON( file: 'output.json')
+                   println read
+                   def myrd = readYaml( file: 'datas.yaml')
+                   println myrd
+//Jenkinsfile (Scripted Pipeline)
+@Library('mygroovylibrary') _.      //defind groovy lib in Jenkins system config.
+import groovy.json.JsonSlurper
+pipeline {
+    agent any
+    parameters {
+        choice(name: 'project', choices: ['localOC'], description: 'input cluster')
+        choice(name: 'cluster', choices: ['myproject'], description: 'input project(namespace)')
+    }
+    triggers { pollSCM('*/1 * * * *') }
+    options { timestamps () }
+    stages {
+        stage('Stage: Initial and Clean...'){
+            steps {
+                script {
+                    echo "Stage: Initial and Clean..."
+                    echo "Input Parameters: ${params}"
+                    echo "Deploy ${params.project} in ${params.cluster}"
+
+                    openshift.withCluster("localOC"){
+                        openshift.withProject("myproject"){
+                            def mycluster = openshift.cluster()
+                            def myproject = openshift.project()
+                            echo "deploy $myproject in $mycluster"
+
+                            echo "clean all stuff--dc,is,svc,route"
+                            def mydc = openshift.selector('dc').delete()
+                            def mysvc = openshift.selector('svc').delete()
+                            def myis = openshift.selector('is').delete()
+                            def myrte= openshift.selector('route').delete()
+                        }
+                    }
+                }
+            }
+        }
+
+```
 # start Jenkins on mac
 ```
 sudo launchctl load /Library/LaunchDaemons/org.jenkins-ci.plist
