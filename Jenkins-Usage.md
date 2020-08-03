@@ -94,6 +94,17 @@ Jenkinsfile is coded by Groovy, I will introduce as following
    echo "Remove Docker Image"
    sh "docker rmi $myapp"
 
+   echo "Run Docker Image"
+   def myarg="--name mynginx-app -p ${myport}:${myport}"
+   def mycon = myimg.run(myarg)
+
+   echo "Run Docker Image"
+   def myarg="--name mynginx-app -p ${myport}:${myport}"
+   def mycon = myimg.run(myarg)
+
+   echo "and then remove the container"
+   mycon.stop()                
+                 
 4. Openshift Ops
    echo "Login to openshift localOC"
    openshift.withCluster("localOC"){
