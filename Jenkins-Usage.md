@@ -1,53 +1,62 @@
 # Jenkins and Clone
 ```
 1. Job clone
-user=hongqi
-token=b3923d9729b371fad60d46a8d3dxxx
-url="127.0.0.1:8080"
-jenksrc="java -jar jenkins-cli.jar -s http://${user}:${token}@${url}"
-token=b3923d9729b371fad60d46a8d3dyyy
-url="192.168.0.34:8080"
-jenktgt="java -jar jenkins-cli.jar -s http://${user}:${token}@${url}"
-plugurl="http://updates.jenkins-ci.org/download/plugins"
+  user=hongqi
+  token=b3923d9729b371fad60d46a8d3dxxx
+  url="127.0.0.1:8080"
+  jenksrc="java -jar jenkins-cli.jar -s http://${user}:${token}@${url}"
+  token=b3923d9729b371fad60d46a8d3dyyy
+  url="192.168.0.34:8080"
+  jenktgt="java -jar jenkins-cli.jar -s http://${user}:${token}@${url}"
+  plugurl="http://updates.jenkins-ci.org/download/plugins"
 
-echo "download cli.jar ..."
-#  wget https://${user}:${token}@${url}/jnlpJars/jenkins-cli.jar
+  echo "download cli.jar ..."
+  #  wget https://${user}:${token}@${url}/jnlpJars/jenkins-cli.jar
 
-echo "Get Jobs List"
-jobs=$( ${jenktgt} list-jobs )
-echo ${jobs}
+  echo "Get Jobs List"
+  jobs=$( ${jenktgt} list-jobs )
+  echo ${jobs}
 
-for job in ${jobs}
-do
+  for job in ${jobs}
+  do
     echo "create job: ${job}"
     ${jenksrc} get-job  ${job} |${jenktgt} create-job ${job}
-done
+  done
 
 2. plugins clone
-user=hongqi
-token=b3923d9729b371fad60d46a8d3dbxxx
-url="127.0.0.1:8080"
-jenksrc="java -jar jenkins-cli.jar -s http://${user}:${token}@${url}"
-token=b3923d9729b371fad60d46a8d3dbuuu
-url="127.0.0.1:8080"
-jenktgt="java -jar jenkins-cli.jar -s http://${user}:${token}@${url}"
-plugurl="http://updates.jenkins-ci.org/download/plugins"
+  user=hongqi
+  token=b3923d9729b371fad60d46a8d3dbxxx
+  url="127.0.0.1:8080"
+  jenksrc="java -jar jenkins-cli.jar -s http://${user}:${token}@${url}"
+  token=b3923d9729b371fad60d46a8d3dbuuu
+  url="127.0.0.1:8080"
+  jenktgt="java -jar jenkins-cli.jar -s http://${user}:${token}@${url}"
+  plugurl="http://updates.jenkins-ci.org/download/plugins"
 
-echo "download cli.jar a..."
-#  wget https://${user}:${token}@${url}/jnlpJars/jenkins-cli.jar
+  echo "download cli.jar a..."
+  #  wget https://${user}:${token}@${url}/jnlpJars/jenkins-cli.jar
 
-echo "retrieve plugins info.."
-plugins=$(${jenksrc} list-plugins |sed -e 's/(.*)//' | awk '{print $1 "/" $NF "/" $1 ".hpi"}' )
-echo $plugins
+  echo "retrieve plugins info.."
+  plugins=$(${jenksrc} list-plugins |sed -e 's/(.*)//' | awk '{print $1 "/" $NF "/" $1 ".hpi"}' )
+  echo $plugins
 
-echo "install plugins on target"
-for var in ${plugins}
-do
+  echo "install plugins on target"
+  for var in ${plugins}
+  do
         echo "install plugin: ${plugurl}/${var}"
         ${jenktgt} install-plugin parameterized-trigger ${plugurl}/${var}
-done
+  done
 
-3. Jenkins.war clone
+3. Jenkins.war clone (upgrage)
+  download new jenkins.war
+  warurl="http://updates.jenkins-ci.org/download/war"
+  wget ${warurl}/2.204.1/jenkins.war
+
+  find java.class.path in jenkins system info and copy war
+  macos: cp jenkins.war /usr/local/opt/jenkins-lts/libexec/jenkins.war
+  Ubuntu: cp jenkins.war /usr/share/jenkins
+   
+  restart jenkins
 ```
 # Jenkinsfile vs Groovy
 ```
