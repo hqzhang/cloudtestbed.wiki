@@ -1,3 +1,54 @@
+# Jenkins and Clone
+```
+1. Job clone
+user=hongqi
+token=b3923d9729b371fad60d46a8d3dxxx
+url="127.0.0.1:8080"
+jenksrc="java -jar jenkins-cli.jar -s http://${user}:${token}@${url}"
+token=b3923d9729b371fad60d46a8d3dyyy
+url="192.168.0.34:8080"
+jenktgt="java -jar jenkins-cli.jar -s http://${user}:${token}@${url}"
+plugurl="http://updates.jenkins-ci.org/download/plugins"
+
+echo "download cli.jar ..."
+#  wget https://${user}:${token}@${url}/jnlpJars/jenkins-cli.jar
+
+echo "Get Jobs List"
+jobs=$( ${jenktgt} list-jobs )
+echo ${jobs}
+
+for job in ${jobs}
+do
+    echo "create job: ${job}"
+    ${jenksrc} get-job  ${job} |${jenktgt} create-job ${job}
+done
+
+2. plugins clone
+user=hongqi
+token=b3923d9729b371fad60d46a8d3dbxxx
+url="127.0.0.1:8080"
+jenksrc="java -jar jenkins-cli.jar -s http://${user}:${token}@${url}"
+token=b3923d9729b371fad60d46a8d3dbuuu
+url="127.0.0.1:8080"
+jenktgt="java -jar jenkins-cli.jar -s http://${user}:${token}@${url}"
+plugurl="http://updates.jenkins-ci.org/download/plugins"
+
+echo "download cli.jar a..."
+#  wget https://${user}:${token}@${url}/jnlpJars/jenkins-cli.jar
+
+echo "retrieve plugins info.."
+plugins=$(${jenksrc} list-plugins |sed -e 's/(.*)//' | awk '{print $1 "/" $NF "/" $1 ".hpi"}' )
+echo $plugins
+
+echo "install plugins on target"
+for var in ${plugins}
+do
+        echo "install plugin: ${plugurl}/${var}"
+        ${jenktgt} install-plugin parameterized-trigger ${plugurl}/${var}
+done
+
+3. Jenkins.war clone
+```
 # Jenkinsfile vs Groovy
 ```
 Jenkinsfile is coded by Groovy, I will introduce as following
@@ -21,10 +72,10 @@ Jenkinsfile is coded by Groovy, I will introduce as following
 
 3. Docker Ops
        echo "Stage: Build Docker Image"
-       def myimg = docker.build(myapp)
+       def myimg = docker.build("myimage")
        echo "Tag Docker Image ${myimg}"
        def mytag = myimg.tag("mytag1")
-       echo "tag resulta: ${mytag}"
+       echo "tag result: ${mytag}"
 
        echo "Login Docker Hub"
        docker.withRegistry('https://index.docker.io/v1/', 'docker_id'){
@@ -35,17 +86,20 @@ Jenkinsfile is coded by Groovy, I will introduce as following
        sh "docker rmi $myapp"
 
 4. Openshift Ops
+   echo "Login to openshift localOC"
    openshift.withCluster("localOC"){
+       echo "Switch to project..."
        openshift.withProject("myproject"){
+           echo "Turn on debug..."
            openshift.verbose()
            openshift.logLevel(3)
 
            def tmp = pwd()
            echo "Deploy file:  ${tmp}/projecttemp.yaml"
            String tempFile = new File(tmp+'/projecttemp.yaml').getText('UTF-8')
-           println("start process template and create kubemodel")
+           echo "Start process template to create kubemodel"
            def mykube = openshift.process(tempFile)
-           println("deploy by kube model")
+           "Deploy by kube model")
            def mycrt = openshift.create(mykube)
       }
   }
@@ -54,13 +108,13 @@ Jenkinsfile is coded by Groovy, I will introduce as following
 @Library('mygroovylibrary') _.      //defind groovy lib in Jenkins system config.
 import groovy.json.JsonSlurper
 pipeline {
-    agent { node('master')}
-    parameters {
+    agent { node('master')}.  //define target to run
+    parameters {              //define input boxes
         choice(name: 'project', choices: ['localOC'], description: 'input cluster')
         choice(name: 'cluster', choices: ['myproject'], description: 'input project(namespace)')
     }
-    triggers { pollSCM('*/1 * * * *') }
-    options { timestamps () }
+    triggers { pollSCM('*/1 * * * *') }  //define build polling trigger 
+    options { timestamps () }             //define log timestamp
     stages {
         stage('Stage: Initial and Clean...'){
             steps {
@@ -68,7 +122,7 @@ pipeline {
                     echo "Stage: Initial and Clean..."
                     echo "Input Parameters: ${params}"
                     echo "Deploy ${params.project} in ${params.cluster}"
-
+                    //login to openshift and enter project(namespace)
                     openshift.withCluster("localOC"){
                         openshift.withProject("myproject"){
                             def mycluster = openshift.cluster()
