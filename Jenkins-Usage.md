@@ -80,19 +80,19 @@ Jenkinsfile is coded by Groovy, I will introduce as following
    println myrd
 
 3. Docker Ops
-       echo "Stage: Build Docker Image"
-       def myimg = docker.build("myimage")
-       echo "Tag Docker Image ${myimg}"
-       def mytag = myimg.tag("mytag1")
-       echo "tag result: ${mytag}"
+   echo "Stage: Build Docker Image"
+   def myimg = docker.build("myimage")
+   echo "Tag Docker Image ${myimg}"
+   def mytag = myimg.tag("mytag1")
+   echo "tag result: ${mytag}"
 
-       echo "Login Docker Hub"
-       docker.withRegistry('https://index.docker.io/v1/', 'docker_id'){
-           echo "Push Docker Image"
-           myimg.push()
-       }
-       echo "Remove Docker Image"
-       sh "docker rmi $myapp"
+   echo "Login Docker Hub"
+   docker.withRegistry('https://index.docker.io/v1/', 'docker_id'){
+       echo "Push Docker Image"
+       myimg.push()
+   }
+   echo "Remove Docker Image"
+   sh "docker rmi $myapp"
 
 4. Openshift Ops
    echo "Login to openshift localOC"
