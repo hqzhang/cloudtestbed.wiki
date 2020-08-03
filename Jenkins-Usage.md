@@ -2,26 +2,59 @@
 ```
 Jenkinsfile is coded by Groovy, I will introduce as following
 1. Shared Library
+   @Library('mygroovylibrary') _.      //defind groovy lib in Jenkins system config.
+   import groovy.json.JsonSlurper
+
 2. File Read/write
+   def amap = 
+      ['something': 'my datas',
+       'size': 3,'isEmpty': false]
+   sh "rm datas.yaml output.json"
+   writeYaml(file: 'datas.yaml', data: amap)
+   writeJSON( file: 'output.json', json: amap, pretty: 4)
+   sh "cat output.json"
+   sh "cat datas.yaml"
+   def read = readJSON( file: 'output.json')
+   println read
+   def myrd = readYaml( file: 'datas.yaml')
+   println myrd
+
 3. Docker Ops
+       echo "Stage: Build Docker Image"
+       def myimg = docker.build(myapp)
+       echo "Tag Docker Image ${myimg}"
+       def mytag = myimg.tag("mytag1")
+       echo "tag resulta: ${mytag}"
+
+       echo "Login Docker Hub"
+       docker.withRegistry('https://index.docker.io/v1/', 'docker_id'){
+           echo "Push Docker Image"
+           myimg.push()
+       }
+       echo "Remove Docker Image"
+       sh "docker rmi $myapp"
+
 4. Openshift Ops
-   def amap = ['something': 'my datas',
-                    'size': 3,
-                    'isEmpty': false]
-                    sh "rm datas.yaml output.json"
-                   writeYaml(file: 'datas.yaml', data: amap)
-                   writeJSON( file: 'output.json', json: amap, pretty: 4)
-                   sh "cat output.json"
-                   sh "cat datas.yaml"
-                   def read = readJSON( file: 'output.json')
-                   println read
-                   def myrd = readYaml( file: 'datas.yaml')
-                   println myrd
+   openshift.withCluster("localOC"){
+       openshift.withProject("myproject"){
+           openshift.verbose()
+           openshift.logLevel(3)
+
+           def tmp = pwd()
+           echo "Deploy file:  ${tmp}/projecttemp.yaml"
+           String tempFile = new File(tmp+'/projecttemp.yaml').getText('UTF-8')
+           println("start process template and create kubemodel")
+           def mykube = openshift.process(tempFile)
+           println("deploy by kube model")
+           def mycrt = openshift.create(mykube)
+      }
+  }
+
 //Jenkinsfile (Scripted Pipeline)
 @Library('mygroovylibrary') _.      //defind groovy lib in Jenkins system config.
 import groovy.json.JsonSlurper
 pipeline {
-    agent any
+    agent { node('master')}
     parameters {
         choice(name: 'project', choices: ['localOC'], description: 'input cluster')
         choice(name: 'cluster', choices: ['myproject'], description: 'input project(namespace)')
