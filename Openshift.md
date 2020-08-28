@@ -2,6 +2,45 @@
 ```
 How to use pvc in oc , we will try that for example jenkins
 
+1.create a PVC without pv
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+    name: nginx-hq
+spec:
+    accessModes:
+    - ReadWriteOnce
+    resources:
+      requests:
+        storage: 1Gi
+
+2. Use PVC
+            - mountPath: /var/jenkins_home
+              name: jenkins-data
+      dnsPolicy: ClusterFirst
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      terminationGracePeriodSeconds: 30
+      volumes:
+        - name: jenkins-data
+          persistentVolumeClaim:
+            claimName: nginx-hq
+3. Create NFS pv
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: mypv0011
+spec:
+  capacity:
+    storage: 5Gi
+  accessModes:
+  - ReadWriteOnce
+  nfs:
+    path: /Users/hongqizhang/data
+    server: 192.168.0.11
+  persistentVolumeReclaimPolicy: Recycle
+
 ```
 #Openshift(oc) Installation
 ```
