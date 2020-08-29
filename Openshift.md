@@ -15,17 +15,21 @@ spec:
         storage: 1Gi
 
 2. Use PVC
-            - mountPath: /var/jenkins_home
-              name: jenkins-data
-      dnsPolicy: ClusterFirst
-      restartPolicy: Always
-      schedulerName: default-scheduler
-      securityContext: {}
-      terminationGracePeriodSeconds: 30
-      volumes:
-        - name: jenkins-data
-          persistentVolumeClaim:
-            claimName: nginx-hq
+apiVersion: v1
+kind: Pod
+metadata:
+  name: mypod1
+spec:
+  containers:
+    - name: myfrontend
+      image: nginx
+      volumeMounts:
+      - mountPath: "/var/www/html"
+        name: mypd
+  volumes:
+    - name: mypd
+      persistentVolumeClaim:
+        claimName: nginx-hq
 3. Create NFS pv
 apiVersion: v1
 kind: PersistentVolume
