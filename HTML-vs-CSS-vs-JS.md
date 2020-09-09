@@ -39,7 +39,7 @@ p {  color: red;}
 <!DOCTYPE html>
 <html>
   <head>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="myStyles.css">
   </head>
   <body>
     <h1>This is a heading</h1>
