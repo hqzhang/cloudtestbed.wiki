@@ -64,6 +64,7 @@ This wiki will demo cloud related coding and tools shown as followings:
 * [Setup Development Environment](https://github.com/hqzhang/cloudtestbed/wiki/Setup-Development-Environment)
 * [Python Coding](https://github.com/hqzhang/cloudtestbed/wiki/Python-Coding)
 * [Golang Coding](https://github.com/hqzhang/cloudtestbed/wiki/Golang-Coding)
+* [Groovy Coding](https://github.com/hqzhang/cloudtestbed/wiki/Groovy-Coding)
 * [CPP Coding](https://github.com/hqzhang/cloudtestbed/wiki/CPP-Coding)
 * [C Coding](https://github.com/hqzhang/cloudtestbed/wiki/C-Coding)
 * [Java Coding](https://github.com/hqzhang/cloudtestbed/wiki/Java-Coding)
