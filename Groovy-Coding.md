@@ -1,3 +1,5 @@
+Groovy test
+```
 #!/usr/bin/env groovy
     import groovy.json.JsonSlurper
     import groovy.yaml.YamlSlurper
@@ -18,8 +20,9 @@
     def y = "zhang";
     println(y);
     println(x);
-
+```
     //groovy range 
+```
     def myrange = 2..5 ;
     for(var in myrange) {
                println(var); 
@@ -33,9 +36,10 @@
     mylist.each{var -> println var}
 
     mylist.each{println it}
-
+```
 
     //groovy map
+```
     def mymap = [name: "Jerry", age: 42, city: "New York"]
     mymap.put('address','302 oakcrest way')
     mymap.remove('age')
@@ -43,8 +47,9 @@
     println(mymap["city"]);
     println(mymap.city);
     mymap.each{var -> println "$var.key: $var.value"};
-
+```
     //readJSON
+```
     String fileContents = new File('myjson.json').text
     def jsonSlurper = new JsonSlurper()
     def obj = jsonSlurper.parseText(fileContents)
@@ -55,8 +60,9 @@
     //call static method in file mylib
     def my = new mylib()
     my.mycall("hello")
-
+```
     //Closures
+```
     def clos = {println("hello Closure") }
     clos.call()
     println("find(closeure)")
@@ -69,8 +75,9 @@
     //more closure
     def res = [a:1,b:2,c:4,d:5].findAll{ it.value%2 == 0 }
     println(res)
-
+```
     //read properties file
+```
     Properties properties = new Properties()
     File propertiesFile = new File('test.properties')
     propertiesFile.withInputStream {
@@ -81,8 +88,9 @@
     def mystr1=properties.collect{key,value-> "$key=$value"}
         mystr1.add(0,"-p")
     println mystr1
-
+```
     //read properties section
+```
     def configYaml = '''\
 ---
 parameters:
@@ -101,8 +109,9 @@ parameters:
      println mymp
      def mapmy = [:]
      mymp.each { var -> mapmy[var.name] = var.value }
-
+```
      // overide map
+```
      println mapmy
      println mystr1
      def overid = [:]
@@ -115,3 +124,4 @@ parameters:
      def mysec = ['first','second']
      [myls,mysec].transpose().each {fst,scd-> println fst; println scd}
 
+```
