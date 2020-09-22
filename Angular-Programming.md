@@ -21,19 +21,33 @@ import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { HttpClientModule } from '@angular/common/http';
 
-@NgModule({
-  declarations: [
-    AppComponent,
-  ],
-  imports: [
-    BrowserModule,
-    AppRoutingModule,
-    HttpClientModule
-  ],
-  providers: [],
-  bootstrap: [AppComponent]
-})
-export class AppModule { }
+5. create UI component
+ng g component home
+ng g component about
+
+6. Adding Routing
+///const routes: Routes = [];
+//add
+const routes: Routes = [
+  { path: '', redirectTo: 'home', pathMatch: 'full'},
+  { path: 'home', component: HomeComponent },
+  { path: 'about', component: AboutComponent },
+];
+
+7. Adding Angular Material
+  ng add @angular/material
+  vim src/app/app.module.ts
+  add 
+  //add manual
+import { MatToolbarModule,
+  MatIconModule,
+  MatCardModule,
+  MatButtonModule,
+  MatProgressSpinnerModule } from '@angular/material';
+and into @NgModule
+
+8. add restful api
+  npm install --save json-server
 
 ```
 
