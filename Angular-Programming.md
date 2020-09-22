@@ -1,3 +1,23 @@
+#build an Angular 8 app
+```
+1.install node and ngl
+  brew install node
+  brew postinstall node
+  npm install -g @angular/cli
+
+2.create proj
+  ng new angular-example
+  routing Yes; CSS Yes
+
+3.running proj
+ cd angular-example
+ ng serve 
+```
+
+
+
+
+
 #create file myfirst.js
 ```
 var http = require('http');  //import http as http
