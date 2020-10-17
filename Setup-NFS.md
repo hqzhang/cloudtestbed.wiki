@@ -1,4 +1,16 @@
 #How to setup NFS 
+ON MAC
+vim /etc/exports and add
+/Users/hongqizhang -network 192.168.0.0 -mask 255.255.0.0
+then
+sudo nfsd enable
+to test that the sharing is properly enabled.:
+showmount -e
+ON Client
+sudo mount -t nfs 192.168.0.19:/Users/hongqizhang /opt/Autodesk
+sudo umount  /opt/Autodesk/
+Perm:
+192.168.0.19:/Users/hongqizhang /opt/Autodesk nfs rsize=8192,wsize=8192,timeo=14,intr
 Server side:
 ```
 1)sudo apt install nfs-kernel-server
@@ -18,4 +30,5 @@ Client side:
    permanantly: echo "192.168.56.102:/ubuntu /local/ubuntu nfs rsize=8192,wsize=8192,timeo=14,intr" >>/etc/fstab
 3) cat /local/ubuntu/testfile
 hello world
+
 ```
