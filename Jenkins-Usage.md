@@ -1,3 +1,8 @@
+# Port Assignment
+```
+Jenkins-lts 9999
+Nexus       8081
+```
 # change Jenkins port
 ```
 1. change file /usr/local/Cellar/jenkins-lts/2.235.1/homebrew.mxcl.jenkins-lts.plist
