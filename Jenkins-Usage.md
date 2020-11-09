@@ -1,3 +1,9 @@
+# change Jenkins port
+```
+1. change file /usr/local/Cellar/jenkins-lts/2.235.1/homebrew.mxcl.jenkins-lts.plist
+2. brew services restart jenkins-lts
+```
+
 # Jenkins and Tool
 ```
 0. Trigger Job
