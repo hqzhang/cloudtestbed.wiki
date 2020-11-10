@@ -6,6 +6,6 @@ service jenkins-lts restart
 ````
 #How to setup service in MacOS
 ```
-
+launchctl load /usr/local/Cellar/jenkins-lts/2.235.1/homebrew.mxcl.jenkins-lts.plist 
 brew services restart jenkins-lts
 ```
