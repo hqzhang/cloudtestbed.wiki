@@ -53,6 +53,10 @@ This wiki will demo cloud related coding and tools shown as followings:
 * [Design Pattern](https://github.com/hqzhang/cloudtestbed/wiki/Design-Pattern)
 
 ===Devops===
+* [Weblogic Usage](https://github.com/hqzhang/cloudtestbed/wiki/Weblogic-Usage)
+* [Sonartype Nexus Usage](https://github.com/hqzhang/cloudtestbed/wiki/Nexus-Usage)
+* [Sonarqube Usage](https://github.com/hqzhang/cloudtestbed/wiki/Sonarqube-Usage)
+* [Github Usage](https://github.com/hqzhang/cloudtestbed/wiki/Github-Usage)
 * [Git Commands](https://github.com/hqzhang/cloudtestbed/wiki/Git-Commands)
 * [Jenkins Programming](https://github.com/hqzhang/cloudtestbed/wiki/Jenkins-Usage)
 * [Github Pull Request](https://github.com/hqzhang/cloudtestbed/wiki/Github-Pull-Request)
