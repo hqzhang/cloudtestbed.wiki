@@ -53,6 +53,7 @@ This wiki will demo cloud related coding and tools shown as followings:
 * [Design Pattern](https://github.com/hqzhang/cloudtestbed/wiki/Design-Pattern)
 
 ===Devops===
+* [Argocd Usage](https://github.com/hqzhang/cloudtestbed/wiki/Argocd-Usage)
 * [Weblogic Usage](https://github.com/hqzhang/cloudtestbed/wiki/Weblogic-Usage)
 * [Sonartype Nexus Usage](https://github.com/hqzhang/cloudtestbed/wiki/Nexus-Usage)
 * [Sonarqube Usage](https://github.com/hqzhang/cloudtestbed/wiki/Sonarqube-Usage)
