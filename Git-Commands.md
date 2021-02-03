@@ -1,5 +1,6 @@
 1. Trigger Jenkins Job by git
 ```
+1. vim post-push
 .githooks
 post-push
 #!/bin/bash
@@ -9,9 +10,11 @@ job=alphatest3
 user=hongqi
 token=1133079f045e85425d214a8ac75e58c804
 url="localhost:8080"
-
 echo "Trigger a build"
 curl -I -X POST http://${user}:${token}@${url}/job/${job}/buildWithParameters
+2. export PATH='pwd':$PATH
+3. alias gpush(){ git add $1 && git commit -m update && git push && post-push'
+4. gpush somefile
 ```
 1. create repo in github
 ```
