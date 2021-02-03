@@ -1,3 +1,18 @@
+1. Trigger Jenkins Job by git
+```
+.githooks
+post-push
+#!/bin/bash
+set -x
+job=$(basename `pwd`)
+job=alphatest3
+user=hongqi
+token=1133079f045e85425d214a8ac75e58c804
+url="localhost:8080"
+
+echo "Trigger a build"
+curl -I -X POST http://${user}:${token}@${url}/job/${job}/buildWithParameters
+```
 1. create repo in github
 ```
    login https://github.com/hqzhang
