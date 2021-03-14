@@ -23,28 +23,10 @@
  kubectl patch svc argocd-server -n argocd -p '{"spec": {"type": "NodePort"}}' //access localhost:30845
  Or using imgress
 
-4)password for argo cd  id=admin
-  kubectl get pods -n argocd -l app.kubernetes.io/name=argocd-server -o name | cut -d'/' -f 2
-  argocd-server-547d9bb879-kbnvl
-
-5)argocd login localhost:8080  --username admin --password argocd-server-69678b4f65-ktktq
-
-
-6)create an template
-  argocd app create guestbook --repo https://github.com/argoproj/argocd-example-apps.git --path \
-        guestbook --dest-server https://kubernetes.default.svc --dest-namespace default
-
-7)deploy app
-  argocd app get guestbook
-  argocd app sync guestbook
-
-8)undeploy app
-  argocd app delete guestbook
-  kubectl delete app APPNAME
-
 
 ```
 # Argocd Usage
+```
 0) login argocd
  i)password for argo cd  id=admin
   kubectl get pods -n argocd -l app.kubernetes.io/name=argocd-server -o name | cut -d'/' -f 2
