@@ -45,4 +45,8 @@
   argocd app delete guestbook
   kubectl delete app APPNAME
 
+4) deploy by Application yaml
+   kubectl apply -n argocd -f ./argo/argo-cd/app.yaml
+   
+
 ```
