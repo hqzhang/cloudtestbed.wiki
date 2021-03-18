@@ -1,4 +1,21 @@
+# Kubernetes Data Model Types
+```
+  1)Kubernetes:  Kind List(items: deployment/service/ingress)
+  kubectl apply -f Kind_List(deployment/service/ingress)
 
+  2)Templates:  kind: Template(objects: deployment/service/ingress, parameters:*)
+  kubectl process -f Kind_Template. ==> KindList
+
+  3)Kustomize:   Kind: Kustomization( resources: - deployment.yaml 
+  kuberctl apply -k Kustomization.yaml
+
+  4)Argocd:      kind: Application(source: repo(kube,kust,helm, destination: https://kubernetes.default.svc)
+  kubectl apply -n argocd -f ./argo/arego-cd/app.yaml
+
+  5)Helm:       kind application chart.yaml
+  helm install myfirst  ./mychart
+```  
+  
 # Argocd Installation
 ```
 1. Installation
