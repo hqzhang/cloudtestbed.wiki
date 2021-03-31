@@ -115,7 +115,15 @@ Get YmFyCg==
 Decode echo YmFyCg== | base64 -D
 
 2)sealedSecret
-kubectl -n default create secret generic mysecret --dry-run=client --from-literal foo=bar --output json |kubeseal > sealsect.json
+kubectl -n default create secret generic mysecret --dry-run=client --from-literal foo=bar -o yaml |kubeseal > sealsect.yaml
+
+3) remove unnecessary
+sed -i -e '/annotations/d'  \
+    -e '/sealedsecrets/d'   \
+    -e '/namespace/d'       \
+    -e '/creationTimestamp/d' \
+    -e '/template/,$d'      \
+    sealsect.yaml
 
 3)apply it
 kubectl apply -f sealsect.json
