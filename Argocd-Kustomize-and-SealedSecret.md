@@ -63,3 +63,68 @@ EOF
   argocd app delete guestbook
   kubectl delete app APPNAME
 ```
+#SealSecret Operation
+```
+A cluster-side controller / operator
+A client-side utility: kubeseal
+
+1) Generate key pair
+  
+export PRIVATEKEY="sealtls.key";
+export PUBLICKEY="sealtls.crt";
+export NAMESPACE="kube-system";
+export SECRETNAME="sealcustomkeys";
+echo "Generate a new RSA key pair (certificates):"
+
+openssl req -x509 -nodes -newkey rsa:4096 -keyout "$PRIVATEKEY" -out "$PUBLICKEY" -subj "/CN=sealed-secret/O=sealed-secret";
+
+
+2)echo "Create a tls k8s secret, using your recently created RSA key pair:"
+kubectl create namespace "$NAMESPACE";
+kubectl -n "$NAMESPACE" create secret tls "$SECRETNAME" --cert="$PUBLICKEY" --key="$PRIVATEKEY";
+kubectl -n "$NAMESPACE" label secret "$SECRETNAME" sealedsecrets.bitnami.com/sealed-secrets-key=active
+
+1) Generate key pair
+   kubectl -n default create secret generic mysecret --dry-run=client --from-literal foo=bar --output json |kubeseal > sealsecret.yaml
+
+6)reset seal secret controller
+echo "Deleting the controller Pod is needed to pick they new keys:"
+kubectl -n  "$NAMESPACE" delete pod -l name=sealed-secrets-controller
+
+7)kubeseal --fetch-cert
+-----BEGIN CERTIFICATE-----
+-----END CERTIFICATE-----
+
+8) kubectl -n "$NAMESPACE" logs -l name=sealed-secrets-controller
+
+
+9)kubectl apply -f mysealsect.json ;
+kubectl get secret yoursecret -o jsonpath='{.data.foo}'
+3) kubectl apply -f mysealsect.json and 
+    kubectl get secret mysecret -o jsonpath='{.data.foo}'
+    kubectl get secret mysecret -o jsonpath='{.data.foo}'
+
+YmFy
+
+
+AG Parent Application
+App of Apps
+argocd app create apps \
+    --dest-namespace argocd \
+    --dest-server https://kubernetes.default.svc \
+    --repo https://github.com/argoproj/argocd-example-apps.git \
+    --path apps  
+
+1)secret
+kc -n default create secret generic my secret -dry-run=client --from-liberal foo=bar --output json
+Get YmFyCg==
+Decode echo YmFyCg== | base64 -D
+
+2)sealedSecret
+kubectl -n default create secret generic mysecret --dry-run=client --from-literal foo=bar --output json |kubeseal > sealsect.json
+
+3)apply it
+kubectl apply -f sealsect.json
+
+4)check it
+kubectl get secret mysecret -o jsonpath='{.data.foo}'
