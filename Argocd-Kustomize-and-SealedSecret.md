@@ -74,37 +74,32 @@ export PUBLICKEY="sealtls.crt";
 export NAMESPACE="kube-system";
 export SECRETNAME="sealedsecrete-server-1";
 echo "Generate a new RSA key pair (certificates):"
+   openssl req -x509 -nodes -newkey rsa:4096 -keyout "$PRIVATEKEY" -out "$PUBLICKEY" -subj "/CN=sealed-secret/O=sealed-secret";
 
-openssl req -x509 -nodes -newkey rsa:4096 -keyout "$PRIVATEKEY" -out "$PUBLICKEY" -subj "/CN=sealed-secret/O=sealed-secret";
+2)create a secret
+   kubectl create namespace "$NAMESPACE";
+   kubectl -n "$NAMESPACE" create secret tls "$SECRETNAME" --cert="$PUBLICKEY" --key="$PRIVATEKEY";
 
+3) apply to sealed server server
+   kubectl -n "$NAMESPACE" label secret "$SECRETNAME" sealedsecrets.bitnami.com/sealed-secrets-key=active
 
-2)echo "Create a tls k8s secret, using your recently created RSA key pair:"
-kubectl create namespace "$NAMESPACE";
-kubectl -n "$NAMESPACE" create secret tls "$SECRETNAME" --cert="$PUBLICKEY" --key="$PRIVATEKEY";
-kubectl -n "$NAMESPACE" label secret "$SECRETNAME" sealedsecrets.bitnami.com/sealed-secrets-key=active
-
-1) Generate key pair
+4) Generate sealed secret
    kubectl -n default create secret generic mysecret --dry-run=client --from-literal foo=bar --output json |kubeseal > sealsecret.yaml
 
-6)reset seal secret controller
-echo "Deleting the controller Pod is needed to pick they new keys:"
-kubectl -n  "$NAMESPACE" delete pod -l name=sealed-secrets-controller
+6) reset seal secret controller
+   kubectl -n  "$NAMESPACE" delete pod -l name=sealed-secrets-controller
 
-7)kubeseal --fetch-cert
+7) retrieve new certificate
+kubeseal --fetch-cert
 -----BEGIN CERTIFICATE-----
 -----END CERTIFICATE-----
 
-8) kubectl -n "$NAMESPACE" logs -l name=sealed-secrets-controller
+8)  view logs
+  kubectl -n "$NAMESPACE" logs -l name=sealed-secrets-controller
 
-
-9)kubectl apply -f mysealsect.json ;
-kubectl get secret yoursecret -o jsonpath='{.data.foo}'
-3) kubectl apply -f mysealsect.json and 
-    kubectl get secret mysecret -o jsonpath='{.data.foo}'
-    kubectl get secret mysecret -o jsonpath='{.data.foo}'
-
-YmFy
-
+9) apply and view secret
+   kubectl apply -f mysealsect.json ;
+   kubectl get secret yoursecret -o jsonpath='{.data.foo}'
 
 AG Parent Application
 App of Apps
