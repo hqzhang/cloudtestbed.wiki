@@ -69,11 +69,10 @@ A cluster-side controller / operator
 A client-side utility: kubeseal
 
 1) Generate key pair
-  
 export PRIVATEKEY="sealtls.key";
 export PUBLICKEY="sealtls.crt";
 export NAMESPACE="kube-system";
-export SECRETNAME="sealcustomkeys";
+export SECRETNAME="sealedsecrete-server-1";
 echo "Generate a new RSA key pair (certificates):"
 
 openssl req -x509 -nodes -newkey rsa:4096 -keyout "$PRIVATEKEY" -out "$PUBLICKEY" -subj "/CN=sealed-secret/O=sealed-secret";
