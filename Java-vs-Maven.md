@@ -1,7 +1,6 @@
-# Maven Neccessary Plugins
-```
 # Maven Environment Settings
-  when maven use nexus as local reposity, we need following settings:
+```
+when maven use nexus as local reposity, we need following settings:
 
 cat ~/.m2/settings.xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -37,7 +36,7 @@ mvn --encrypt-master-password admin123   //Encrypt master security password
 
 https://github.com/rchernanko/args4j-maven-example
 ```
-#Exmaple pom.xml
+# Maven Neccessary Plugins
 ```
 <build>
     <plugins>
