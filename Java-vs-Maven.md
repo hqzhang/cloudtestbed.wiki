@@ -3,11 +3,15 @@
 when maven use nexus as local reposity, we need following settings:
 0) nexus configuration 
 Configuring Nexus as a Maven repo
-– create/useexisted a private (hosted) repository: maven-snapshots(version policy)
-– create/useexisted a private (hosted) repository: maven-releases (version policy)
-– create a proxy repository to MavenCentral: maven-central(releases and proxy)
-– create/useexisted a group repository that contain maven-central/release/snapshots 
-   with a single URL http://localhost:8081/repository/maven-public/
+i)create/useexisted a private (hosted) repository: maven-snapshots(version policy)
+    http://localhost:8081/repository/maven-snapshots
+ii) create/useexisted a private (hosted) repository: maven-releases (version policy)
+    http://localhost:8081/repository/maven-release/
+iii)create a proxy repository to MavenCentral: maven-central(releases and proxy)
+    http://localhost:8081/repository/maven-central/
+iv) create/useexisted a group repository that contain maven-central/release/snapshots 
+    http://localhost:8081/repository/maven-public/  redirect to i, ii and iii.
+
 1) cat ~/.m2/settings.xml
 <?xml version="1.0" encoding="UTF-8"?>
 <settings>
