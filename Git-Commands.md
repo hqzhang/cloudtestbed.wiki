@@ -1,3 +1,19 @@
+#Git Credential Settings
+```
+0. user/pass settings
+i) client side:
+
+1. ssh git settings
+i) client side: 
+ssh-keygen -t rsa 
+into ~/.ssh/id_rsa,id_rsa.pub
+ii) server side:
+copy id_rsa.pub into server into ~/.ssh/authorized_keys
+for github, add id_rsa.pub into https://github.com/settings/keys
+
+
+``` 
+
 1. Trigger Jenkins Job by git
 ```
 1. vim post-push
