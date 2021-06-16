@@ -15,6 +15,7 @@ cat ~/.m2/settings.xml
       <username>admin</username>
       <password>{q8TSMPJb4WQHXUcKoYCL73omIom95xx+Wg1snOEtURg=}</password>
     </server> </servers>
+ <!--2) use nexus as repository rather than public-->
    <mirrors><mirror>
       <id>central</id>
       <name>central</name>
@@ -23,17 +24,30 @@ cat ~/.m2/settings.xml
     </mirror></mirors>
 </settings>
 
-2)if need encrypt password, require cat settings-security.xml
+3)if need encrypt password, require cat settings-security.xml
 <settingsSecurity>
     <master>{+Gtlg4r1aLkHSaMH5ANrzFe+ZlcJJEKAK9UPPVr8pys=}</master>
 </settingsSecurity>
 
-3) Encrytion command:
+4) Encrytion command:
 mvn --encrypt-master-password admin123   //Encrypt master security password
 {+Gtlg4r1aLkHSaMH5ANrzFe+ZlcJJEKAK9UPPVr8pys=}
  mvn --encrypt-password admin123.         //encrypt server pass
 {q8TSMPJb4WQHXUcKoYCL73omIom95xx+Wg1snOEtURg=}
 
+5) push package define in pom.xml 
+<project>
+  <distributionManagement>
+      <repository>
+            <id>nexusdeploymentrepo</id>
+            <url>http://localhost:8081/repository/maven-releases/</url>
+      </repository>
+      <snapshotRepository>
+             <id>nexusdeploymentrepo</id>
+             <url>http://localhost:8081/repository/maven-snapshots/</url>
+      </snapshotRepository>
+</distributionManagement> 
+</project>
 https://github.com/rchernanko/args4j-maven-example
 ```
 # Maven Neccessary Plugins
