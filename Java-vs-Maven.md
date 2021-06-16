@@ -1,5 +1,43 @@
 # Maven Neccessary Plugins
+```
+# Maven Environment Settings
+  when maven use nexus as local reposity, we need following settings:
+
+cat ~/.m2/settings.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<settings>
+    <servers><server>
+      <id>nexus-snapshots</id>
+      <username>admin</username>
+      <password>{q8TSMPJb4WQHXUcKoYCL73omIom95xx+Wg1snOEtURg=}</password>
+    </server>
+    <server>
+      <id>nexus-releases</id>
+      <username>admin</username>
+      <password>{q8TSMPJb4WQHXUcKoYCL73omIom95xx+Wg1snOEtURg=}</password>
+    </server> </servers>
+   <mirrors><mirror>
+      <id>central</id>
+      <name>central</name>
+      <url>http://localhost:8081/repository/maven-public/</url>
+      <mirrorOf>*</mirrorOf>
+    </mirror></mirors>
+</settings>
+
+2)if need encrypt password, require cat settings-security.xml
+<settingsSecurity>
+    <master>{+Gtlg4r1aLkHSaMH5ANrzFe+ZlcJJEKAK9UPPVr8pys=}</master>
+</settingsSecurity>
+
+3) Encrytion command:
+mvn --encrypt-master-password admin123   //Encrypt master security password
+{+Gtlg4r1aLkHSaMH5ANrzFe+ZlcJJEKAK9UPPVr8pys=}
+ mvn --encrypt-password admin123.         //encrypt server pass
+{q8TSMPJb4WQHXUcKoYCL73omIom95xx+Wg1snOEtURg=}
+
 https://github.com/rchernanko/args4j-maven-example
+```
+#Exmaple pom.xml
 ```
 <build>
     <plugins>
