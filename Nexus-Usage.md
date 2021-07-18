@@ -1,4 +1,15 @@
-Nexus as Storage
+Nexus Usage
+```
+0. Nexus Configuration
+
+1. Maven configuration
+
+2. Docker push and pull
+
+3. Package push and pull
+
+```
+Nexus Installation
 ```
 1. Nexus Usage
 1)download and unzip
