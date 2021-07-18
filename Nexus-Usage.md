@@ -1,4 +1,6 @@
-2. Nexus Usage
+Nexus as Storage
+```
+1. Nexus Usage
 1)download and unzip
   Cd /opt
   Wget https://download.sonatype.com/nexus/3/latest-unix.tar.gz
@@ -70,4 +72,4 @@ Chkconfig--list nexus
 
   7) repo RelMng/RMtools/nextTest
      Run input id/passwork and release
-  
+ ``` 
