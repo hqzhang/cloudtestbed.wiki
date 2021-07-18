@@ -49,6 +49,59 @@ key at /etc/nginx/certs
 ```
 1. Install sonarqube 
 ```
+0)  download and running
+wget https://binaries.sonarsource.com/CommercialDistribution/sonarqube-developer/sonarqube-developer-9.0.0.45539.zip
+and mv it to /usr/local/opt/sonarqube
+1)  running
+   /usr/local/opt/sonarqube/bin/sonar console
+
+
+2) set servive for mac 
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>homebrew.mxcl.sonarqube</string>
+    <key>ProgramArguments</key>
+    <array>
+    <string>/usr/local/opt/sonarqube/bin/sonar</string>
+    <string>start</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+</dict>
+</plist>
+
+3) set servive for linux /etc/systemd/system/sonarqube.service
+[Unit]
+Descriptin=Sonarqube service
+After=syslog.target network.target
+[Service]
+Type=simple
+User=myuser
+Group=mygroup
+PermissionStartOnly=True
+ExecStart=/bin/nohup java -Xms32m -Xmx32 -Djava.net.preferIPv4Stack=true -jar sonar.jar
+StandardOutput=syslog
+LimitNOFILE=65536
+LimitNPROC=8192
+TimeoutStartSec=5
+Restart=always
+[Install]
+WantedBy=multi-user.target
+
+
+
+
+
+
+
+ 
+
+
+
+
 project: myangular
 Token:myangulartoken
 4f16c9828e2b2aa50afe00922d0b3a8d9edca0af
