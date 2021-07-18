@@ -1,5 +1,6 @@
 Sonarqube Usage
 ```
+Sonarqube is a good tool for code quality scanning like lint. it also provide server to publish scanning result.
 0. Sonar Configuration
 
 1. Maven sonar
@@ -9,6 +10,58 @@ Sonarqube Usage
 ```
 Nexus Installation
 ```
+0. Install Java
+
+00. Install nginx
+sudo apt install nginx
+set config file vim /etc/nginx/nginx.conf
+server {
+listen 443;
+server name sonar.wavecloud.com;
+
+ssl on;
+ssl_certificate certs/chain.crt
+ssl_certificate_key certs/private.key;
+
+ssl_protocols SSLv2 SSLv3 TLSv1;
+ssl_cipfers HIGH:!aNULL:!MD5;
+ssl_prefer_server_ciphers on;
+
+location/{
+proxy_pass http://127.0.0.1:9000;
+proxy_set_header HOST $HOST ;
+proxy_set_header X-Real-IP $remote_addr;
+proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+proxy_set_header X-Forwarded-Proto $schema;
+proxy_max_temp_file_size 0;
+proxy_max_body_size 10m;
+proxy_body_buffer_size;
+proxy_connect_timeout 90;
+proxy_send_timeout 90;
+
+proxy_buffer_size 4k;
+proxy_buffers 4 32k;
+proxy_busy_buffers_size 64k;
+proxy_temp_file_write_size 64k;
+}
+key at /etc/nginx/certs
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 1. Install sonarqube 
 project: myangular
 Token:myangulartoken
