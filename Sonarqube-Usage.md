@@ -44,25 +44,11 @@ proxy_buffers 4 32k;
 proxy_busy_buffers_size 64k;
 proxy_temp_file_write_size 64k;
 }
-key at /etc/nginx/certs
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }
+key at /etc/nginx/certs
+```
 1. Install sonarqube 
+```
 project: myangular
 Token:myangulartoken
 4f16c9828e2b2aa50afe00922d0b3a8d9edca0af
