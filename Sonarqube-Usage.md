@@ -90,18 +90,14 @@ TimeoutStartSec=5
 Restart=always
 [Install]
 WantedBy=multi-user.target
+4.sonar config file
+JAVA_HOME can be changed in bin/sonar
+conf/sonar.properties
+conf/wrapper.conf
+logs/sonar.log.  web.log es.log ce.log
 
-
-
-
-
-
-
- 
-
-
-
-
+5. use sonar-scanner
+go into localhost:9000 to get server token and run
 project: myangular
 Token:myangulartoken
 4f16c9828e2b2aa50afe00922d0b3a8d9edca0af
@@ -114,21 +110,16 @@ sonar-scanner \
 
 1) in sonarqube, generate token
 
-2) in Jenkins, install plugin of Qoarqube, credential
-
+2) in Jenkins, install plugin of soarqube, credential
 3) in Jenkins, create credential with secret text type for token
-
 4) in Jenkins system config, add sonarqube config with url and token
-
 5) in Jenkins tool configure, add sonar scanner.
-
 6) create job
-
 2. Config sonarqube
 1) git clone https://github.com/gouthamchilakala/PetClinic.git
 
-2) run /usr/local/opt/sonarqube/bin/sonar console
-   Run /usr/local/opt/sonar-scanner/sonar-scanner/bin/sonar-scanner
+2) server /usr/local/opt/sonarqube/bin/sonar console
+   client /usr/local/opt/sonar-scanner/sonar-scanner/bin/sonar-scanner
  
 3) create project with token cd2ff10b50b4055aa5d4988208e4dcdfa3c861e6
 
