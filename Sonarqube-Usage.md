@@ -10,7 +10,6 @@ Sonarqube Usage
 Nexus Installation
 ```
 1. Install sonarqube 
-```
 project: myangular
 Token:myangulartoken
 4f16c9828e2b2aa50afe00922d0b3a8d9edca0af
