@@ -1,4 +1,15 @@
-1. Install sonarqube in Jenkins
+Sonarqube Usage
+```
+0. Sonar Configuration
+
+1. Maven sonar
+
+2. sonar-scanner
+
+```
+Nexus Installation
+```
+1. Install sonarqube 
 ```
 project: myangular
 Token:myangulartoken
