@@ -53,7 +53,7 @@ ssl_certificate_key certs/private.key;
 #ssl_prefer_server_ciphers on;
 
 location/{
-proxy_pass http://127.0.0.1:8001;
+proxy_pass http://127.0.0.1:8081;
 proxy_set_header HOST $HOST ;
 proxy_set_header X-Real-IP $remote_addr;
 proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
@@ -69,6 +69,15 @@ proxy_set_header X-Forwarded-Proto "https";
 #proxy_busy_buffers_size 64k;
 #proxy_temp_file_write_size 64k;
 }
+    Server {
+     Listen 8443 ssl;
+     server_name xxxx....
+       Location/ { :8083}
+      }
+    Server {
+     Listen 9443 ssl;
+     server_name xxxx....
+       Location/ { :8883}
 }
 key at /etc/nginx/certs
 ```
@@ -124,25 +133,8 @@ JAVA_HOME can be changed in bin/sonar
      -Djava.io.tmpdir=/AppData1/sonatype-work/nexus3/tmp
 logs/sonar.log.  web.log es.log ce.log????
 
-Nexus Installation
-```
-1. Nexus Usage
-1)download and unzip
-  Cd /opt
-  Wget https://download.sonatype.com/nexus/3/latest-unix.tar.gz
-  Tar xvzf 
- 2) add symbol link
-   chmod -R 755 latest-unix
-   Rm nexus
-   Ln -s latest-unix nexus
- 3) start nexus
-   sudo su - nexus_admin_fcpl_s 
-   ./nexus start (NOT service)
- 4) change config
-    Vim /opt/nexus/bin/nexus.vmoptions
-     -XX:LogFile=/var/log/nexus3/jvm.log
-     -Dkaraf.data=/AppData1/sonatype-work/nexus3
-     -Djava.io.tmpdir=/AppData1/sonatype-work/nexus3/tmp
+
+
   5) chown
      Chown -R nexus_admin_fcpl_s:"domain users" latest-nexus blobs
      Rm -f sonatype-work
@@ -150,34 +142,11 @@ Nexus Installation
      Export NEXUS_HOME=/opt/nexus
      Vim /opt/nexus/bin/nexus.rc
      run_as_user="myuser"
-
  
   6) add symbol link
    Ln -s /opt/nexus/bin/nexus /etc/init.d/nexus
    Chkconfig--add nexus
 Chkconfig--list nexus
-
-  5) config proxy
-    Vim /opt/rh/nginx16/root/etc/nginx/nginx.conf
-    Server{
-      Listen 443 ssl;
-      server_name fcs4lnexure01.bocad.bank-banque-canada.ca
-      Location/{
-       proxy_pass http://127.00.1:8082
-
-      }
-      Location/nexus {
-       proxy_pass http://127.0.0.1:8081
-}}
-    Server {
-     Listen 8443 ssl;
-     server_name fcs4nexure01....
-       Location/ { :8083}
-      }
-    Server {
-     Listen 9443 ssl;
-     server_name fcs4nexure01....
-       Location/ { :8883}
 
 2. Nexus maintenance
   1)Service nexus status
