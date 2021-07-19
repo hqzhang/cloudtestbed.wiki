@@ -125,14 +125,15 @@ Restart=on-abortalways
 [Install]
 WantedBy=multi-user.target
 
-4.sonar config file
-JAVA_HOME can be changed in bin/sonar
- /opt/nexus/bin/nexus.vmoptions
-     -XX:LogFile=/var/log/nexus3/jvm.log
+4.sonar config files
+ 0)JAVA_HOME can be changed in bin/sonar
+
+ 1)/usr/local/opt/nexus/bin/nexus.vmoptions
+     -Dkaraf.log=../sonatype-work/nexus3/log
      -Dkaraf.data=/AppData1/sonatype-work/nexus3
      -Djava.io.tmpdir=/AppData1/sonatype-work/nexus3/tmp
-logs/sonar.log.  web.log es.log ce.log????
-
+ 2) /usr/local/opt/nexus/bin/nexus.rc
+    run_as_user="myuser"
 
 
   5) chown
