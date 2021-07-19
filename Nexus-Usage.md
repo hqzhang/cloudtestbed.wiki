@@ -1,14 +1,126 @@
-Nexus Usage
+
+Sonatype Nexus Usage
 ```
+Sonatype Nexus is a repository tool for package and library store, docker image store. it is used for maven, npm package store, docker image store and build result (package and docker image) store.
+Nexus Usage
+
 0. Nexus Configuration
 
 1. Maven configuration
 
 2. Docker push and pull
-
+   docker pull  image_url:tag
+   docker push   image_url:tag
 3. Package push and pull
+   
 
 ```
+Nexus Installation
+```
+0. Install Java
+
+00. Install nginx
+sudo apt install nginx
+set config file vim /etc/nginx/nginx.conf
+user nginx;
+work_processes 1;
+error_log /var/log/nginx/error.log warn;
+pid /var/run/nginx.pid;
+
+event { worker_connections 1024;  }
+
+http {
+      log_format main '$remote_addr - $remote_user [$time_local] "$request" '
+                      '$status $body_bytes_sent "$http_referer" '
+                      '"$http_user_agent" "$http_x_forwarded_for" '
+      access_log /var/log/nginx/access.log main;
+      proxy_send_timeout 120;
+      proxy_read_timeout 300;
+      proxy_buffering off;
+      tcp_nodelay on;
+server { listen 80; server_name xxxxx; return 301 https://$server_name$request_uri; }
+
+server {
+listen *:443 ssl;
+server name sonar.wavecloud.com;
+
+ssl on;
+ssl_certificate.    certs/chain.crt
+ssl_certificate_key certs/private.key;
+
+#ssl_protocols SSLv2 SSLv3 TLSv1;
+#ssl_cipfers HIGH:!aNULL:!MD5;
+#ssl_prefer_server_ciphers on;
+
+location/{
+proxy_pass http://127.0.0.1:8001;
+proxy_set_header HOST $HOST ;
+proxy_set_header X-Real-IP $remote_addr;
+proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+proxy_set_header X-Forwarded-Proto "https";
+#proxy_max_temp_file_size 0;
+#proxy_max_body_size 10m;
+#proxy_body_buffer_size;
+#proxy_connect_timeout 90;
+#proxy_send_timeout 90;
+
+#proxy_buffer_size 4k;
+#proxy_buffers 4 32k;
+#proxy_busy_buffers_size 64k;
+#proxy_temp_file_write_size 64k;
+}
+}
+key at /etc/nginx/certs
+```
+1. Install sonarqube 
+```
+0)  download and running
+wget https://binaries.sonarsource.com/CommercialDistribution/sonarqube-developer/sonarqube-developer-9.0.0.45539.zip
+and mv it to /usr/local/opt/sonarqube
+1)  running
+   /usr/local/opt/sonarqube/bin/sonar console
+
+
+2) set servive for mac 
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>homebrew.mxcl.sonarqube</string>
+    <key>ProgramArguments</key>
+    <array>
+    <string>/usr/local/opt/sonarqube/bin/sonar</string>
+    <string>start</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+</dict>
+</plist>
+
+3) set servive for linux /etc/systemd/system/sonarqube.service
+[Unit]
+Descriptin=Sonarqube service
+After=syslog.target network.target
+[Service]
+Type=simple
+User=myuser
+Group=mygroup
+PermissionStartOnly=True
+ExecStart=/bin/nohup java -Xms32m -Xmx32 -Djava.net.preferIPv4Stack=true -jar sonar.jar
+StandardOutput=syslog
+LimitNOFILE=65536
+LimitNPROC=8192
+TimeoutStartSec=5
+Restart=always
+[Install]
+WantedBy=multi-user.target
+4.sonar config file
+JAVA_HOME can be changed in bin/sonar
+conf/sonar.properties
+conf/wrapper.conf
+logs/sonar.log.  web.log es.log ce.log
+
 Nexus Installation
 ```
 1. Nexus Usage
