@@ -1,5 +1,5 @@
 More example [Go tour example](https://github.com/hqzhang/cloudtestbed/tree/master/gotour)
-#Go module and Go generate#
+## Go module and Go generate
 ```
 make project; cd project
 vim main.go
@@ -103,7 +103,7 @@ Carl Jackson <carl@stripe.com>
 
 ```
 
-#Golang Coding#
+## Golang Coding
 ```
 func findDuplication(Array []int) [] int {
   //flag := make(map[int] bool{})
