@@ -1,4 +1,53 @@
 More example [Go tour example](https://github.com/hqzhang/cloudtestbed/tree/master/gotour)
+##  MessagePack msgp
+```
+make project; cd project
+vim main.go
+---
+package main
+import (
+    "fmt"
+)//next line is important
+//go:generate msgp
+type Foo struct {
+    Bar string  `msg:"bar"`
+    Baz float64 `msg:"baz"`
+}
+func main() { // for marshal and unmarshal msg
+ foo1:= Foo{ Bar:"hongqi",Baz:70.9, }
+        foo2 := Foo{ Bar:"nanna",Baz: 76.0, }
+        fmt.Println("inputs:")
+        fmt.Printf("foo1: %v\n", foo1)
+        fmt.Printf("foo2: %v\n", foo2)
+
+        // Here, we append two messages
+        // to the same slice.
+        data, _ := foo1.MarshalMsg(nil)
+        fmt.Println(string(data))
+        data, _ = foo2.MarshalMsg(data)
+        fmt.Println(string(data))
+        // Now we'll just decode them
+        // in reverse:
+        myfoo1:=Foo{}
+        myfoo2:=Foo{}
+        data, _ = myfoo1.UnmarshalMsg(data)
+        data, _ = myfoo2.UnmarshalMsg(data)
+
+        // at this point, len(data) should be 0
+        fmt.Println("len(data) =", len(data))
+        fmt.Println("outputs:")
+        fmt.Printf("myfoo1: %v\n", myfoo1)
+        fmt.Printf("myfoo2: %v\n", myfoo2)
+    fmt.Println("Nothing to see here yet!")
+}
+--
+go mode init; go mod tidy //create mod.go
+go generate                //create main_gen.go
+go run .
+input message to marshal
+output message to unmarshal
+
+```
 ## Go module and Go generate
 ```
 make project; cd project
