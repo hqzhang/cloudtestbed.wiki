@@ -7,39 +7,71 @@ vim main.go
 package main
 import (
     "fmt"
-)//next line is important
+    "github.com/tinylib/msgp/msgp"
+    "bytes"
+)//following use for go generate main_go.gen
+
 //go:generate msgp
+
 type Foo struct {
     Bar string  `msg:"bar"`
     Baz float64 `msg:"baz"`
 }
-func main() { // for marshal and unmarshal msg
- foo1:= Foo{ Bar:"hongqi",Baz:70.9, }
+
+func main() {
+        foo1 := Foo{ Bar:"hongqi",Baz:70.9, }
         foo2 := Foo{ Bar:"nanna",Baz: 76.0, }
         fmt.Println("inputs:")
         fmt.Printf("foo1: %v\n", foo1)
         fmt.Printf("foo2: %v\n", foo2)
 
-        // Here, we append two messages
-        // to the same slice.
+        // Here, we append two messages into data
         data, _ := foo1.MarshalMsg(nil)
-        fmt.Println(string(data))
         data, _ = foo2.MarshalMsg(data)
+        fmt.Printf("Marshal from:%T convert to:%T\n", foo1, data)
         fmt.Println(string(data))
-        // Now we'll just decode them
-        // in reverse:
+
+        // Now we'll just decode them into myfoo1,2
         myfoo1:=Foo{}
         myfoo2:=Foo{}
+
         data, _ = myfoo1.UnmarshalMsg(data)
         data, _ = myfoo2.UnmarshalMsg(data)
-
-        // at this point, len(data) should be 0
-        fmt.Println("len(data) =", len(data))
-        fmt.Println("outputs:")
+        fmt.Printf("Unmarshal from:%T convert to:%T\n", data, myfoo1)
+        //len(data) should be 0 because fetch all data
+        fmt.Println("len(data) = %d\n", len(data))
+      
         fmt.Printf("myfoo1: %v\n", myfoo1)
         fmt.Printf("myfoo2: %v\n", myfoo2)
-    fmt.Println("Nothing to see here yet!")
+
+        fmt.Println("This is stream operation!")
+        //pr, pw := io.Pipe()
+        var buf bytes.Buffer
+
+        w := msgp.NewWriter(&buf)
+        fmt.Printf("fooIn is %v\n", foo1)
+        foo1.EncodeMsg(w)
+        foo2.EncodeMsg(w)
+        fmt.Printf("Encode from:%T convert to:%T\n", foo1, w)
+        w.Flush()
+        fmt.Printf("fooEncode is %v\n",string( buf.Bytes()) )
+
+        tmp:=buf.Bytes()
+        fmt.Printf("%T\n", tmp)
+        var fooOut1 Foo
+        var fooOut2 Foo
+        r := bytes.NewReader(tmp)
+        ww := msgp.NewReader(r)
+        fmt.Printf("byte Reader from:%T convert to msgp Reader :%T\n", r, ww)
+
+        fooOut1.DecodeMsg(ww)
+        fooOut2.DecodeMsg(ww)
+        fmt.Printf("Decode from:%T convert to:%T\n", ww, fooOut1)
+        fmt.Printf("fooOut1 is %v\n", fooOut1)
+        fmt.Printf("fooOut2 is %v\n", fooOut2)
+        fmt.Println("End of encode and decoding!")
 }
+
 --
 go mode init; go mod tidy //create mod.go
 go generate                //create main_gen.go
