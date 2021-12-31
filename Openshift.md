@@ -1,3 +1,52 @@
+# install loki+grafana
+```
+ns=my-project
+region=east
+sa=loki
+echo "login cluster"
+ibmcloud oc cluster config -q -c logs-dev-us-${region}-cluster  --admin
+
+echo "set scc"
+oc adm policy remove-scc-from-user -z $sa -n my-project
+oc adm policy remove-scc-from-user -z $sa-grafana -n my-project
+
+oc adm policy add-scc-to-user anyuid -z ${sa}         -n ${ns}
+oc adm policy add-scc-to-user anyuid -z ${sa}-grafana -n ${ns}
+
+echo "view scc"
+oc adm policy who-can use scc anyuid
+
+echo "cleanup project"
+helm uninstall loki
+helm uninstall loki-grafana
+#helm uninstall loki-promtail
+echo "wait 20 seconds"
+sleep 20
+
+echo "install loki.."
+helm upgrade --install loki --namespace=loki grafana/loki
+
+echo "instakk grafana.."
+helm install loki-grafana grafana/grafana --set grafana.securityContext.fsGroup=65533,grafana.securityContext.runAsUser=1000740001
+
+#echo "install promtail.."
+#helm install loki-promtail grafana/promtail
+
+#install stack=FLG
+#helm install loki-stack grafana/loki-stack \
+#      --values config.yaml -n my-project \
+#      --set grafana.securityContext.fsGroup=65533,grafana.securityContext.runAsUser=1000740001
+
+echo "expose grafana"
+oc delete route/loki-grafana
+oc export svc/loki-grafana
+
+echo "get admin pass.."
+kubectl get secret --namespace $ns loki-grafana -o jsonpath="{.data.admin-password}" | base64 --decode ; echo
+
+echo "port-forward if expose doesnot work"
+#kubectl port-forward --namespace $ns service/loki-grafana 3000:80
+```
 #Statfulset Usage
 ```
 How to use statefulset in database etc.
