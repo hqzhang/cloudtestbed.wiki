@@ -89,3 +89,47 @@ curl \
     http://127.0.0.1:8200/v1/auth/approle/login
 
 ```
+# How to Setup vault in Jenins
+
+1. install vault plugin in Jenkins
+```
+HashiCorp Vault Plugin
+Hashicorp Vault Pipeline Plugin
+```
+2. create Jenkins credential for vault server id/pass
+```
+   kind: vault app role credential
+   role_id:
+   secret_id:
+   path:
+   id: varc
+   description: vault app role credential
+```
+3. create vault in Jenkins sysconf
+   http://127.0.0.1:8200 with varc
+
+4. create and run pipeline
+```
+def secrets = [ [path: 'secrets/creds/vagrant', engineVersion: 1, secretValues: [
+                                     [envVar: 'USERNAME', vaultKey: 'username'],
+                                     [envVar: 'PASSWORD', vaultKey: 'password']]],
+              ]
+def configuration = [vaultUrl: 'http://127.0.0.1:8200',  vaultCredentialId: 'varc', engineVersion: 1]
+pipeline {
+    agent any
+    options {
+        buildDiscarder(logRotator(numToKeepStr: '20'))
+        disableConcurrentBuilds()
+    }
+    stages{   
+      stage('Vault') {
+        steps {
+          withVault([configuration: configuration, vaultSecrets: secrets]) {
+            sh "echo ${env.USERNAME}"
+            sh "echo ${env.PASSWORD}"
+          }
+        }  
+      }
+   }
+}
+```
