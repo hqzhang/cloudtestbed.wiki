@@ -54,7 +54,7 @@ This wiki will demo cloud related coding and tools shown as followings:
 
 ===Devops===
 * [Nexus Usage](https://github.com/hqzhang/cloudtestbed/wiki/Nexus-Usage)
-* [Jenkins Usage](https://github.com/hqzhang/cloudtestbed/wiki/Jienkins-Usage)
+* [Jenkins with Vault server](https://github.com/hqzhang/cloudtestbed/wiki/Jienkins-Usage)
 * [Jira Usage](https://github.com/hqzhang/cloudtestbed/wiki/Jira-Usage)
 * [Argocd and SealedSecret Usage](https://github.com/hqzhang/cloudtestbed/wiki/Argocd-Kustomize-and-SealedSecret)
 * [Weblogic Usage](https://github.com/hqzhang/cloudtestbed/wiki/Weblogic-Usage)
