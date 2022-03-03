@@ -23,6 +23,23 @@ This wiki will demo cloud related coding and tools shown as followings:
 * [Launch CoreOS on EXSi](https://github.com/hqzhang/cloudtestbed/wiki/Launch-Coreos-on-ESXi)
 * [Launch CoreOS on VirtualBox](https://github.com/hqzhang/cloudtestbed/wiki/Launch-CoreOS-on-VirtualBox)
 
+===Devops===
+* [Nexus Usage](https://github.com/hqzhang/cloudtestbed/wiki/Nexus-Usage)
+* [Jenkins with Vault server](https://github.com/hqzhang/cloudtestbed/wiki/Jienkins-Usage)
+* [Jira Usage](https://github.com/hqzhang/cloudtestbed/wiki/Jira-Usage)
+* [Argocd and SealedSecret Usage](https://github.com/hqzhang/cloudtestbed/wiki/Argocd-Kustomize-and-SealedSecret)
+* [Weblogic Usage](https://github.com/hqzhang/cloudtestbed/wiki/Weblogic-Usage)
+* [Sonartype Nexus Usage](https://github.com/hqzhang/cloudtestbed/wiki/Nexus-Usage)
+* [Sonarqube Usage](https://github.com/hqzhang/cloudtestbed/wiki/Sonarqube-Usage)
+* [Github Usage](https://github.com/hqzhang/cloudtestbed/wiki/Github-Usage)
+* [Git Commands](https://github.com/hqzhang/cloudtestbed/wiki/Git-Commands)
+* [Jenkins Programming](https://github.com/hqzhang/cloudtestbed/wiki/Jenkins-Usage)
+* [Github Pull Request](https://github.com/hqzhang/cloudtestbed/wiki/Github-Pull-Request)
+* [Setup Jenkins](https://github.com/hqzhang/cloudtestbed/wiki/Setup-Jenkins)
+* [TCP/IP and Applications](https://github.com/hqzhang/cloudtestbed/wiki/TCP/IP-and-Applications)
+* [Git vs Github Usage](https://github.com/hqzhang/cloudtestbed/wiki/Git-vs-Github-Usage)
+* [Linux Commands Usage](https://github.com/hqzhang/cloudtestbed/wiki/Linux-Commands-Usage)
+
 ===Web Programming===
 * [Angular Programming](https://github.com/hqzhang/cloudtestbed/wiki/Angular-Programming)
 * [RESTful and gRCP API](https://github.com/hqzhang/cloudtestbed/wiki/RESTful-API-Client)
@@ -51,23 +68,6 @@ This wiki will demo cloud related coding and tools shown as followings:
 * [library create and application](https://github.com/hqzhang/cloudtestbed/wiki/library-create-and-application)
 * [Async Task vs Services](https://github.com/hqzhang/cloudtestbed/wiki/Async-Task-vs-Services)
 * [Design Pattern](https://github.com/hqzhang/cloudtestbed/wiki/Design-Pattern)
-
-===Devops===
-* [Nexus Usage](https://github.com/hqzhang/cloudtestbed/wiki/Nexus-Usage)
-* [Jenkins with Vault server](https://github.com/hqzhang/cloudtestbed/wiki/Jienkins-Usage)
-* [Jira Usage](https://github.com/hqzhang/cloudtestbed/wiki/Jira-Usage)
-* [Argocd and SealedSecret Usage](https://github.com/hqzhang/cloudtestbed/wiki/Argocd-Kustomize-and-SealedSecret)
-* [Weblogic Usage](https://github.com/hqzhang/cloudtestbed/wiki/Weblogic-Usage)
-* [Sonartype Nexus Usage](https://github.com/hqzhang/cloudtestbed/wiki/Nexus-Usage)
-* [Sonarqube Usage](https://github.com/hqzhang/cloudtestbed/wiki/Sonarqube-Usage)
-* [Github Usage](https://github.com/hqzhang/cloudtestbed/wiki/Github-Usage)
-* [Git Commands](https://github.com/hqzhang/cloudtestbed/wiki/Git-Commands)
-* [Jenkins Programming](https://github.com/hqzhang/cloudtestbed/wiki/Jenkins-Usage)
-* [Github Pull Request](https://github.com/hqzhang/cloudtestbed/wiki/Github-Pull-Request)
-* [Setup Jenkins](https://github.com/hqzhang/cloudtestbed/wiki/Setup-Jenkins)
-* [TCP/IP and Applications](https://github.com/hqzhang/cloudtestbed/wiki/TCP/IP-and-Applications)
-* [Git vs Github Usage](https://github.com/hqzhang/cloudtestbed/wiki/Git-vs-Github-Usage)
-* [Linux Commands Usage](https://github.com/hqzhang/cloudtestbed/wiki/Linux-Commands-Usage)
 
 ===Programming===
 * [Setup Development Environment](https://github.com/hqzhang/cloudtestbed/wiki/Setup-Development-Environment)
