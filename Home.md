@@ -3,7 +3,7 @@ Welcome to the cloudtestbed wiki!
 This wiki will demo cloud related coding and tools shown as followings:
 
 ===Cloud Programming===
-* [Setup a Service](https://github.com/hqzhang/cloudtestbed/wiki/Setup-a-Service)
+* [Setup a Service Mesh Istio](https://github.com/hqzhang/cloudtestbed/wiki/Setup-a-Service)
 * [Install Rancher on Kube](https://github.com/hqzhang/cloudtestbed/wiki/Rancher-on-Kube)
 * [Kubenetes on AWS](https://github.com/hqzhang/cloudtestbed/wiki/Kubernetes-on-AWS)
 * [Terraform on AWS](https://github.com/hqzhang/cloudtestbed/wiki/Terraform-on-AWS)
