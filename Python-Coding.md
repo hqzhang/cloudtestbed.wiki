@@ -224,7 +224,12 @@ else:
 #How to reverse sentence,easy!
 ```
 sentence = "Hello World!"
+#reverse char
+print(sentence[::-1])
+#reverse words
 words = sentence.split()
-sentence_rev = " ".join(reversed(words))#insert space to reversed sentence.
-print sentence_rev
+revs=reversed(words)
+#insert space to reversed sentence.
+sentence_rev = " ".join(revs) 
+print(sentence_rev)
 ```
