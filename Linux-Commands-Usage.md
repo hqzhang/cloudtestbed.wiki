@@ -5,6 +5,10 @@ set -x
 echo search file
 find -name "file"
 
+echo set default value
+myname="${1:-hongqi}"
+echo "$myname"
+
 echo search key in file
 find . -type f | xargs grep -sinw --color "key"
 
