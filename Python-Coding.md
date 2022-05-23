@@ -18,6 +18,19 @@ The __init__ function is called every time an object is created from a class.
 The __init__ method lets the class initialize the object's attributes and serves no other purpose.
  It is only used within classes
 
+def findDuplication(Array ):
+  uni= []
+  dup=[]
+  for v in Array :
+    print(v)
+    if v not in uni:
+       uni.append(v)
+    else :
+       dup.append(v)
+  print (uni)
+  return dup
+input= [1,2,3, 4,3,2,1]
+print( findDuplication(input) )
 #PYthon Notes:
 #Standard Data type
 Numbers: int/long/float/complex
