@@ -1,14 +1,17 @@
 ```
+__init__.py file
+In Python the definition of package is very simple. Like Java the hierarchical structure and the directory structure are the same. But you have to have __init__.py in a package. __init__.py can be empty or put __all__ = ['module_n1','module_n2', 'module_n3'] if use import *:
+
 #PYthon Notes:
 #Standard Data type
 Numbers: int/long/float/complex
 String: name = "John"
-List[]: list = [ 'abcd', 786 , 2.23, 'john', 70.2 ]
-Tuple():  tuple = ( 'abcd', 786 , 2.23, 'john', 70.2  ) //const cannot be changed
+List[]: list = [ 'abcd', 786 , 2.23, 'john', 70.2 ] #list=square bracket
+Tuple():  tuple = ( 'abcd', 786 , 2.23, 'john', 70.2  ) #round bracket const cannot be changed
 for var in list/tuple:
     print var
 Dictionary:
-tinydict = {'name': 'john','code':6734, 'dept': 'sales'}
+tinydict = {'name': 'john','code':6734, 'dept': 'sales'}. #flower bracket for dict(map) 
 dict = {}
 dict['one'] = "This is one"
 dict[2]     = "This is two"
