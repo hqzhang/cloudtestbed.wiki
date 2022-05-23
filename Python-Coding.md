@@ -1,6 +1,8 @@
 ```
 __init__.py file
-In Python the definition of package is very simple. Like Java the hierarchical structure and the directory structure are the same. But you have to have __init__.py in a package. __init__.py can be empty or put __all__ = ['module_n1','module_n2', 'module_n3'] if use import *:
+In Python the definition of package is very simple. Like Java the hierarchical structure and
+the directory structure are the same. But you have to have __init__.py in a package. 
+__init__.py can be empty or put __all__ = ['module_n1','module_n2', 'module_n3'] if use import *:
 
 #PYthon Notes:
 #Standard Data type
