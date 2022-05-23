@@ -4,6 +4,12 @@ In Python the definition of package is very simple. Like Java the hierarchical s
 the directory structure are the same. But you have to have __init__.py in a package. 
 __init__.py can be empty or put __all__ = ['module_n1','module_n2', 'module_n3'] if use import *:
 
+__init__() method
+The __init__ method is the Python equivalent of the C++ constructor in an object-oriented approach. 
+The __init__ function is called every time an object is created from a class. 
+The __init__ method lets the class initialize the object's attributes and serves no other purpose.
+ It is only used within classes
+
 #PYthon Notes:
 #Standard Data type
 Numbers: int/long/float/complex
