@@ -89,17 +89,17 @@ print "Received input is : ", str
 
 # Open a file
 try:
-    fo = open("foo.txt", "wbr+")
-    print "Name of the file: ", fo.name
-    fo.write( "Python is a great language.\nYeah its great!!\n");
-    fo.close()
+    with open("foo.txt", "wbr+") as fo:
+       print "Name of the file: ", fo.name
+       fo.write( "Python is a great language.\nYeah its great!!\n");
+    
 except Exception as ex:
     print ex.message()
-fo = open("foo.txt", "r+")
-str = fo.read(10);
+with open("foo.txt", "r+") as fo:
+   str = fo.read(10);
 print "Read String is : ", str
 # Close opend file
-fo.close()
+fo.close() # no need if use with
 ```
 #python unit test
 ```
