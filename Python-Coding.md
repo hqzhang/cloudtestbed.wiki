@@ -18,6 +18,27 @@ The __init__ function is called every time an object is created from a class.
 The __init__ method lets the class initialize the object's attributes and serves no other purpose.
  It is only used within classes
 
+#!/usr/bin/env python3
+
+#"public relations" is an anagram of "crap built on lies."
+
+str1="publicrelations"
+str2="crapbuiltonlies"
+def findAnagram(str1,str2):
+     print(type(str1))
+     str1=sorted(str1)
+     str2=sorted(str2) 
+     len1=len(str1)
+     len2=len(str2)
+     if len1 != len2:
+         return False
+     print(type(str1))
+     for i, var in enumerate(str1):
+         if var != str2[i]:
+            return False
+     return True
+print(findAnagram(str1,str2))
+
 def findDuplication(Array ):
   uni= []
   dup=[]
