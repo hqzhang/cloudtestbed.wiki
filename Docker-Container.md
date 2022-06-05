@@ -3,20 +3,29 @@ Right now I can use lightweight virtual machine: docker container to do the same
 ## How to write Dockerfile
 ```
 FROM golang
-RUN go version #Debug purpose
-RUN go env     #Debug purpose
+
+WORKDIR /app #like cd 
+USER root.         #like su 
+RUN go version     #Debug purpose
+RUN go env         #Debug purpose
 COPY ./main.go .
-RUN ls -al.    #Debug purpose
+ADD ./ngin.conf .  #like copy but can unzip
+RUN ls -al.        #Debug purpose
 RUN go build -o main main.go 
-RUN ls -al.    #Debug purpose
+RUN ls -al.        #Debug purpose
 VOLUME  ["/app", "/usr/local/bin"]
-RUN ls -al /app #Debug purpose
-RUN ./main   #Debug purpose
+RUN ls -al /app    #Debug purpose
+RUN ./main         #Debug purpose
+
+EXPOSE 8080        #app listening 
 
 CMD [ "./mymain"]
 CMD [ "./main"].  #Override above, cli can override it
 ENTRYPOINT ["echo", "hello"] #can not be Overrided, cli just append it.
-CMD ["hongqi"]. # append to ENTRYPOINT
+CMD ["hongqi"].   # append to ENTRYPOINT
+
+
+DOCKER_BUILDKIT=0 docker build .
 ```
 
 ```
