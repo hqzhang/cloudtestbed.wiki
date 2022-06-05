@@ -4,11 +4,11 @@ Right now I can use lightweight virtual machine: docker container to do the same
 ```
 FROM golang
 
-ARG A_VARIABLE.       # -e "A_VARIABLE=another_value"
-ENV an_env_var=$A_VARIABLE
+ARG A_VARIABLE.            # docker build --build-arg A_VARIABLE=somevalue
+ENV an_env_var=$A_VARIABLE # docker run --env an_env_var=othervalue
 
 WORKDIR /app #like cd 
-USER root.         #like su 
+USER root.         #like su switch user
 RUN go version     #Debug purpose
 RUN go env         #Debug purpose
 COPY ./main.go .
