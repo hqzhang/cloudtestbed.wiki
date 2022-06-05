@@ -1,3 +1,16 @@
+# openshift(kubernetes) command
+```
+oc apply -f myfile.yaml. # create or update myfile.yaml dont use create one.
+
+oc create -f myfile.yaml. # just create new myfile.yaml
+
+oc export svc/loki-grafana # create route to expose 
+
+kc export 
+
+
+```
+
 # install loki+grafana
 ```
 ns=my-project
@@ -12,6 +25,7 @@ oc adm policy remove-scc-from-user -z $sa-grafana -n my-project
 
 oc adm policy add-scc-to-user anyuid -z ${sa}         -n ${ns}
 oc adm policy add-scc-to-user anyuid -z ${sa}-grafana -n ${ns}
+
 
 echo "view scc"
 oc adm policy who-can use scc anyuid
