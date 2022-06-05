@@ -1,5 +1,24 @@
 Before I use virtual machine to delivery our applications and development environment,
 Right now I can use lightweight virtual machine: docker container to do the same things.
+## How to write Dockerfile
+```
+FROM golang
+RUN go version #Debug purpose
+RUN go env     #Debug purpose
+COPY ./main.go .
+RUN ls -al.    #Debug purpose
+RUN go build -o main main.go 
+RUN ls -al.    #Debug purpose
+VOLUME  ["/app", "/usr/local/bin"]
+RUN ls -al /app #Debug purpose
+RUN ./main   #Debug purpose
+
+CMD [ "./mymain"]
+CMD [ "./main"].  #Override above, cli can override it
+ENTRYPOINT ["echo", "hello"] #can not be Overrided, cli just append it.
+CMD ["hongqi"]. # append to ENTRYPOINT
+```
+
 ```
 0. Mac remotely
    socat -d TCP-LISTEN:2376,range=127.0.0.1/32,reuseaddr,fork UNIX:/var/run/docker.sock
