@@ -10,9 +10,9 @@ git branch mybranch # create new branch == git checkout -b mybranch
 
 git checkout mybranch    # switch branch
 
-git add -u .             # add modified files to stage
+git add -u .             # add modified files to stage add and NEVER use git add . command
 
-git commit -a            # save change to local repo
+git commit -a  -m msg    # save change to local repo
 
 git stash.               # temp save current enviromet and git stash pop when come back
 git stash pop            # when you are back to branch
