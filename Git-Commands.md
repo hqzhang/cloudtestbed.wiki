@@ -1,18 +1,26 @@
 # Git advanced command
 ```
-git fetch # just get remote change info
+git fetch          # just get remote change info
 
-git pull. # git fetch plus git merge
+git pull.          # git fetch plus git merge
 
-git merge mybranch # merge mybranch to master at master
+git merge mybranch  # merge mybranch to master at master and a new dummy commit is added
 
 git branch mybranch # create new branch == git checkout -b mybranch
 
-git checkout mybranch # switch branch
+git checkout mybranch    # switch branch
 
-git stash
+git add -u .             # add modified files to stage
 
-git rebase
+git commit -a            # save change to local repo
+
+git stash.               # temp save current enviromet and git stash pop when come back
+
+git rebase master        # at branch cool-feature
+git merge cool-feature.  # at master merge and no dummy commit is added
+
+$ git checkout master
+$ git merge cool-feature
 
 git sqash
 
