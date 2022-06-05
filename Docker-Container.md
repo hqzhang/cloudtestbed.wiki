@@ -16,12 +16,11 @@ ADD ./ngin.conf .  #like copy but can unzip
 RUN ls -al.        #Debug purpose
 RUN go build -o main main.go 
 RUN ls -al.        #Debug purpose
-VOLUME  ["/app", "/usr/local/bin"]
+VOLUME  vol1 # not suggust
 RUN ls -al /app    #Debug purpose
 RUN ./main         #Debug purpose
-
-EXPOSE 8080        #app listening 
-
+ONBUILD COPY ./src  . # just execute when use it as base image
+EXPOSE 8080        #app listening
 CMD [ "./mymain"]
 CMD [ "./main"].  #Override above, cli can override it
 ENTRYPOINT ["echo", "hello"] #can not be Overrided, cli just append it.
