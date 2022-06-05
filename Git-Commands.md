@@ -1,4 +1,24 @@
+# Git advanced command
+```
+git pull
+
+git fetch
+
+git merge
+
+git stash
+
+git rebase
+
+git sqash
+
+git checkerrypick
+
+
+```
+
 #Git Credential Settings
+
 ```
 0. user/pass settings
 i) client side:
