@@ -1,10 +1,14 @@
 # Git advanced command
 ```
-git pull
+git fetch # just get remote change info
 
-git fetch
+git pull. # git fetch plus git merge
 
-git merge
+git merge mybranch # merge mybranch to master at master
+
+git branch mybranch # create new branch == git checkout -b mybranch
+
+git checkout mybranch # switch branch
 
 git stash
 
