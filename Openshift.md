@@ -4,9 +4,9 @@ oc apply -f myfile.yaml. # create or update myfile.yaml dont use create one.
 
 oc create -f myfile.yaml. # just create new myfile.yaml
 
-oc export svc/loki-grafana # create route to expose 
+oc expose svc/loki-grafana # create route to expose 
 
-kc export 
+kc expose 
 
 
 ```
