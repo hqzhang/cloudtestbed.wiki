@@ -19,16 +19,15 @@ git stash.               # temp save current enviromet and git stash pop when co
 git rebase master        # at branch cool-feature
 git merge cool-feature.  # at master merge and no dummy commit is added
 
-$ git checkout master
-$ git merge cool-feature
+git sqash. 
+git checkout main && git pull && 
+git checkout mybranch && git rebase -i main &&
+git push force-with-least
 
-git sqash
-
-git checkerrypick
+git checkerrypick commit-id # like patch to pick which commit will merge to current space.
 
 
 ```
-
 #Git Credential Settings
 
 ```
