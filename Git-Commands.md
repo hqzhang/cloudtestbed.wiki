@@ -15,6 +15,7 @@ git add -u .             # add modified files to stage
 git commit -a            # save change to local repo
 
 git stash.               # temp save current enviromet and git stash pop when come back
+git stash pop            # when you are back to branch
 
 git rebase master        # at branch cool-feature
 git merge cool-feature.  # at master merge and no dummy commit is added
