@@ -32,13 +32,21 @@ collaborate (see also: git help workflows)
    pull      Fetch from and integrate with another repository or a local branch
    push      Update remote refs along with associated objects
 
+git tag v1.0.0.    # create tag like branch but have zip source pakege
+git push origin v1.0.0.
+
+gh release create v1.2.3 # create release from git tag
+
 git fetch          # just get remote change info
 
 git pull.          # git fetch plus git merge
 
 git merge mybranch  # merge mybranch to master at master and a new dummy commit is added
 
-git branch mybranch # create new branch == git checkout -b mybranch
+git branch mybranch # create new branch,   git checkout -b mybranch is better
+
+git checkout -b mybranch # create branch and switch to it
+git push -u origin mybranch # update to remote
 
 git checkout mybranch    # switch branch
 
