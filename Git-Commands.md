@@ -1,7 +1,7 @@
 # Git advanced command
 ```
-git tag -a v1.0.0.    # create tag like branch but have zip source package and git tag v1.0.0 like branch
-git push origin v1.0.0.
+git tag -a v1.0.0.    # like create a branch but also generate package
+git push origin v1.0.0. # can view in branch and release tab
 
 gh release create v1.2.3 # create release from git tag
 
