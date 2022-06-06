@@ -32,7 +32,7 @@ collaborate (see also: git help workflows)
    pull      Fetch from and integrate with another repository or a local branch
    push      Update remote refs along with associated objects
 
-git tag v1.0.0.    # create tag like branch but have zip source pakege
+git tag -a v1.0.0.    # create tag like branch but have zip source package and git tag v1.0.0 like branch
 git push origin v1.0.0.
 
 gh release create v1.2.3 # create release from git tag
