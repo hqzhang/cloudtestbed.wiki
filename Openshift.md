@@ -4,9 +4,14 @@ oc apply -f myfile.yaml. # create or update myfile.yaml dont use create one.
 
 oc create -f myfile.yaml. # just create new myfile.yaml
 
-oc expose svc/loki-grafana # create route to expose 
+oc expose svc/loki-grafana # create route to expose, use oc create route is more flexible.
 
-kc expose 
+oc create route
+
+kc expose svc/loki-grafana #
+
+oc port-forward svc/loki-grafana # this can forward svc/pod/contain etc to local space.
+
 Basic Commands:
   login           Log in to a server
   new-project     Request a new project
