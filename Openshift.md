@@ -7,6 +7,8 @@ oc create -f myfile.yaml. # just create new myfile.yaml
 oc expose svc/loki-grafana # create route to expose, use oc create route is more flexible.
 
 oc create route
+oc annotate route <route_name> \
+    --overwrite haproxy.router.openshift.io/timeout=<timeout><time_unit> 
 
 kc expose svc/loki-grafana #
 
