@@ -1,4 +1,32 @@
 More example [Go tour example](https://github.com/hqzhang/cloudtestbed/tree/master/gotour)
+## make one dollar change
+```
+package main
+import "fmt"
+func answer(n int) int {
+  c := make([]int, n+1)
+  c[0]=1
+  list := []int{1,5,10,25}
+  list=append(list,n)
+  for _,k:=range list {
+    for i:=0;i<n+1-k; i++{
+      c[i+k] +=c[i]
+    }
+  }
+  return c[n]-1
+}
+
+func main() {
+  n:=15
+  if answer(n)==6 {
+    fmt.Printf("%d can pay method:%d ¥n", n, answer(n))
+  }
+  n=100
+  if answer(n)==242 {
+    fmt.Printf("%d can pay method:%d ¥n", n, answer(n))
+  }
+}
+```
 ## wrap command
 ```
 package main
