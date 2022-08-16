@@ -1,3 +1,23 @@
+## run command
+```
+import subprocess
+def run_process(cmd, stdin=subprocess.PIPE, print_out=False, shell=True, stdout=subprocess.PIPE,
+                     stderr=subprocess.STDOUT, universal_newlines=True, check=True):
+    result=None
+    try:
+      result=subprocess.run(cmd, stdin=stdin, shell=shell, stdout=stdout,
+                                 stderr=stderr, universal_newlines=universal_newlines, check=check)
+    except subprocess.CalledProcessError as cpe:
+        print(f"ERROR -- {cpe.output}",flush=True)
+        raise cpe
+    if print_out:
+        print(result.stdout, flush=True)
+  return result
+
+cmd1 result=subprocess.Popen(cmd1, shell=True, stdout=subprocess.PIPE
+cmd2 result=run_process(cmd2, stdin=result.stdout)
+```
+## some notes
 ```
 A lambda function
 a small anonymous function and can take any number of arguments, but can only have one expression.
