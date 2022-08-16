@@ -1,4 +1,43 @@
 More example [Go tour example](https://github.com/hqzhang/cloudtestbed/tree/master/gotour)
+## wrap command
+```
+package main
+import (
+   "os"
+   "os/exec"
+   "fmt"
+   "bufio"
+)
+func main(){
+  mycmd:="fluent-bit -i dummy -o stdout -f 1"
+  cmd:= exec.Command("/bin/bash", "-c", mycmd
+  cmdReader, err := cmd.StdoutPipe()
+  if err != nil {.
+       fmt.Fprintln(os.Stderr, "Error Creaing StdoutPipe for cmd",err)
+       return
+  }
+   
+  scanner:=bufio.newScanner(cmdReader)
+  go func() { 
+     for scanner.Scan() {
+          fmt.Printf("\t . %s\n",scanner.Text())
+      }
+  }()
+  
+  err=cmd.Start()
+  if err != nil {
+      fmt.Fprintln(os.Stderr, "Error starting cmd", err)
+      return
+  }
+  err=cmd.Wait()
+  if err != nil {
+      fmt.Fprintln(os.Stderr, "Error waiting cmd", err)
+      return
+  }
+}
+```
+
+
 ##  MessagePack msgp
 ```
 make project; cd project
