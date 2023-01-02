@@ -1,36 +1,90 @@
 # Github Etc
 ```
-1. create github account
-2. create github repo
-3. install gitbash(windows) or git(mac/linux)
+1. create github account: https://github.com/
+
+2. create github repo: https://github.com/hqzhang/cloudtestbed.git
+
+3. install gitbash(windows) or git(mac/linux):https://git-scm.com/downloads
+
 4. generate ssh key :ssh-keygen -t rsa -b 4096 -C
+
 5. copy ~/.ssh/id_rsa.pub to github account
+
 6. git clone repo
   git clone git@github.com:hqzhang/cloudtestbed.git
+
 7. git checkout -b new-branch
+
 8. modify existing file
+
 9. git add -u .
+
 10.git commit -m "first change"
+
 11.git push -u origin new-branch
+
 12. create pull request in github
+
 13. review code and merge in github
+
 14. end
 ```
 
 # VirtualBox Etc
 ```
-1. install virtualbox: https://www.virtualbox.org/wiki/Downloads
-2. download centos-7[https://ftp.riken.jp/Linux/centos/7/isos/x86_64/](https://ftp.riken.jp/Linux/centos/7/isos/x86_64/)
-3.
-4.
-5.
-6.
-7.
-8.
-9.
-10.
+1. install virtualbox: 
+    https://download.virtualbox.org/virtualbox/7.0.4/VirtualBox-7.0.4-154605-Win.exe
+2. download centos-7
+   https://ftp.riken.jp/Linux/centos/7/isos/x86_64/CentOS-7-x86_64-Minimal-2009.iso
+3. open virtualbox and new a centos7 machine: put centos7 iso file
+
+4. set centos7 password and install it.
+
+5. in virtualbox setting--network: add bridge and host-only adaptor
+
+6. restart centos7 and change /etc/sysconfig/network-scripts/ifcfg-enp0s3: onboot=Yes
+
+7. restart centos7 and ip come out
+
+8. on gitbash , ssh root@192.168.2.102 input pass
+
+9. mkdir .ssh and put id_rsa.pub into file: authorized_keys
+
+10.then ssh root@192.168.2.102 directly no need pass
+
+11. end
 ```
 
 # Docker 
 ```
+1. sudo yum check-update on Centos7 machine
+
+2. curl -fsSL https://get.docker.com/ | sh
+
+3. sudo systemctl start docker
+
+4. sudo systemctl status docker
+
+5. sudo systemctl enable docker
+
+6. sudo usermod -aG docker $(whoami)
+
+7. view docker: docker ps
+
+8. run docker: docker run -p 8081:8081 nginx
+
+9. check running: curl localhost:8081
+
+10.end
+
+
+
+
+
+
+
+
+
+
+
 ```
