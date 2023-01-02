@@ -91,6 +91,26 @@ verify nginx server is running
 9. check running: curl localhost:8081
 
 10.end
+```
+# Jenkins Etc
+```
+1. install jenkins:https://www.jenkins.io/download/thank-you-downloading-windows-installer-stable
+
+2. create a slave on centos with IP address & pass
+
+3. create a Jenkinsfile file and agent name centos7 on repo
+
+4. create a jenkins job pipeline and put repo url with pass
+
+5. create credentialID for repo id and pass 
+
+6. start run jenkins job and pipeline is running on centos7
+
+7
+
+8.end
+
+```
 
 
 
