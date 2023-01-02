@@ -19,6 +19,16 @@
 
 # VirtualBox Etc
 ```
+1. install virtualbox: https://www.virtualbox.org/wiki/Downloads
+2. download centos-7[https://ftp.riken.jp/Linux/centos/7/isos/x86_64/](https://ftp.riken.jp/Linux/centos/7/isos/x86_64/)
+3.
+4.
+5.
+6.
+7.
+8.
+9.
+10.
 ```
 
 # Docker 
