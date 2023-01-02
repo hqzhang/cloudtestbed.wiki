@@ -1,18 +1,23 @@
 # Github Etc
 ```
+create a github repo
 1. create github account: https://github.com/
 
 2. create github repo: https://github.com/hqzhang/cloudtestbed.git
 
+install git client
 3. install gitbash(windows) or git(mac/linux):https://git-scm.com/downloads
 
+generate ssh key pair(id_rsa&id_rsa.pub)
 4. generate ssh key :ssh-keygen -t rsa -b 4096 -C
 
+set pub key to github
 5. copy ~/.ssh/id_rsa.pub to github account
 
 6. git clone repo
   git clone git@github.com:hqzhang/cloudtestbed.git
 
+download and modify repo 
 7. git checkout -b new-branch
 
 8. modify existing file
@@ -23,6 +28,7 @@
 
 11.git push -u origin new-branch
 
+create pull request and merge to main
 12. create pull request in github
 
 13. review code and merge in github
@@ -32,20 +38,24 @@
 
 # VirtualBox Etc
 ```
-1. install virtualbox: 
-    https://download.virtualbox.org/virtualbox/7.0.4/VirtualBox-7.0.4-154605-Win.exe
-2. download centos-7
+1. install virtualbox on host 
+   https://download.virtualbox.org/virtualbox/7.0.4/VirtualBox-7.0.4-154605-Win.exe
+2. download centos-7 iso
    https://ftp.riken.jp/Linux/centos/7/isos/x86_64/CentOS-7-x86_64-Minimal-2009.iso
+
+create centos7 virtual machine
 3. open virtualbox and new a centos7 machine: put centos7 iso file
 
 4. set centos7 password and install it.
 
+set centos7 networking
 5. in virtualbox setting--network: add bridge and host-only adaptor
 
 6. restart centos7 and change /etc/sysconfig/network-scripts/ifcfg-enp0s3: onboot=Yes
 
 7. restart centos7 and ip come out
 
+access centos7 virtual machine
 8. on gitbash , ssh root@192.168.2.102 input pass
 
 9. mkdir .ssh and put id_rsa.pub into file: authorized_keys
@@ -57,22 +67,27 @@
 
 # Docker 
 ```
+install docker daemon
 1. sudo yum check-update on Centos7 machine
 
 2. curl -fsSL https://get.docker.com/ | sh
 
+start docker daemon
 3. sudo systemctl start docker
 
 4. sudo systemctl status docker
 
 5. sudo systemctl enable docker
 
+set docker command without sudo
 6. sudo usermod -aG docker $(whoami)
 
 7. view docker: docker ps
 
+run a nginx server using docker
 8. run docker: docker run -p 8081:8081 nginx
 
+verify nginx server is running
 9. check running: curl localhost:8081
 
 10.end
