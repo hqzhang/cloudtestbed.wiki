@@ -1,3 +1,22 @@
+# Website vs Appset
+```
+Website is container holding html files while appsite container holding java war file.
+website can use apache or github to hold html.
+1. create index.html in repo
+<html>
+ <head>
+ </head>
+ <body>
+   <h1>Hello Emily<h1>
+ </body>
+</html>
+
+2. open repo setting and click pages
+https://github.com/hqzhang/welcom/settings/pages
+
+3. verify the website ready
+https://hqzhang.github.io/welcom/
+```
 # Github Etc
 ```
 create a github repo
