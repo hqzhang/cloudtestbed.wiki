@@ -1,7 +1,8 @@
-# Website vs Appset
+# Website vs Appsite
 ```
 Website is container holding html files while appsite container holding java war file.
-website can use apache or github to hold html.
+website can use ngix or github to hold html.
+
 1. create index.html in repo
 <html>
  <head>
@@ -16,6 +17,22 @@ https://github.com/hqzhang/welcom/settings/pages
 
 3. verify the website ready
 https://hqzhang.github.io/welcom/
+
+4. install nginx
+   sudo yum install epel-release
+   sudo yum install nginx
+   
+5. modify /usr/share/nginx/html/index.html
+   sed -i.bak -e 's/Welcome/Welcome HONGQI/' /usr/share/nginx/html/index.html
+
+6. modify config
+   sed -i.bak -e 's/listen\( *\)80;/listen 8081;/' -e 's/listen\(.*\)80;//' /etc/nginx/conf.d/default.conf #change listening port
+   sed -i.bak 's/^user/#user/' /etc/nginx/nginx.conf. #comment user
+7. restart nginx
+   sudo systemctl start nginx
+8. verify the websie ready
+  http://localhost:8081
+
 ```
 # Github Etc
 ```
