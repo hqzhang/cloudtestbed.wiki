@@ -121,11 +121,29 @@ set docker command without sudo
 7. view docker: docker ps
 
 run a nginx server using docker
-8. run docker: docker run -p 8081:8081 nginx
+8. run docker: docker run -p 80:80 nginx
 
 verify nginx server is running
 9. check running: curl localhost:8081
+10. create Dockerfile:
+FROM nginx:stable
+############
+# support running as arbitrary user which belogs to the root group
+RUN chmod g+rwx /var/cache/nginx /var/run /var/log/nginx
 
+# change welcome page 
+RUN sed -i.bak -e 's/Welcome/Welcome HONGQI/' /usr/share/nginx/html/index.html
+#COPY index.html /usr/share/nginx/html/index.html
+# users are not allowed to listen on priviliged ports
+RUN sed -i.bak -e 's/listen\( *\)80;/listen 8081;/' -e 's/listen\(.*\)80;//' /etc/nginx/conf.d/default.conf
+EXPOSE 8081
+
+# comment user directive as master process is run as user in OpenShift anyhow
+RUN sed -i.bak 's/^user/#user/' /etc/nginx/nginx.conf
+11. docker build  -t myngix .
+12. docker run -p 8081:8081 nginx
+13. verify:
+    ipaddress:8081
 10.end
 ```
 # Jenkins Etc
