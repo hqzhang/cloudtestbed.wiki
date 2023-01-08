@@ -1,41 +1,38 @@
 # kubernetes(kind) installation on ubuntu
 ```
 1. docker install
-Curl -fsSL https://download.docker.com/liunx/ubuntu/grg | Sudo apt-key add - && \
-sudo add-apt-repository "deb [arch=amd64] https:///download.docker.com/linux/ubuntu $(ls_release -cs) stable" && \
-sudo apt-get install docker-ce -y
+   curl -fsSL https://download.docker.com/liunx/ubuntu/grg | Sudo apt-key add - && \
+   sudo add-apt-repository "deb [arch=amd64] https:///download.docker.com/linux/ubuntu $(ls_release -cs) stable" && \
+   sudo apt-get install docker-ce -y
 
-2. kc install
-Ccurl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl" &&\
-sudo install -o root -g root -m 0755 kubectl /usr/local/bin/kubectl
+2. kubectl install
+   curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl" &&\
+   sudo install -o root -g root -m 0755 kubectl /usr/local/bin/kubectl
 
-3. go nstall
-wget https://golang.org/dl/go1.15.8.linux-amd64.tar.gz && \
-sudo tar -C /usr/local -xzf go1.15.8.linux-amd64.tar.gz &&\
-export PATH=/usr/local/go/bin:$PATH
+3. kind install
+    curl -Lo ./kind https://kind.sigs.k8s.io/dl/v0.17.0/kind-linux-amd64
+    chmod +x ./kind
+    sudo mv ./kind /usr/local/bin/kind
+    (install using: go install sigs.k8s.io/kind@v0.17.0)
 
-4. kind install
-    #GO111MOUDLE="on" go get sigs.k8s.io/kind@v0.10.0 && sudo su && export PATH=/home/hongqi/go/bin:$PATH
-    go install sigs.k8s.io/kind@v0.17.0
-
-5. Update go path
-    export PATH=/home/hongqi/go/bin:$PATH
-
-6. Create cluster
+4. Create cluster
    Kind create cluster
 
-7. Verify cluster
-   Kind get cluster&& kc cluster-info --context kind-kind
+5. Verify cluster
+   kind get cluster&& kc cluster-info --context kind-kind
 
-8.create application
+6. Create application
+  image=wavecloud/nginx-std
+  port=8081
+  app=nginx
   kubectl create deployment $app --image=$image --port=$port
   kubectl expose deployment $app --target-port=$port --type=NodePort
 
-9. export port
- kc port-forward svc/nginx  8888:$port &
+7. expose port
+  kubectl port-forward svc/nginx  8888:$port &
 
-10. verify
- curl localhost:888
+8. verify
+  curl localhost:8888
 ```
 
 # Website vs Appsite
