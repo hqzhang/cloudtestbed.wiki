@@ -27,8 +27,15 @@ export PATH=/usr/local/go/bin:$PATH
 7. Verify cluster
    Kind get cluster&& kc cluster-info --context kind-kind
 
-8.creat application
-   kc run mod --image=nginx && kc get pods -w
+8.create application
+  kubectl create deployment $app --image=$image --port=$port
+  kubectl expose deployment $app --target-port=$port --type=NodePort
+
+9. export port
+ kc port-forward svc/nginx  8888:$port &
+
+10. verify
+ curl localhost:888
 ```
 
 # Website vs Appsite
