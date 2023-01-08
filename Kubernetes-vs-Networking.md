@@ -1,3 +1,28 @@
+# Kubernetes Playaround
+```
+ image=wavecloud/nginx-std
+ port=8081
+ app=nginx
+
+ echo "push and remove docker images"
+ docker login -uzhanghongqi -ppassword
+ docker build -f Dockerfile -t $image  .
+ docker push $image
+
+ kubectl delete deploy $app
+ kubectl delete pod $app
+ kubectl delete svc $app
+
+ kubectl create deployment $app --image=$image --port=$port
+
+ kubectl expose deployment $app --target-port=$port --type=NodePort
+  
+ kubectl port-forward svc/nginx  8888:$port &
+ 
+ #verify
+ curl localhost:888
+
+```
 # Special Items for Kubernetes
 ```
 1)configmap from yaml
