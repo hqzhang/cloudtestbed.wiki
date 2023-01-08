@@ -1,3 +1,36 @@
+# kubernetes(kind) installation on ubuntu
+```
+1. docker install
+Curl -fsSL https://download.docker.com/liunx/ubuntu/grg | Sudo apt-key add - && \
+sudo add-apt-repository "deb [arch=amd64] https:///download.docker.com/linux/ubuntu $(ls_release -cs) stable" && \
+sudo apt-get install docker-ce -y
+
+2. kc install
+Ccurl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl" &&\
+sudo install -o root -g root -m 0755 kubectl /usr/local/bin/kubectl
+
+3. go nstall
+wget https://golang.org/dl/go1.15.8.linux-amd64.tar.gz && \
+sudo tar -C /usr/local -xzf go1.15.8.linux-amd64.tar.gz &&\
+export PATH=/usr/local/go/bin:$PATH
+
+4. kind install
+    #GO111MOUDLE="on" go get sigs.k8s.io/kind@v0.10.0 && sudo su && export PATH=/home/hongqi/go/bin:$PATH
+    go install sigs.k8s.io/kind@v0.17.0
+
+5. Update go path
+    export PATH=/home/hongqi/go/bin:$PATH
+
+6. Create cluster
+   Kind create cluster
+
+7. Verify cluster
+   Kind get cluster&& kc cluster-info --context kind-kind
+
+8.creat application
+   kc run mod --image=nginx && kc get pods -w
+```
+
 # Website vs Appsite
 ```
 Website is container holding html files while appsite container holding java war file.
