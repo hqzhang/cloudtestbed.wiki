@@ -239,19 +239,20 @@ EOF
  kubectl create secret tls ${CERT_NAME} --key ${KEY_FILE} --cert ${CERT_FILE}
 
  echo "create docker image"
- APP=wavecloud/myhello-app
- docker build -f Dockerfile -t $APP  .
+ image=wavecloud/myhello-app
+ app=web
+ docker build -f Dockerfile -t $image  .
 
  echo "push and remove docker images"
- docker login -uzhanghongqi -pa568Pqt
- docker push $APP
+ docker login -uzhanghongqi -ppassword
+ docker push $image
 
- kubectl delete deploy web
- #kubectl run web --image=$APP --port=8080
+ kubectl delete deploy $app
+ #kubectl create deploy $app --image=$image --port=8080
  kubectl apply -f deploy.yaml
 
  kubectl delete svc web
-# kubectl expose deployment web --target-port=8080 --type=NodePort
+ #kubectl expose deployment $app --target-port=8080 --type=NodePort
  kubectl apply -f service.yaml
 
  kubectl apply -f ingress.yaml
