@@ -1,9 +1,11 @@
-# kubernetes(kind) installation on ubuntu
+# Kubernetes(kind) etc
 ```
-1. docker install
-   curl -fsSL https://download.docker.com/liunx/ubuntu/grg | Sudo apt-key add - && \
+1. docker install ( centos or ubuntu)
+   curl -fsSL https://get.docker.com/ | sh
+   (curl -fsSL https://download.docker.com/liunx/ubuntu/grg | sudo apt-key add - && \
    sudo add-apt-repository "deb [arch=amd64] https:///download.docker.com/linux/ubuntu $(ls_release -cs) stable" && \
-   sudo apt-get install docker-ce -y
+   sudo apt-get install docker-ce -y)
+
 
 2. kubectl install
    curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl" &&\
@@ -138,7 +140,7 @@ access centos7 virtual machine
 11. end
 ```
 
-# Docker 
+# Docker Etc
 ```
 install docker daemon
 1. sudo yum check-update on Centos7 machine
