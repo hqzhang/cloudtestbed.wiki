@@ -1,4 +1,4 @@
-Devops Summary
+# Devops Summary
 0. [Github etc](#github-etc)
 1. [VirtualBox etc](#virtualbox-etc)
 2. [Nginx etc](#nginx-etc)
@@ -38,7 +38,7 @@ create pull request and merge to main
 
 14. end
 ```
-# 1. VirtualBox Etc
+### VirtualBox Etc
 ```
 Using VirtualBox, one can setup any kind of Operating System(Win/Mac/Linux) in your machine(Win/Mac/Linux)
 
@@ -63,7 +63,7 @@ access centos7 virtual machine
 
 11. end
 ```
-# 3. nginx etc
+###  Nginx etc
 ```
 Using Nginx, Website can holding html files while Appsite can holding java war file using tomcat.
 Using github hold html file
@@ -103,7 +103,7 @@ Using nginx hold html
 9. end
 ```
 
-# 3. Docker Etc
+### Docker Etc
 ```
 Using Docker make application install easier compare with host installation.
 install docker daemon
@@ -140,13 +140,23 @@ EXPOSE 8081
 # comment user directive as master process is run as user in OpenShift anyhow
 RUN sed -i.bak 's/^user/#user/' /etc/nginx/nginx.conf
 
-11. docker build  -t myngix .
-12. docker run -p 8081:8081 nginx
+11. build new image 
+ image=wavecloud/nginx-std
+ port=8081
+ app=nginx
+
+ echo "create and push docker images"
+ docker login -uzhanghongqi -pa568Pqt123
+ docker build -f Dockerfile -t $image  .
+ docker push $image
+
+12. docker run --name $app -p $port:$port $image
 13. verify:
-    https://ipaddress:8081
+    http://localhost:$port
+
 10.end
 ```
-# 4. Kubernetes(kind) etc
+### Kubernetes(kind) etc
 ```
 kubernetes(kind) is docker manager,
 Using kubernetes(kind), application can be scale up/down pods more easy than using docker run
@@ -173,10 +183,16 @@ Using kubernetes(kind), application can be scale up/down pods more easy than usi
 5. Verify cluster
    kind get cluster&& kc cluster-info --context kind-kind
 
-6. Create application
+6. Create docker image and run application
   image=wavecloud/nginx-std
   port=8081
   app=nginx
+  echo "create and push docker images"
+  docker login -uzhanghongqi -pa568Pqt123
+  docker build -f Dockerfile -t $image  .
+  docker push $image
+
+  echo "run docker images"
   kubectl create deployment $app --image=$image --port=$port
   kubectl expose deployment $app --target-port=$port --type=NodePort
 
@@ -184,24 +200,46 @@ Using kubernetes(kind), application can be scale up/down pods more easy than usi
   kubectl port-forward svc/nginx  8888:$port &
 
 8. verify
-  curl localhost:8888
+  curl http://localhost:8888
 ```
 
-# 5. Jenkins Etc
+### Jenkins Etc
 ```
+Using Jenkins, automation pipeline can be run easily and conveniently.
 1. install jenkins:https://www.jenkins.io/download/thank-you-downloading-windows-installer-stable
 
 2. create a slave on centos with IP address & pass
 
 3. create a Jenkinsfile file and agent name centos7 on repo
+   properties([
+    pipelineTriggers([githubPush()]),
+    parameters([
+            choice(name: 'choice1', choices: ['dev','qa','prod'], description: 'input cluster'),
+             string(name: 'StringSet', defaultValue: 'Mr Jenkins', description: 'Who should I say hello to?'),
+          ])
+    ])
+   pipeline {
+    agent any
+    options { timestamps () }
+    tools { oc params.ocversion }
+    environment { globalvar='global variable'}
+    stages {
+        stage('Stage: Initial and Clean'){
+            steps { 
+                script {
+                       //TO DO
+                       }
+                  }
+              }
+}
+}
 
 4. create a jenkins job pipeline and put repo url with pass
+   entry file: Jenkinsfile
 
 5. create credentialID for repo id and pass 
 
 6. start run jenkins job and pipeline is running on centos7
-
-7
 
 8.end
 
