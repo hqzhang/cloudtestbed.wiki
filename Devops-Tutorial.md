@@ -188,7 +188,7 @@ Using kubernetes(kind), application can be scale up/down pods more easy than usi
   port=8081
   app=nginx
   echo "create and push docker images"
-  docker login -uzhanghongqi -pa568Pqt123
+  docker login -uzhanghongqi -ppassword
   docker build -f Dockerfile -t $image  .
   docker push $image
 
