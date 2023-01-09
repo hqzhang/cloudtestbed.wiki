@@ -164,7 +164,7 @@ Using kubernetes(kind), application can be scale up/down pods more easy than usi
 0. sign up account at 
    https://hub.docker.com/
 
-1. docker install ( centos or ubuntu)
+1. docker install ( centos or ubuntu ignore if installed)
    curl -fsSL https://get.docker.com/ | sh
    (curl -fsSL https://download.docker.com/liunx/ubuntu/grg | sudo apt-key add - && \
    sudo add-apt-repository "deb [arch=amd64] https:///download.docker.com/linux/ubuntu $(ls_release -cs) stable" && \
