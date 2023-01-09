@@ -185,6 +185,45 @@ RUN sed -i.bak 's/^user/#user/' /etc/nginx/nginx.conf
     ipaddress:8081
 10.end
 ```
+# Kubernetes(kind) etc
+```
+1. docker install ( centos or ubuntu)
+   curl -fsSL https://get.docker.com/ | sh
+   (curl -fsSL https://download.docker.com/liunx/ubuntu/grg | sudo apt-key add - && \
+   sudo add-apt-repository "deb [arch=amd64] https:///download.docker.com/linux/ubuntu $(ls_release -cs) stable" && \
+   sudo apt-get install docker-ce -y)
+
+
+2. kubectl install
+   curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl" &&\
+   sudo install -o root -g root -m 0755 kubectl /usr/local/bin/kubectl
+
+3. kind install
+    curl -Lo ./kind https://kind.sigs.k8s.io/dl/v0.17.0/kind-linux-amd64
+    chmod +x ./kind
+    sudo mv ./kind /usr/local/bin/kind
+    (install using: go install sigs.k8s.io/kind@v0.17.0)
+
+4. Create cluster
+   Kind create cluster
+
+5. Verify cluster
+   kind get cluster&& kc cluster-info --context kind-kind
+
+6. Create application
+  image=wavecloud/nginx-std
+  port=8081
+  app=nginx
+  kubectl create deployment $app --image=$image --port=$port
+  kubectl expose deployment $app --target-port=$port --type=NodePort
+
+7. expose port
+  kubectl port-forward svc/nginx  8888:$port &
+
+8. verify
+  curl localhost:8888
+```
+
 # Jenkins Etc
 ```
 1. install jenkins:https://www.jenkins.io/download/thank-you-downloading-windows-installer-stable
