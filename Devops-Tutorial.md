@@ -6,7 +6,7 @@ Devops Summary
 4. [Kubernetes(kind) etc](#kubernetes(kind)-etc)
 5. [Jenkins etc](#jenkins-etc)
 
-# 0. Github Etc
+### Github Etc
 ```
 Using Gihub, one can store his code to cloud and pull out the code from it.
 create a github repo
