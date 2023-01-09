@@ -1,42 +1,13 @@
 # Devops Summary
 ```
+0. Github etc
 1. VirtualBox etc
 2. Nginx etc
 3. Docker etc
 4. Kubernetes(kind) etc
 5. Jenkins etc
 ```
-# VirtualBox Etc
-```
-Using VirtualBox, one can setup any kind of Operating System(Win/Mac/Linux) in your machine(Win/Mac/Linux)
-
-1. install virtualbox on host 
-   https://download.virtualbox.org/virtualbox/7.0.4/VirtualBox-7.0.4-154605-Win.exe
-2. download centos-7 iso
-   https://ftp.riken.jp/Linux/centos/7/isos/x86_64/CentOS-7-x86_64-Minimal-2009.iso
-
-create centos7 virtual machine
-3. open virtualbox and new a centos7 machine: put centos7 iso file
-
-4. set centos7 password and install it.
-
-set centos7 networking
-5. in virtualbox setting--network: add bridge and host-only adaptor
-
-6. restart centos7 and change /etc/sysconfig/network-scripts/ifcfg-enp0s3: onboot=Yes
-
-7. restart centos7 and ip come out
-
-access centos7 virtual machine
-8. on gitbash , ssh root@192.168.2.102 input pass
-
-9. mkdir .ssh and put id_rsa.pub into file: authorized_keys
-
-10.then ssh root@192.168.2.102 directly no need pass
-
-11. end
-```
-# Github Etc
+# 0 Github Etc
 ```
 create a github repo
 1. create github account: https://github.com/
@@ -72,6 +43,36 @@ create pull request and merge to main
 13. review code and merge in github
 
 14. end
+```
+# VirtualBox Etc
+```
+Using VirtualBox, one can setup any kind of Operating System(Win/Mac/Linux) in your machine(Win/Mac/Linux)
+
+1. install virtualbox on host 
+   https://download.virtualbox.org/virtualbox/7.0.4/VirtualBox-7.0.4-154605-Win.exe
+2. download centos-7 iso
+   https://ftp.riken.jp/Linux/centos/7/isos/x86_64/CentOS-7-x86_64-Minimal-2009.iso
+
+create centos7 virtual machine
+3. open virtualbox and new a centos7 machine: put centos7 iso file
+
+4. set centos7 password and install it.
+
+set centos7 networking
+5. in virtualbox setting--network: add bridge and host-only adaptor
+
+6. restart centos7 and change /etc/sysconfig/network-scripts/ifcfg-enp0s3: onboot=Yes
+
+7. restart centos7 and ip come out
+
+access centos7 virtual machine
+8. on gitbash , ssh root@192.168.2.102 input pass
+
+9. mkdir .ssh and put id_rsa.pub into file: authorized_keys
+
+10.then ssh root@192.168.2.102 directly no need pass
+
+11. end
 ```
 # Website vs Appsite
 ```
