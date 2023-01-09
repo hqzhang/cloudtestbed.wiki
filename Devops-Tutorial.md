@@ -161,6 +161,9 @@ RUN sed -i.bak 's/^user/#user/' /etc/nginx/nginx.conf
 kubernetes(kind) is docker manager,
 Using kubernetes(kind), application can be scale up/down pods more easy than using docker run
 
+0. sign up account at 
+   https://hub.docker.com/
+
 1. docker install ( centos or ubuntu)
    curl -fsSL https://get.docker.com/ | sh
    (curl -fsSL https://download.docker.com/liunx/ubuntu/grg | sudo apt-key add - && \
