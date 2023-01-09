@@ -1,77 +1,40 @@
-# Kubernetes(kind) etc
+# Devops Summary
 ```
-1. docker install ( centos or ubuntu)
-   curl -fsSL https://get.docker.com/ | sh
-   (curl -fsSL https://download.docker.com/liunx/ubuntu/grg | sudo apt-key add - && \
-   sudo add-apt-repository "deb [arch=amd64] https:///download.docker.com/linux/ubuntu $(ls_release -cs) stable" && \
-   sudo apt-get install docker-ce -y)
-
-
-2. kubectl install
-   curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl" &&\
-   sudo install -o root -g root -m 0755 kubectl /usr/local/bin/kubectl
-
-3. kind install
-    curl -Lo ./kind https://kind.sigs.k8s.io/dl/v0.17.0/kind-linux-amd64
-    chmod +x ./kind
-    sudo mv ./kind /usr/local/bin/kind
-    (install using: go install sigs.k8s.io/kind@v0.17.0)
-
-4. Create cluster
-   Kind create cluster
-
-5. Verify cluster
-   kind get cluster&& kc cluster-info --context kind-kind
-
-6. Create application
-  image=wavecloud/nginx-std
-  port=8081
-  app=nginx
-  kubectl create deployment $app --image=$image --port=$port
-  kubectl expose deployment $app --target-port=$port --type=NodePort
-
-7. expose port
-  kubectl port-forward svc/nginx  8888:$port &
-
-8. verify
-  curl localhost:8888
+1. VirtualBox etc
+2. Nginx etc
+3. Docker etc
+4. Kubernetes(kind) etc
+5. Jenkins etc
 ```
-
-# Website vs Appsite
+# VirtualBox Etc
 ```
-Website is container holding html files while appsite container holding java war file.
-website can use ngix or github to hold html.
+Using VirtualBox, one can setup any kind of Operating System(Win/Mac/Linux) in your machine(Win/Mac/Linux)
 
-1. create index.html in repo
-<html>
- <head>
- </head>
- <body>
-   <h1>Hello Emily<h1>
- </body>
-</html>
+1. install virtualbox on host 
+   https://download.virtualbox.org/virtualbox/7.0.4/VirtualBox-7.0.4-154605-Win.exe
+2. download centos-7 iso
+   https://ftp.riken.jp/Linux/centos/7/isos/x86_64/CentOS-7-x86_64-Minimal-2009.iso
 
-2. open repo setting and click pages
-https://github.com/hqzhang/welcom/settings/pages
+create centos7 virtual machine
+3. open virtualbox and new a centos7 machine: put centos7 iso file
 
-3. verify the website ready
-https://hqzhang.github.io/welcom/
+4. set centos7 password and install it.
 
-4. install nginx
-   sudo yum install epel-release
-   sudo yum install nginx
-   
-5. modify /usr/share/nginx/html/index.html
-   sed -i.bak -e 's/Welcome/Welcome HONGQI/' /usr/share/nginx/html/index.html
+set centos7 networking
+5. in virtualbox setting--network: add bridge and host-only adaptor
 
-6. modify config
-   sed -i.bak -e 's/listen\( *\)80;/listen 8081;/' -e 's/listen\(.*\)80;//' /etc/nginx/conf.d/default.conf #change listening port
-   sed -i.bak 's/^user/#user/' /etc/nginx/nginx.conf. #comment user
-7. restart nginx
-   sudo systemctl start nginx
-8. verify the websie ready
-  http://localhost:8081
+6. restart centos7 and change /etc/sysconfig/network-scripts/ifcfg-enp0s3: onboot=Yes
 
+7. restart centos7 and ip come out
+
+access centos7 virtual machine
+8. on gitbash , ssh root@192.168.2.102 input pass
+
+9. mkdir .ssh and put id_rsa.pub into file: authorized_keys
+
+10.then ssh root@192.168.2.102 directly no need pass
+
+11. end
 ```
 # Github Etc
 ```
@@ -109,6 +72,42 @@ create pull request and merge to main
 13. review code and merge in github
 
 14. end
+```
+# Website vs Appsite
+```
+Website is container holding html files while appsite container holding java war file.
+website can use ngix or github to hold html.
+
+1. create index.html in repo
+<html>
+ <head>
+ </head>
+ <body>
+   <h1>Hello Emily<h1>
+ </body>
+</html>
+
+2. open repo setting and click pages
+https://github.com/hqzhang/welcom/settings/pages
+
+3. verify the website ready
+https://hqzhang.github.io/welcom/
+
+4. install nginx
+   sudo yum install epel-release
+   sudo yum install nginx
+   
+5. modify /usr/share/nginx/html/index.html
+   sed -i.bak -e 's/Welcome/Welcome HONGQI/' /usr/share/nginx/html/index.html
+
+6. modify config
+   sed -i.bak -e 's/listen\( *\)80;/listen 8081;/' -e 's/listen\(.*\)80;//' /etc/nginx/conf.d/default.conf #change listening port
+   sed -i.bak 's/^user/#user/' /etc/nginx/nginx.conf. #comment user
+7. restart nginx
+   sudo systemctl start nginx
+8. verify the websie ready
+  http://localhost:8081
+
 ```
 
 # VirtualBox Etc
