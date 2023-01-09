@@ -1,20 +1,11 @@
-Table of contents 
- 1. [Header Name](#header-name)
- 2. [Header Name1](#header-name1)
-### Header Name
-https://google.com
-### Header Name1
-https://mail.google.com
+Devops Summary
+0. [Github etc](#github-etc)
+1. [VirtualBox etc](#virtualbox-etc)
+2. [Nginx etc](#nginx-etc)
+3. [Docker etc](#docker-etc)
+4. [Kubernetes(kind) etc](#kubernetes(kind)-etc)
+5. [Jenkins etc](#jenkins-etc)
 
-# Devops Summary
-```
-0. Github etc
-1. VirtualBox etc
-2. Nginx etc
-3. Docker etc
-4. Kubernetes(kind) etc
-5. Jenkins etc
-```
 # 0. Github Etc
 ```
 Using Gihub, one can store his code to cloud and pull out the code from it.
