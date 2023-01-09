@@ -104,7 +104,7 @@ Using nginx hold html
 9. end
 ```
 
-# 4. Docker Etc
+# 3. Docker Etc
 ```
 Using Docker make application install easier compare with host installation.
 install docker daemon
@@ -147,7 +147,7 @@ RUN sed -i.bak 's/^user/#user/' /etc/nginx/nginx.conf
     https://ipaddress:8081
 10.end
 ```
-# 5. Kubernetes(kind) etc
+# 4. Kubernetes(kind) etc
 ```
 kubernetes(kind) is docker manager,
 Using kubernetes(kind), application can be scale up/down pods more easy than using docker run
@@ -188,7 +188,7 @@ Using kubernetes(kind), application can be scale up/down pods more easy than usi
   curl localhost:8888
 ```
 
-# 6. Jenkins Etc
+# 5. Jenkins Etc
 ```
 1. install jenkins:https://www.jenkins.io/download/thank-you-downloading-windows-installer-stable
 
