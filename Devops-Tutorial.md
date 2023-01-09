@@ -9,8 +9,8 @@
 
 
 ### Github Etc
-```
 Using Gihub, one can store his code to cloud and pull out the code from it.
+```
 create a github repo
 1. create github account: https://github.com/
 
@@ -41,9 +41,8 @@ create pull request and merge to main
 14. end
 ```
 ### VirtualBox Etc
-```
 Using VirtualBox, one can setup any kind of Operating System(Win/Mac/Linux) in your machine(Win/Mac/Linux)
-
+```
 1. install virtualbox on host 
    https://download.virtualbox.org/virtualbox/7.0.4/VirtualBox-7.0.4-154605-Win.exe
 2. download centos-7 iso
@@ -66,8 +65,8 @@ access centos7 virtual machine
 11. end
 ```
 ###  Nginx etc
-```
 Using Nginx, Website can holding html files while Appsite can holding java war file using tomcat.
+```
 Using github hold html file
 1. create index.html and push to repo https://github.com/hqzhang/welcom
 
@@ -104,10 +103,9 @@ Using nginx hold html
 
 9. end
 ```
-
 ### Docker Etc
-```
 Using Docker make application install easier compare with host installation.
+```
 install docker daemon
 1. sudo yum check-update on Centos7 machine
 2. curl -fsSL https://get.docker.com/ | sh
@@ -159,10 +157,9 @@ RUN sed -i.bak 's/^user/#user/' /etc/nginx/nginx.conf
 10.end
 ```
 ### Kubernetes(kind) etc
-```
 kubernetes(kind) is docker manager,
 Using kubernetes(kind), application can be scale up/down pods more easy than using docker run
-
+```
 0. sign up account at 
    https://hub.docker.com/
 
@@ -210,7 +207,6 @@ Using kubernetes(kind), application can be scale up/down pods more easy than usi
 ### Yaml Etc
 Using Yaml to represent Kubernetes Data model
 ```
-Using Yaml to represent Kubernetes Data model
 1 install plugin krew
    Wget https://github.com/kubernetes-sigs/krew/releases/download/v0.4.3/krew-linux_amd64.tar.gz
    Tar -xvf krew-linux_amd64.tar.gz
@@ -225,15 +221,20 @@ Using Yaml to represent Kubernetes Data model
    kubectl get deploy nginx|kc neat > deploy.yaml
 
 ```
-
-1. install jenkins:
 ### Jenkins Etc
+Using Jenkins, automation pipeline can be run easily and conveniently.
 ```
-Using Jenkins, automation pipeline can be run easily and conveniently.
-Using Jenkins, automation pipeline can be run easily and conveniently.
-1. install jenkins:https://www.jenkins.io/download/thank-you-downloading-windows-installer-stable
+1. install jenkins:
+   https://www.jenkins.io/download/thank-you-downloading-windows-installer-stable
+  ( for centos: 
+   sudo yum install java-1.8.0-openjdk-devel
+   curl --silent --location http://pkg.jenkins-ci.org/redhat-stable/jenkins.repo | sudo tee /etc/yum.repos.d/jenkins.repo
+   sudo rpm --import https://jenkins-ci.org/redhat/jenkins-ci.org.key
+   sudo yum install jenkins;
+   sudo systemctl start jenkins
+   sudo systemctl enable jenkins )
 
-2. create a slave on centos with IP address & pass
+2. create a slave on centos with IP address & pass (if jenkins install on window)
 
 3. create a Jenkinsfile file and agent name centos7 on repo
    properties([
