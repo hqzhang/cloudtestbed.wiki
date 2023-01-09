@@ -4,7 +4,9 @@
 2. [Nginx etc](#nginx-etc)
 3. [Docker etc](#docker-etc)
 4. [Kubernetes(kind) etc](#kubernetes(kind)-etc)
-5. [Jenkins etc](#jenkins-etc)
+5. [Yaml etc](#jenkins-etc)
+6. [Jenkins etc](#jenkins-etc)
+
 
 ### Github Etc
 ```
@@ -205,9 +207,27 @@ Using kubernetes(kind), application can be scale up/down pods more easy than usi
 8. verify
   curl http://localhost:8888
 ```
+### Yaml Etc
+Using Yaml to represent Kubernetes Data model
+1 install plugin krew
+   Wget https://github.com/kubernetes-sigs/krew/releases/download/v0.4.3/krew-linux_amd64.tar.gz
+   Tar -xvf krew-linux_amd64.tar.gz
+  ./krew-linux_amd64 install krew
+   Export PATH=$HOME/.brew/bin:$PATH
+  
+2. install kubectl neat
+   kubectl krew install neat
 
+3. export deploy/svc yaml
+   kubectl get svc nginx |kc neat > service.yaml
+   kubectl get deploy nginx|kc neat > deploy.yaml
+
+```
+
+1. install jenkins:
 ### Jenkins Etc
 ```
+Using Jenkins, automation pipeline can be run easily and conveniently.
 Using Jenkins, automation pipeline can be run easily and conveniently.
 1. install jenkins:https://www.jenkins.io/download/thank-you-downloading-windows-installer-stable
 
