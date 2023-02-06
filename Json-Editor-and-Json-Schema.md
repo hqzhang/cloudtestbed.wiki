@@ -1,6 +1,7 @@
 
 # How to describe json data use schema
-
+This is just for Jenkins Extensible Choice Parameter plugin configuration.
+so that I customize the Jenkins memu.
 ```
 json data map to schema
 There are three large types in schema: array,  object, specified (string,number,boolean ...)
