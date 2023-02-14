@@ -3,6 +3,24 @@ Sonatype Nexus Usage
 ```
 Sonatype Nexus is a repository tool for package and library store, docker image store. it is used for maven, npm package store, docker image store and build result (package and docker image) store.
 Nexus Usage
+Nest API
+repo=https://localhost:8081/repository/$reponame/$repopath/$filename
+nexus_verify(){
+    curl -u $user:$pass --fail --silent --head $repo
+}
+nexus_delete(){
+    curl -u $user:$pass --silent --request DELETE $repo
+}
+nexus_upload(){
+    curl -u $user:$pass --progress-bar -X POST $repoURL \
+        -F raw.directory=$repopath \
+        -F raw.asset1=@$filename  \
+        -F raw.asset1.filename=$filename.  \
+        -w '%{http_code}'
+}
+nexus_download(){
+    curl -u $user:$pass --fail --progress-bar -O $repo
+}
 
 0. Nexus Configuration
 
