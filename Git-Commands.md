@@ -6,6 +6,7 @@ workbr="new-branch"
 mergebr="master"
 repoPR=https://localhost:8081/rest/api/1.0/project/$project/repos/$repo/pull-requests
 jq== "python -c 'import json,sys: print(json.load(sys.stdin)["vvalue"][0]["id"]'"
+
 get-pull-request-id(){
     curl -u $user:$pass -X GET ${repoPR}?state=OPEN | jq -r 'values[0].id'
 }
