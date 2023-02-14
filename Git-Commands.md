@@ -1,3 +1,50 @@
+#Git bitbucket API
+```
+project="hqzhang"
+repo="ansibletest"
+workbr="new-branch"
+mergebr="master"
+repoPR=https://localhost:8081/rest/api/1.0/project/$project/repos/$repo/pull-requests
+get-pull-request-id(){
+    curl -u $user:$pass -X GET ${repoPR}?state=OPEN | jq -r 'values 0 id'
+}
+
+get-pull-request-version(){
+    curl -u $user:$pass -X GET ${repoPR}?state=OPEN | jq -r 'values 0 version'
+}
+
+get-pull-request-merge(){
+    curl -u $user:$pass -X GET ${repoPR}/$prid/merge | jq -r 'canMerge'
+}
+
+create-pull-request(){
+     curl -u $user:$pass -X POST -H "Content-Type: applicatin/json" $repoPR \
+     --data '
+     { "title": "PR-testing",
+       "description": null,
+       "state":  "OPEN", "open": true,
+       "closed": false,
+       "fromRef":{ "id": "'"refs/heads/$workbr"'",
+                  "repository": { "slug": "'"$repo"'",
+                                  "name": null,
+                                  "project": {"key": "'"$project"'"}
+                 }}
+        "toRef": { "id": "'"refs/heads/$mergebr"'",
+                  "repository": { "slug": "'"$repo"'",
+                                  "name": null,
+                                  "project": {"key": "'"$project"'"}
+                   }
+                }
+     "locked": false,
+     "reviewers": []}
+    '
+}
+
+merge-pull-request(){
+    curl -u $user:$pass -X POST -H "Content-Type: applicatin/json" $repoPR/$prid/merge?version=$version
+}
+```
+
 # Git advanced command
 ```
 git tag -a v1.0.0.    # like create a branch but also generate package
