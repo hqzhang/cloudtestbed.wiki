@@ -1,3 +1,17 @@
+# Jekins shared Library
+1) in pipeline define: 
+library("set-name-in-sysconfig@$verion"
+2) in vars define groovy file
+@NonCPS
+def exeCommand(String cmd){
+    def proc=cmd.execute()
+    proc.waitFor()
+    def out=proc.text
+    def err=proc.exitValue()
+    return [out,err]
+}
+
+
 # Port Assignment
 ```
 Jenkins-lts 9999
