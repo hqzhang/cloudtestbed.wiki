@@ -1,7 +1,7 @@
 # Jekins shared Library
 ```
 1) in pipeline define: 
-library("set-name-in-sysconfig@$verion"
+library("set-name-in-sysconfig@$verion") _
 2) in vars define groovy file
 def shellCommand(String cmd){
     def proc=cmd.execute()
