@@ -1,17 +1,32 @@
 # Jekins shared Library
+```
 1) in pipeline define: 
 library("set-name-in-sysconfig@$verion"
 2) in vars define groovy file
-@NonCPS
-def exeCommand(String cmd){
+def shellCommand(String cmd){
     def proc=cmd.execute()
     proc.waitFor()
     def out=proc.text
     def err=proc.exitValue()
     return [out,err]
 }
+def shellCommand(String cmd){
+    println "define command"
+    def data=[ version: "$version"]
+    def boday=JsonOutput.toJson(JsonOutput.toJson(data))
+    def cmd="""curl http:/google.com --data $body"""
 
+    println "execute and parse"
+    def out=executeCmd(cmd)
+    def out=proc.text
+    def json=new JsonSlurper()
+    def obj=json.parseText(out)
+    println obj.values
+    
+    return [out,err]
+}
 
+```
 # Port Assignment
 ```
 Jenkins-lts 9999
