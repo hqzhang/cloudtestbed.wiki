@@ -3,14 +3,14 @@
 1) in pipeline define: 
 library("set-name-in-sysconfig@$verion") _
 2) in vars define groovy file
-def shellCommand(String cmd){
+def executeCmd(String cmd){
     def proc=cmd.execute()
     proc.waitFor()
     def out=proc.text
     def err=proc.exitValue()
     return [out,err]
 }
-def shellCommand(String cmd){
+def shellCmd(String cmd){
     println "define command to nexus/github/bitbucket"
     def data=[ version: "$version"]
     def boday=JsonOutput.toJson(JsonOutput.toJson(data))
