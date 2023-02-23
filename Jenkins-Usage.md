@@ -11,10 +11,10 @@ def shellCommand(String cmd){
     return [out,err]
 }
 def shellCommand(String cmd){
-    println "define command"
+    println "define command to nexus/github/bitbucket"
     def data=[ version: "$version"]
     def boday=JsonOutput.toJson(JsonOutput.toJson(data))
-    def cmd="""curl http:/google.com --data $body"""
+    def cmd="""curl http://google.com --data $body"""
 
     println "execute and parse"
     def out=executeCmd(cmd)
