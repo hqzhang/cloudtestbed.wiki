@@ -20,7 +20,7 @@ def exeCmd(String cmd, String directory){
     return output
 }
 @NonCPS
-def gitStatus(){
+def gitStatus(String repoDir){
     def cmd="git status"
     def out=exeCmd(cmd,repoDir)
     return out
