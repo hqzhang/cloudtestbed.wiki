@@ -3,6 +3,31 @@
 1) in pipeline define: 
 library("set-name-in-sysconfig@$verion") _
 2) in vars define groovy file
+//run command under directory , for example git command
+@NonCPS
+def exeCmd(String cmd, String directory){
+    def command = cmd.split()
+    def processBuilder = new ProcessBuilder(command)
+    processBuilder.directory(new File(directory))
+    def process = processBuilder.start()
+    process.waitFor()
+    def reader = new BufferedReader(new InputStreamReader(process.getInputStream()))
+    def line = null
+    def output=''
+    while ((line = reader.readLine()) != null) {
+        output = output +line+ "\n"
+    }
+    return output
+}
+@NonCPS
+def gitStatus(){
+    def cmd="git status"
+    def out=exeCmd(cmd,repoDir)
+    return out
+}
+
+//run anycommand without directory
+@NonCPS
 def executeCmd(String cmd){
     def proc=cmd.execute()
     proc.waitFor()
