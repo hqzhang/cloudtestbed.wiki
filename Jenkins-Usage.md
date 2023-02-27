@@ -1,3 +1,15 @@
+# Jenkins configuration
+```
+There are 3 files created as part of the install for OSX for launching:
+
+/Library/Preferences/org.jenkins-ci.plist
+
+/Library/Application\ Support/Jenkins/jenkins-runner.sh
+
+/Library/LaunchDaemons/org.jenkins-ci.plist
+
+```
+
 # Jekins shared Library
 ```
 1) in pipeline define: 
