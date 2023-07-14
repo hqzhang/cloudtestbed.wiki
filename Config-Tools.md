@@ -12,8 +12,10 @@ Service:
 02. delegate_to module for change host dynamic
 
 03. script module for copy to host and run
+    ssh user@ip < run.sh 
 
 04. shell/command for run command/script at target
+    ssh user@ip run.sh 
 
 1.Ping Module.
 ansible test-servers -m ping -u ec2-user
