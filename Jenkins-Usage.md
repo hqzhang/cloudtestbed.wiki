@@ -1,5 +1,7 @@
 # Menu programming
-## 1. choice( name: 'mypack', description: '', choices: getFile('/root/workspace/myscripts','tar.gz','myfile') ),
+## 1. Choice
+```
+choice( name: 'mypack', description: '', choices: getFile('/root/workspace/myscripts','tar.gz','myfile') ),
 def getFile(String mypath,String type, String dft){
     println("enter getFile()")
     def out="ssh root@192.168.0.16 ls ${mypath}/*.${type}".execute().text
@@ -9,7 +11,10 @@ def getFile(String mypath,String type, String dft){
     out.add(0, out.remove(index))
     return out
 }
-## 2.[$class: 'CascadeChoiceParameter', choiceType: 'PT_SINGLE_SELECT', filterLength: 1, filterable: false,
+```
+## 2. Cascade Choice
+```
+[$class: 'CascadeChoiceParameter', choiceType: 'PT_SINGLE_SELECT', filterLength: 1, filterable: false,
                name: 'dynpack', randomName: 'choice-parameter-16677189047472', referencedParameters: 'mypack', 
                script: [$class: 'GroovyScript', fallbackScript: [classpath: [], oldScript: '', sandbox: false, script: ''], 
                script: [classpath: [], oldScript: '', sandbox: false, 
@@ -24,8 +29,10 @@ def getFileScript(String mypath,String type, String dft){
   |return out
   |""".stripMargin()
 }
-
-## 3. [$class: 'DynamicReferenceParameter', choiceType: 'ET_FORMATTED_HTML', name: 'Component', 
+```
+## 3. Dynamic Choice
+```
+[$class: 'DynamicReferenceParameter', choiceType: 'ET_FORMATTED_HTML', name: 'Component', 
              omitValueField: false, randomName: 'choice-parameter-138673186839723', referencedParameters: 'SolutionConfig', 
              script: [$class: 'GroovyScript', fallbackScript: [classpath: [], oldScript: '', sandbox: false, script: ''],
                      script: [classpath: [], oldScript: '', sandbox: false, 
@@ -56,7 +63,7 @@ def getFileTAB(String refvar, String mypath){
     |return "\${rendered}</tr></table>"
     |""".stripMargin()
 }
-
+```
 # Jenkins configuration
 ```
 There are 3 files created as part of the install for OSX for launching:
