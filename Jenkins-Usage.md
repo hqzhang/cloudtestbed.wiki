@@ -1,4 +1,136 @@
 # Menu programming
+## 1. Parameter Definition
+```
+@groovy.transform.Field
+def envList=['DEV','BAT']
+@groovy.transform.Field
+def serversList=[DEV: ['s11','ss22','ss33'],
+                 BAT: ['s44','s55','s66'] ] 
+@groovy.transform.Field
+def defaultList=['ss33', 's55']
+```
+## 2. Menu Definition
+```
+properties([
+    parameters([
+    //All Menu Definition
+    //3.Environment
+    //4.DeployServer
+    //5.DeployPackage
+    //6.ConfigureFile  
+    //7.ConfigureContent
+])])
+```
+## 3. Environment
+```
+  Definition: choice( name: 'Environment', description: '', choices: buildDefault(envList,'BAT') ),
+  Method: 
+
+  String buildDefault(List out,String key){
+      def tmp=[]
+      out.each{ if(it.contains(key)){ tmp.add(0, it) } else { tmp.add(it) } }
+      return tmp
+  }
+```
+## 4. DeployServer
+```
+  Definition: [$class: 'CascadeChoiceParameter', choiceType: 'PT_SINGLE_SELECT', filterLength: 1, filterable: false,
+               name: 'Server', randomName: 'choice-parameter-16677189047472', referencedParameters: 'Environment', 
+               script: [$class: 'GroovyScript', fallbackScript: [classpath: [], oldScript: '', sandbox: true, script: ''], 
+               script: [classpath: [], oldScript: '', sandbox: true, 
+               script: getServerScript('Environment') ]]], 
+  Method:    
+  String getServerScript(String refvar){
+    def map=[:]
+    envList.eachWithIndex{ it,index->
+       map[it]=setDefault(serversList[it],defaultList[index])
+    }
+    return """def map=${map}
+    |return map[${refvar}]
+    |""".stripMargin()
+  }
+```
+## 5. DeployPackage 
+```
+  Definition: [$class: 'CascadeChoiceParameter', choiceType: 'PT_SINGLE_SELECT', filterLength: 1, filterable: false,
+               name: 'Package', randomName: 'choice-parameter-16677189047489', referencedParameters: 'filebackup', 
+               script: [$class: 'GroovyScript', fallbackScript: [classpath: [], oldScript: '', sandbox: false, script: ''], 
+               script: [classpath: [], oldScript: '', sandbox: false, 
+               script: getPackScript('/root/workspace/myscripts','myfile') ]]], 
+  Method:
+  def getPackScript(String mypath, String dft){
+      println("enter getPackScript()")
+      return """tmp=[]
+      |def out="ssh root@192.168.0.16 ls ${mypath}/*.tar.gz".execute().text
+      |out.readLines().each{ if( it.contains(\"${dft}\") ){ tmp.add(0,it) } else { tmp.add(it) } }
+      |return tmp
+      |""".stripMargin()
+  }
+```
+## 6. ConfigureFile
+```
+    Definition:
+              [$class: 'CascadeChoiceParameter', choiceType: 'PT_SINGLE_SELECT', filterLength: 1, filterable: false,
+               name: 'SolutionConfig', randomName: 'choice-parameter-16677189047798', referencedParameters: 'filebackup', 
+               script: [$class: 'GroovyScript', fallbackScript: [classpath: [], oldScript: '', sandbox: false, script: ''], 
+               script: [classpath: [], oldScript: '', sandbox: false, 
+               script: getFileScript(wksp,'solution') ]]],
+    Method:
+    def getFileScript(String wksp, String dft){
+      println("enter getFileScript()....")
+      return """def tmp=[]
+      |def out="ls ${wksp}/release  ".execute().text
+      |out.readLines().each{ if( it.contains(\"${dft}\") ){ tmp.add(0,it) } else { tmp.add(it) } }
+      |return tmp
+      |""".stripMargin()
+    }
+## 7. ConfigureContent
+```
+    Definition:
+           [$class: 'DynamicReferenceParameter', choiceType: 'ET_FORMATTED_HTML', name: 'Component',
+            omitValueField: false, randomName: 'choice-parameter-138673186839723', referencedParameters: 'SolutionConfig', 
+            script: [$class: 'GroovyScript', fallbackScript: [classpath: [], oldScript: '', sandbox: false, script: ''],
+            script: [classpath: [], oldScript: '', sandbox: false, 
+            script: getContentScript(wksp,'SolutionConfig')]] ],
+    Method:
+    def getContentScript(String wksp, String refvar ){
+      println("enter getContentScript()....")
+      return """
+      |def out="cat ${wksp}/release/\${${refvar}}".execute().text
+      |out=out.replaceAll('components:\\n','')
+      |return \"\"\" <textarea name=\"value\"  value  class=\"setting-input  \" type=\"text\" rows="10" cols="25">\${out}</textarea> \"\"\"
+      | """.stripMargin()
+    }
+```
+
+properties([
+    //pipelineTriggers([bitbucketPush()]),
+    parameters([
+            choice( name: 'Environment', description: '', choices: buildDefault(envList,'BAT') ),
+            [$class: 'CascadeChoiceParameter', choiceType: 'PT_SINGLE_SELECT', filterLength: 1, filterable: false,
+               name: 'Server', randomName: 'choice-parameter-16677189047472', referencedParameters: 'Environment', 
+               script: [$class: 'GroovyScript', fallbackScript: [classpath: [], oldScript: '', sandbox: true, script: ''], 
+               script: [classpath: [], oldScript: '', sandbox: true, 
+               script: getServerScript('Environment') ]]],
+
+            [$class: 'CascadeChoiceParameter', choiceType: 'PT_SINGLE_SELECT', filterLength: 1, filterable: false,
+               name: 'Package', randomName: 'choice-parameter-16677189047489', referencedParameters: 'filebackup', 
+               script: [$class: 'GroovyScript', fallbackScript: [classpath: [], oldScript: '', sandbox: false, script: ''], 
+               script: [classpath: [], oldScript: '', sandbox: false, 
+               script: getPackScript('/root/workspace/myscripts','myfile') ]]],
+
+            [ $class: 'CascadeChoiceParameter', choiceType: 'PT_SINGLE_SELECT', filterLength: 1, filterable: false,
+               name: 'SolutionConfig', randomName: 'choice-parameter-16677189047798', referencedParameters: 'filebackup', 
+               script: [$class: 'GroovyScript', fallbackScript: [classpath: [], oldScript: '', sandbox: false, script: ''], 
+               script: [classpath: [], oldScript: '', sandbox: false, 
+               script: getFileScript(wksp,'solution') ]]],
+
+            [$class: 'DynamicReferenceParameter', choiceType: 'ET_FORMATTED_HTML', name: 'Component',
+             omitValueField: false, randomName: 'choice-parameter-138673186839723', referencedParameters: 'SolutionConfig', 
+            script: [$class: 'GroovyScript', fallbackScript: [classpath: [], oldScript: '', sandbox: false, script: ''],
+                     script: [classpath: [], oldScript: '', sandbox: false, 
+                              script: getContentScript(wksp,'SolutionConfig')]] ], 
+
 ## 1. Choice
 ```
 choice( name: 'mypack', description: '', choices: getFile('/root/workspace/myscripts','tar.gz','myfile') ),
