@@ -1,5 +1,5 @@
 # Menu programming
-## 1. Parameter Definition
+## 1. Parameter Definition 
 ```
 @groovy.transform.Field
 def envList=['DEV','BAT']
@@ -9,11 +9,14 @@ def serversList=[DEV: ['s11','ss22','ss33'],
 @groovy.transform.Field
 def defaultList=['ss33', 's55']
 ```
-## 2. Menu Definition
+## 2. Menu and Method Definition
 ```
+//Define method here
 properties([
     parameters([
-    //All Menu Definition
+    //All Menu Definition here
+    //Menu including: choice, extendedChoice
+    //CascadeChoiceParameter, DynamicReferenceParameter
     //3.Environment
     //4.DeployServer
     //5.DeployPackage
@@ -21,7 +24,7 @@ properties([
     //7.ConfigureContent
 ])])
 ```
-## 3. Environment
+## 3. Environment: Choice
 ```
   Definition: choice( name: 'Environment', description: '', choices: buildDefault(envList,'BAT') ),
   Method: 
@@ -32,10 +35,10 @@ properties([
       return tmp
   }
 ```
-## 4. DeployServer
+## 4. DeployServer: CascadeChoice with Reference
 ```
   Definition: [$class: 'CascadeChoiceParameter', choiceType: 'PT_SINGLE_SELECT', filterLength: 1, filterable: false,
-               name: 'Server', randomName: 'choice-parameter-16677189047472', referencedParameters: 'Environment', 
+               name: 'DeployServer', randomName: 'choice-parameter-16677189047472', referencedParameters: 'Environment', 
                script: [$class: 'GroovyScript', fallbackScript: [classpath: [], oldScript: '', sandbox: true, script: ''], 
                script: [classpath: [], oldScript: '', sandbox: true, 
                script: getServerScript('Environment') ]]], 
@@ -50,10 +53,10 @@ properties([
     |""".stripMargin()
   }
 ```
-## 5. DeployPackage 
+## 5. DeployPackage: CascadeChoice with Reference
 ```
   Definition: [$class: 'CascadeChoiceParameter', choiceType: 'PT_SINGLE_SELECT', filterLength: 1, filterable: false,
-               name: 'Package', randomName: 'choice-parameter-16677189047489', referencedParameters: 'filebackup', 
+               name: 'Package', randomName: 'choice-parameter-16677189047489', referencedParameters: 'Environment', 
                script: [$class: 'GroovyScript', fallbackScript: [classpath: [], oldScript: '', sandbox: false, script: ''], 
                script: [classpath: [], oldScript: '', sandbox: false, 
                script: getPackScript('/root/workspace/myscripts','myfile') ]]], 
@@ -67,11 +70,11 @@ properties([
       |""".stripMargin()
   }
 ```
-## 6. ConfigureFile
+## 6. ConfigureFile: CascadeChoice with Reference
 ```
     Definition:
               [$class: 'CascadeChoiceParameter', choiceType: 'PT_SINGLE_SELECT', filterLength: 1, filterable: false,
-               name: 'SolutionConfig', randomName: 'choice-parameter-16677189047798', referencedParameters: 'filebackup', 
+               name: 'ConfigFile', randomName: 'choice-parameter-16677189047798', referencedParameters: 'Environment', 
                script: [$class: 'GroovyScript', fallbackScript: [classpath: [], oldScript: '', sandbox: false, script: ''], 
                script: [classpath: [], oldScript: '', sandbox: false, 
                script: getFileScript(wksp,'solution') ]]],
@@ -84,14 +87,15 @@ properties([
       |return tmp
       |""".stripMargin()
     }
-## 7. ConfigureContent
+```
+## 7. ConfigureContent: DynamicReference with Reference
 ```
     Definition:
-           [$class: 'DynamicReferenceParameter', choiceType: 'ET_FORMATTED_HTML', name: 'Component',
-            omitValueField: false, randomName: 'choice-parameter-138673186839723', referencedParameters: 'SolutionConfig', 
+           [$class: 'DynamicReferenceParameter', choiceType: 'ET_FORMATTED_HTML', name: 'ConfigContent',
+            omitValueField: false, randomName: 'choice-parameter-138673186839723', referencedParameters: 'ConfigFile', 
             script: [$class: 'GroovyScript', fallbackScript: [classpath: [], oldScript: '', sandbox: false, script: ''],
             script: [classpath: [], oldScript: '', sandbox: false, 
-            script: getContentScript(wksp,'SolutionConfig')]] ],
+            script: getContentScript(wksp,'ConfigFile')]] ],
     Method:
     def getContentScript(String wksp, String refvar ){
       println("enter getContentScript()....")
