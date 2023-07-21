@@ -15,8 +15,9 @@ def defaultList=['ss33', 's55']
 properties([
     parameters([
     //All Menu Definition here
-    //Menu including: choice, extendedChoice
-    //CascadeChoiceParameter, DynamicReferenceParameter
+    //Menu including: choice, choiceParameter, extendedChoice //just use choice
+    //CascadeChoiceParameter, //use Cascade for reference
+    //DynamicReferenceParameter //use Dynamic for complex implementation HTML
     //3.Environment
     //4.DeployServer
     //5.DeployPackage
@@ -106,7 +107,8 @@ properties([
       | """.stripMargin()
     }
 ```
-
+## 8. Conclusion
+```
 properties([
     //pipelineTriggers([bitbucketPush()]),
     parameters([
@@ -134,8 +136,8 @@ properties([
             script: [$class: 'GroovyScript', fallbackScript: [classpath: [], oldScript: '', sandbox: false, script: ''],
                      script: [classpath: [], oldScript: '', sandbox: false, 
                               script: getContentScript(wksp,'SolutionConfig')]] ], 
-
-## 1. Choice
+```
+## 9. Choice
 ```
 choice( name: 'mypack', description: '', choices: getFile('/root/workspace/myscripts','tar.gz','myfile') ),
 def getFile(String mypath,String type, String dft){
@@ -148,7 +150,7 @@ def getFile(String mypath,String type, String dft){
     return out
 }
 ```
-## 2. Cascade Choice
+## 10. Cascade Choice
 ```
 [$class: 'CascadeChoiceParameter', choiceType: 'PT_SINGLE_SELECT', filterLength: 1, filterable: false,
                name: 'dynpack', randomName: 'choice-parameter-16677189047472', referencedParameters: 'mypack', 
@@ -166,7 +168,7 @@ def getFileScript(String mypath,String type, String dft){
   |""".stripMargin()
 }
 ```
-## 3. Dynamic Choice
+## 11. Dynamic Choice
 ```
 [$class: 'DynamicReferenceParameter', choiceType: 'ET_FORMATTED_HTML', name: 'Component', 
              omitValueField: false, randomName: 'choice-parameter-138673186839723', referencedParameters: 'SolutionConfig', 
