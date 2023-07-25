@@ -34,12 +34,32 @@ properties([
       def tmp=[]
       out.each{ if(it.contains(key)){ tmp.add(0, it) } else { tmp.add(it) } }
       return tmp
-  }
+  } 
+  First, we choose deployment Environment.
+
+  Besides, we can use other Method.
+  def getFile(String wksp, String dft){
+    println("enter getFile()")
+    def tmp=[]
+    def out="ls ${wksp}/release  ".execute().text
+    println "out=$out"
+    out.readLines().each{ if( it.contains(dft) ){ tmp.add(0,it) } else { tmp.add(it) } }
+    return tmp
+  } 
+  def getPack(String mypath, String dft){
+    println("enter getPack()")
+    tmp=[]
+    def out="ssh root@192.168.0.16 ls ${mypath}/*.tar.gz".execute().text
+    println "out=$out"
+    out.readLines().each{ if( it.contains(dft) ){ tmp.add(0,it) } else { tmp.add(it) } }
+    println "out=$out"
+    return tmp
+ }             
 ```
-## 4. DeployServer: CascadeChoice with Reference
+## 4. Server: CascadeChoice with Reference
 ```
   Definition: [$class: 'CascadeChoiceParameter', choiceType: 'PT_SINGLE_SELECT', filterLength: 1, filterable: false,
-               name: 'DeployServer', randomName: 'choice-parameter-16677189047472', referencedParameters: 'Environment', 
+               name: 'Server', randomName: 'choice-parameter-16677189047472', referencedParameters: 'Environment', 
                script: [$class: 'GroovyScript', fallbackScript: [classpath: [], oldScript: '', sandbox: true, script: ''], 
                script: [classpath: [], oldScript: '', sandbox: true, 
                script: getServerScript('Environment') ]]], 
@@ -53,8 +73,10 @@ properties([
     |return map[${refvar}]
     |""".stripMargin()
   }
+  When Environment is chosen, Deployment Server will come out automatically.
+
 ```
-## 5. DeployPackage: CascadeChoice with Reference
+## 5. Package: CascadeChoice with Reference
 ```
   Definition: [$class: 'CascadeChoiceParameter', choiceType: 'PT_SINGLE_SELECT', filterLength: 1, filterable: false,
                name: 'Package', randomName: 'choice-parameter-16677189047489', referencedParameters: 'Environment', 
@@ -70,6 +92,9 @@ properties([
       |return tmp
       |""".stripMargin()
   }
+  When put a package under mypath on deploy server, Package menu will update automatically.
+  this method call xxxScript that means, we return a script by calling this method.
+
 ```
 ## 6. ConfigureFile: CascadeChoice with Reference
 ```
@@ -88,6 +113,8 @@ properties([
       |return tmp
       |""".stripMargin()
     }
+    When put a file under wksp/release, ConfigFile will be update automatically.
+
 ```
 ## 7. ConfigureContent: DynamicReference with Reference
 ```
@@ -106,9 +133,11 @@ properties([
       |return \"\"\" <textarea name=\"value\"  value  class=\"setting-input  \" type=\"text\" rows="10" cols="25">\${out}</textarea> \"\"\"
       | """.stripMargin()
     }
+    When ConfigFile is chosen, ConfigContent will be updated automatically.
 ```
 ## 8. Conclusion
 ```
+ Following show an example of Jenkins Menu.
 properties([
     //pipelineTriggers([bitbucketPush()]),
     parameters([
