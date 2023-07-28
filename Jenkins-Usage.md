@@ -42,7 +42,6 @@ properties([
     println("enter getFile()")
     def tmp=[]
     def out="ls ${wksp}/release  ".execute().text
-    println "out=$out"
     out.readLines().each{ if( it.contains(dft) ){ tmp.add(0,it) } else { tmp.add(it) } }
     return tmp
   } 
@@ -50,11 +49,30 @@ properties([
     println("enter getPack()")
     tmp=[]
     def out="ssh root@192.168.0.16 ls ${mypath}/*.tar.gz".execute().text
-    println "out=$out"
     out.readLines().each{ if( it.contains(dft) ){ tmp.add(0,it) } else { tmp.add(it) } }
-    println "out=$out"
     return tmp
- }             
+ } 
+String getFileHub(String repo, String folder, String brch){
+   def ret=[]
+   def cmd = """curl https://api.github.com/repos/${repo}/git/trees/${brch}?recursive=2  """
+   def out = cmd.execute().text
+   def jsonSlurper = new JsonSlurper()
+   def obj = jsonSlurper.parseText(out)
+   obj['tree'].each{ if(it['path'].contains("${folder}/") ) { ret.add(it['path'])}  }
+   if (ret.isEmpty()) {return ['NotFound']}
+   return ret
+}
+ def getFileBit(String repo, String folder, String brch){
+    def repoPR="https://api.bitbucket.org/2.0/repositories/$repo/src/${brch}/release"
+    def ret=[]
+    def cmd="curl --request GET ${repoPR}  "
+    def out=cmd.execute().text
+    def json=new JsonSlurper()
+    def obj=json.parseText(out)
+    obj['values'].each { ret.add(it['path'])}
+    if (ret.isEmpty()) {return ['NotFound']}
+    return ret
+    }            
 ```
 ## 4. Server: CascadeChoice with Reference
 ```
