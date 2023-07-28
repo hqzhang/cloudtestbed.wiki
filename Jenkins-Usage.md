@@ -100,23 +100,45 @@ properties([
 ```
     Definition:
               [$class: 'CascadeChoiceParameter', choiceType: 'PT_SINGLE_SELECT', filterLength: 1, filterable: false,
-               name: 'ConfigFile', randomName: 'choice-parameter-16677189047798', referencedParameters: 'Environment', 
-               script: [$class: 'GroovyScript', fallbackScript: [classpath: [], oldScript: '', sandbox: false, script: ''], 
-               script: [classpath: [], oldScript: '', sandbox: false, 
-               script: getFileScript(wksp,'solution') ]]],
+               name: 'getFileBitScript', randomName: 'choice-parameter-16677189047450', referencedParameters: 'Environment', 
+               script: [$class: 'GroovyScript', fallbackScript: [classpath: [], oldScript: '', sandbox: true, script: ''], 
+               script: [classpath: [], oldScript: '', sandbox: true, 
+               script: getFileHubScript("hqzhang/groovytest","releases",'mytest') ]]],
     Method:
-    def getFileScript(String wksp, String dft){
-      println("enter getFileScript()....")
-      return """def tmp=[]
-      |def out="ls ${wksp}/release  ".execute().text
-      |out.readLines().each{ if( it.contains(\"${dft}\") ){ tmp.add(0,it) } else { tmp.add(it) } }
-      |return tmp
-      |""".stripMargin()
-    }
-    When put a file under wksp/release, ConfigFile will be update automatically.
+    String getFileHubScript(String repo, String folder,String brch ){
+       return """import groovy.json.JsonSlurper
+       |def ret=[]
+       |def cmd = "curl https://api.github.com/repos/${repo}/git/trees/${brch}?recursive=2  "
+       |def out = cmd.execute().text
+       |def jsonSlurper = new JsonSlurper()
+       |def obj = jsonSlurper.parseText(out)
+       |obj['tree'].each{ if(it['path'].contains("${folder}/") ) { ret.add(it['path'])}  }
+       |if (ret.isEmpty()) {return ['NotFound']}
+       |return ret
+       | """.stripMargin()
+     }
+    When repo add file under ./releases/, ConfigFile will be update automatically.
 
 ```
-## 7. ConfigureContent: DynamicReference with Reference
+## 7. Branches: CascadeChoice with Reference
+```
+    Definition:
+    [$class: 'CascadeChoiceParameter', choiceType: 'PT_SINGLE_SELECT', filterLength: 1, filterable: false,
+               name: 'BranchScript', randomName: 'choice-parameter-16677189047440', referencedParameters: 'Environment', 
+               script: [$class: 'GroovyScript', fallbackScript: [classpath: [], oldScript: '', sandbox: true, script: ''], 
+               script: [classpath: [], oldScript: '', sandbox: true, 
+               script: getBranchScript(repo,brch) ]]],
+    Method:
+    String getBranchScript(String repo, String dft ){
+    return """def ret=[]
+       |def out = "git ls-remote --heads https://fredzhang123@bitbucket.org/${repo}".execute().text
+       |out = out.readLines().collect { it.split()[1].replaceAll('refs/heads/', '') }
+       |out.each{ if( it.contains(\"${dft}\") ){ ret.add(0,it) } else { ret.add(it) } }
+       |return ret
+       | """.stripMargin()
+    }
+```
+## 8. ConfigureContent: DynamicReference with Reference
 ```
     Definition:
            [$class: 'DynamicReferenceParameter', choiceType: 'ET_FORMATTED_HTML', name: 'ConfigContent',
