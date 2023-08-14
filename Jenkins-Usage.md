@@ -1,5 +1,5 @@
 # Menu programming
-## 0)Install Jenkins in centos
+## Install Jenkins in centos
 ```
 0) yum install git
    git --version
