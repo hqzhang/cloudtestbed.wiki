@@ -1,4 +1,31 @@
 # Menu programming
+##0)Install Jenkins in centos
+```
+0) yum install git
+   git --version
+
+1) yum install java-11-openjdk-devel
+  java -version
+
+2) yum install wget
+  wget --no-check-certificate -O /etc/yum.repos.d/jenkins.repo http://pkg.jenkins-ci.org/redhat-stable/jenkins.repo
+   rpm --import https://pkg.jenkins.io/redhat-stable/jenkins.io.key
+   yum repolist |grep Jenkins
+
+3) yum install Jenkins
+   systemctl start jenkins
+   systemctl status jenkins
+
+4) firewall-cmd --add-port=8080/tcp --permanent
+   firewall-cmd --reload
+   firewall-cmd --list-all
+
+5) http://IP:8080 in browser
+   Input pass in /var/lib/jenkins/secrets/initialAdminPassword
+   
+   Click Install-suggested-plugins
+   Set id and password
+```
 ## 1. Parameter Definition 
 ```
 @groovy.transform.Field
