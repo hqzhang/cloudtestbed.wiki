@@ -20,6 +20,28 @@ gpgcheck=1
    systemctl start jenkins
    systemctl status jenkins
 /usr/lib/systemd/system/ (or /run/systemd/system/ /etc/systemd/system/)
+[Unit]
+Description=Jenkins Continuous Integration Server
+Requires=network.target
+After=network.target
+[Service]
+Type=notify
+NotifyAccess=main
+ExecStart=/usr/bin/jenkins
+Restart=on-failure
+SuccessExitStatus=143
+[Install]
+WantedBy=multi-user.target
+
+User=jenkins
+Group=jenkins
+# Directory where Jenkins stores its configuration and workspaces
+Environment="JENKINS_HOME=/var/lib/jenkins"
+WorkingDirectory=/var/lib/jenkins
+Environment="JENKINS_WEBROOT=%C/jenkins/war"
+Environment="JAVA_OPTS=-Djava.awt.headless=true"
+Environment="JENKINS_PORT=8080"
+
 
 4) firewall-cmd --add-port=8080/tcp --permanent
    firewall-cmd --reload
