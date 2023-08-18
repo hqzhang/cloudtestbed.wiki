@@ -9,8 +9,8 @@
 
 2) yum install wget
   wget --no-check-certificate -O /etc/yum.repos.d/jenkins.repo https://pkg.jenkins.io/redhat-stable/jenkins.repo
-   rpm --import https://pkg.jenkins.io/redhat-stable/jenkins.io.key
-   yum repolist |grep Jenkins
+  rpm --import https://pkg.jenkins.io/redhat-stable/jenkins.io.key
+  yum repolist |grep Jenkins
 [jenkins]
 name=Jenkins-stable
 baseurl=http://pkg.jenkins.io/redhat-stable
@@ -19,6 +19,7 @@ gpgcheck=1
 3) yum install Jenkins
    systemctl start jenkins
    systemctl status jenkins
+/usr/lib/systemd/system/ (or /run/systemd/system/ /etc/systemd/system/)
 
 4) firewall-cmd --add-port=8080/tcp --permanent
    firewall-cmd --reload
