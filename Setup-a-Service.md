@@ -1,3 +1,29 @@
+# Centos Service
+```
+Location
+/usr/lib/systemd/system/ | Unit files distributed with installed packages. Do not modify unit files in this location.
+-- | --
+/run/systemd/system/ | Unit files that are dynamically created at runtime. Changes in this directory are lost when rebooted.
+/etc/systemd/system/ | Unit files created by systemctl enable and custome unit files created by system administrators.
+
+Jenkins.service
+[Unit]
+Description=Jenkins Service
+After=network.target
+
+[Service]
+Type=simple
+User=root
+ExecStart=/usr/bin/java -jar /usr/local/bin/jenkins.war
+Restart=on-abort
+
+[Install]
+WantedBy=multi-user.target
+
+
+```
+
+
 # K8s Data Model
 ```
 There are three datamodel of k8s, we can use loki as example to know how to write it.
