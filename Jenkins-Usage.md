@@ -1,6 +1,7 @@
 # Menu programming
 ## Install Jenkins in centos
 ```
+00) sudo yum install java-11-openjdk-devel
 0) yum install git
    git --version
 
