@@ -1,4 +1,23 @@
 # Menu programming
+## Clone Jenkins
+```
+1. source jenkins installed successful:
+  tar -czf jenkinsHome.tar.gz .jenkins
+  scp  jenkinsHome.tar.gz root@192.168.99.102:~/
+
+2. at target machine
+  tar -xzvf jenkinsHome.tar.gz
+  
+3. add inito .bashrc
+   export JENKINS_HOME=~/.jenkins
+   export PATH=$JENKINS_HOME:$HOME/bin:$HOME/.local/bin:$PATH
+   .~/.bashrc
+
+4. run jenkins
+   java -jar jenkins
+
+
+```
 ## Install Jenkins in centos
 ```
 00) sudo yum install java-11-openjdk-devel
