@@ -1,3 +1,30 @@
+# Clone Python
+## install python by conda
+```
+On source machine
+1. Open your terminal and create a new environment using the command 
+conda create -n offline_env python=3.8. 
+
+2. Activate the new environment using 
+conda activate offline_env.
+
+3. Download the necessary packages. For instance, if you need the numpy package, use 
+conda install -y numpy. 
+
+4. Once you’ve downloaded all necessary packages, export them to a .tar file using
+ conda pack -n offline_env -o offline_env.tar. 
+
+```
+## clone and installation
+```
+On target machine
+1. Unpack the .tar file using 
+   tar -xvf offline_env.tar. This will create a directory named offline_env.
+
+2. Activate the environment using 
+   source offline_env/bin/activate.
+
+```
 # Menu programming
 ## Clone Jenkins
 ```
