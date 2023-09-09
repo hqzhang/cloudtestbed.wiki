@@ -1,4 +1,23 @@
 # Clone Python
+## install conda
+```
+Step 1: Update System. ...
+
+Step 2: Download Anaconda. ...
+
+Step 3: Verify Data Integrity. ...
+
+Step 4: Run Anaconda Installation Script. ...
+
+Step 5: Verify Installation. ...
+
+Step 6: Create a New Environment. ...
+
+Step 7: Activate Environment. ...
+
+Step 8: Install Packages.
+
+```
 ## install python by conda
 ```
 On source machine
