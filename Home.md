@@ -24,6 +24,8 @@ This wiki will demo cloud related coding and tools shown as followings:
 * [Launch CoreOS on VirtualBox](https://github.com/hqzhang/cloudtestbed/wiki/Launch-CoreOS-on-VirtualBox)
 
 ===Devops===
+* [Jenkins Installation](https://github.com/hqzhang/cloudtestbed/wiki/Jenkins-Installation)
+* [Jenkins Menu Programming](https://github.com/hqzhang/cloudtestbed/wiki/Jenkins-Menu-Programming)
 * [Devops Tutorial](https://github.com/hqzhang/cloudtestbed/wiki/Devops-Tutorial)
 * [Nexus Usage](https://github.com/hqzhang/cloudtestbed/wiki/Nexus-Usage)
 * [Jenkins with Vault server](https://github.com/hqzhang/cloudtestbed/wiki/Jienkins-Usage)
