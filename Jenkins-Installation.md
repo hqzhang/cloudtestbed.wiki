@@ -11,9 +11,11 @@ yum update
 
 Step 1. yum install java-11-openjdk-devel
 
-Step 4: wget https://updates.jenkins.io/download/war/2.401.3/jenkins.war
-conda create -n env38 python=3.8
+Step 2: wget https://updates.jenkins.io/download/war/2.401.3/jenkins.war
 
+Step 3. yum install java-11-openjdk-devel
+
+Step 4: wget https://updates.jenkins.io/download/war/2.401.3/jenkins.war
 Step 5: Activate Environment. ...
 conda activate env38
 
