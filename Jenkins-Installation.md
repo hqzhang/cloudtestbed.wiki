@@ -1,17 +1,17 @@
-# Clone Python
-## install conda
+# Install Jenkins
+## Install Procedure
 ```
+Step 0: Install Centos7 on VirtualBox
+settings: network NAT and hostonly
+vim /etc/sysconfig/network-scripts/ifcfg-eth0 
+change onboot=yes
+systemctl restart network
+Install wget git sshd ...
+yum update
 
-Step 1: Download Anaconda. ...
-wget Anaconda3-5.2.0-Linux-x86_64.sh
+Step 1. yum install java-11-openjdk-devel
 
-Step 2: Run Anaconda Installation Script. ...
-./Anaconda3-5.2.0-Linux-x86_64.sh
-
-Step 3: Verify Installation. ...
-conda list
-
-Step 4: Create a New Environment. ...
+Step 4: wget https://updates.jenkins.io/download/war/2.401.3/jenkins.war
 conda create -n env38 python=3.8
 
 Step 5: Activate Environment. ...
