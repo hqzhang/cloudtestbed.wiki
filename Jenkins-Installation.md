@@ -1,6 +1,8 @@
 # Install Jenkins
 ## Install by docker-compose.yml
-docker-compose.yml
+docker-compose up
+
+docker-compose.yml:
 ```
 version: '3'
 services:
@@ -18,7 +20,7 @@ services:
         bash -c "jenkins-plugin-cli -f /usr/share/jenkins/ref/plugins.txt
         && ./usr/local/bin/jenkins.sh"
 ```
-plugins.txt
+plugins.txt:
 ```
 ace-editor:latest
 ant:latest
