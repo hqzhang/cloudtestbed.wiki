@@ -1,17 +1,30 @@
 # Install Jenkins
 ## Install without Docker
+### download stuff
+```
 wget https://get.jenkins.io/war-stable/2.426.2/jenkins.war
-wget 
+wget https://github.com/jenkinsci/plugin-installation-manager-tool/releases/download/2.12.14/jenkins-plugin-manager-2.12.14.jar
+jenkins-plugin-cli.sh
+#!/bin/bash
+# read JAVA_OPTS into array to avoid need for eval (and associated vulnerabilities)
+java_opts_array=()
+while IFS= read -r -d '' item; do
+	java_opts_array+=( "$item" )
+done < <([[ $JAVA_OPTS ]] && xargs printf '%s\0' <<<"$JAVA_OPTS")
+
+exec java "${java_opts_array[@]}" -jar ./jenkins-plugin-manager.jar "$@"
+```
+### run bash
 ```
 export JENKINS_HOME=/Users/hongqizhang/workspace/jenkinstest/nodocker/jenkins_home
 export JAVA_OPTS="-Djenkins.install.runSetupWizard=false"
 export JENKINS_OPTS="--argumentsRealm.roles.user=admin --argumentsRealm.passwd.admin=admin --argumentsRealm.roles.admin=admin"
 ADMIN_USER=hongqi
 PASS=admin
-#rm -rf jenkins_home
+rm -rf jenkins_home
 #java  --argumentsRealm.passwd.$ADMIN_USER --argumentsRealm.roles.$ADMIN_USER=admin -Djenkins.install.runSetupWizard=false -jar jenkins.war --httpPort=8081
 #java -Djenkins.install.runSetupWizard=false --httpsPort=8888 -jar jenkins.war 
-bash -c "jenkins-plugin-cli.sh -f plugins.txt"
+jenkins-plugin-cli.sh  --plugin-download-directory $JENKINS_HOME/plugins --war jenkins.war -f plugins.txt
 ```
 
 
