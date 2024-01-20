@@ -22,8 +22,8 @@ export JENKINS_OPTS="--argumentsRealm.roles.user=admin --argumentsRealm.passwd.a
 ADMIN_USER=hongqi
 PASS=admin
 rm -rf jenkins_home
-#java  --argumentsRealm.passwd.$ADMIN_USER --argumentsRealm.roles.$ADMIN_USER=admin -Djenkins.install.runSetupWizard=false -jar jenkins.war --httpPort=8081
-#java -Djenkins.install.runSetupWizard=false --httpsPort=8888 -jar jenkins.war 
+java  --argumentsRealm.passwd.$ADMIN_USER --argumentsRealm.roles.$ADMIN_USER=admin -Djenkins.install.runSetupWizard=false -jar jenkins.war --httpPort=8081
+
 jenkins-plugin-cli.sh  --plugin-download-directory $JENKINS_HOME/plugins --war jenkins.war -f plugins.txt
 ```
 
