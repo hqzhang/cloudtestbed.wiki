@@ -1,4 +1,19 @@
 # Install Jenkins
+## Install without Docker
+w
+```
+export JENKINS_HOME=/Users/hongqizhang/workspace/jenkinstest/nodocker/jenkins_home
+export JAVA_OPTS="-Djenkins.install.runSetupWizard=false"
+export JENKINS_OPTS="--argumentsRealm.roles.user=admin --argumentsRealm.passwd.admin=admin --argumentsRealm.roles.admin=admin"
+ADMIN_USER=hongqi
+PASS=admin
+#rm -rf jenkins_home
+#java  --argumentsRealm.passwd.$ADMIN_USER --argumentsRealm.roles.$ADMIN_USER=admin -Djenkins.install.runSetupWizard=false -jar jenkins.war --httpPort=8081
+#java -Djenkins.install.runSetupWizard=false --httpsPort=8888 -jar jenkins.war 
+bash -c "jenkins-plugin-cli.sh -f plugins.txt"
+```
+
+
 ## Install by docker-compose.yml
 docker-compose up
 
