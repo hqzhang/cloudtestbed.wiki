@@ -1,6 +1,7 @@
 # Install Jenkins
 ## Install without Docker
-w
+wget https://get.jenkins.io/war-stable/2.426.2/jenkins.war
+wget 
 ```
 export JENKINS_HOME=/Users/hongqizhang/workspace/jenkinstest/nodocker/jenkins_home
 export JAVA_OPTS="-Djenkins.install.runSetupWizard=false"
