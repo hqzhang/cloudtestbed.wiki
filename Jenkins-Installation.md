@@ -4,7 +4,7 @@
 ```
 wget https://get.jenkins.io/war-stable/2.426.2/jenkins.war
 wget https://github.com/jenkinsci/plugin-installation-manager-tool/releases/download/2.12.14/jenkins-plugin-manager-2.12.14.jar
-jenkins-plugin-cli.sh
+cat jenkins-plugin-cli.sh:
 #!/bin/bash
 # read JAVA_OPTS into array to avoid need for eval (and associated vulnerabilities)
 java_opts_array=()
