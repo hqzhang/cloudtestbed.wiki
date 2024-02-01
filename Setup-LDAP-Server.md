@@ -8,7 +8,10 @@ cd openldap; ./install.sh as follows
 
 3. debug disable SELINUX in /etc/selinux/config
 4. change DirectoryIndex index.html index.php in /etc/httpd/conf/httpd.conf
-5. 
+5. Manager password=password
+6. brawse LDAP Account Manager by http://localhost/lam
+
+7. cat install.sh:
 yum install openldap-servers openldap-clients git -y &>/dev/null
  cp /usr/share/openldap-servers/DB_CONFIG.example /var/lib/ldap/DB_CONFIG 
  chown ldap. /var/lib/ldap/DB_CONFIG 
