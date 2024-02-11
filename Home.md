@@ -3,6 +3,7 @@ Welcome to the cloudtestbed wiki!
 This wiki will demo cloud related coding and tools shown as followings:
 
 ===Cloud Programming===
+* [Access Github and Bitbucket](https://github.com/hqzhang/cloudtestbed/wiki/Access-Github-and-Bitbucket)
 * [Setup LDAP Server](https://github.com/hqzhang/cloudtestbed/wiki/Setup-LDAP-Server)
 * [Setup a Service Mesh Istio](https://github.com/hqzhang/cloudtestbed/wiki/Setup-a-Service)
 * [Install Rancher on Kube](https://github.com/hqzhang/cloudtestbed/wiki/Rancher-on-Kube)
