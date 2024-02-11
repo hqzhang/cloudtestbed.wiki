@@ -8,14 +8,15 @@ mast can be commit id.
 ```
 ##Get file List
 ```
-def out="curl https://api.bitbucket.org/2.0/repositories/${repos}/src/\${branch}/${folder}".execute().text
-def out="curl https://bitbucket.org/rest/api-name/api-version/files/path/to/resource?"
+github:  curl https://api.github.com/repos/${repo}/git/trees/${brch}?recursive=2
+bitbucket: curl https://api.bitbucket.org/2.0/repositories/${repos}/src/\${branch}/${folder}".execute().text
+         curl https://bitbucket.org/rest/rest/api/1.0/projects/{projectKey}/repos/{repositorySlug}/files/{path}?at=refs/heads/{branchName}
 ```
 ##Get branch List
 ```
-branch="git ls-remote https://hqzhang@bitbucket.org/hqzhang/solution-repo.git -b ${brch}".execute().text.substring(0,40)
-    
+def out = "git ls-remote --heads ${repo}".execute().text    
 ```
 ##Get branch Commitid
 ```
+branch="git ls-remote https://hqzhang@bitbucket.org/hqzhang/solution-repo.git -b ${brch}".execute().text.substring(0,40)
 ```
