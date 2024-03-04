@@ -9,7 +9,7 @@ String buildDefault(List out,String dft){
    return ret
 }
 ```
-### Branch List with Default value
+### Branch List Choice with Default value
 ```
 [$class: 'CascadeChoiceParameter', choiceType: 'PT_SINGLE_SELECT', filterLength: 1, filterable: false,
          name: 'getBranchList', randomName: 'choice-parameter-16677189047440', referencedParameters: 'Environment', 
@@ -26,7 +26,7 @@ String getBranchScript(String repo, String dft ){
    | """.stripMargin()
 }
 ```
-### File List Dynamically
+### File List Choice from Github
 ```        
 [$class: 'CascadeChoiceParameter', choiceType: 'PT_SINGLE_SELECT', filterLength: 1, filterable: false,
          name: 'getFileHubScript', randomName: 'choice-parameter-16677189047450', referencedParameters: 'Environment', 
@@ -46,7 +46,7 @@ String getFileHubInstant(String repo, String folder,String brch ){
 }
 ```
 
-### Bitbucket File List 
+### File List Choice from Bitbucket
 ```        
     [$class: 'CascadeChoiceParameter', choiceType: 'PT_SINGLE_SELECT', filterLength: 1, filterable: false,
                name: 'getFileBitScript', randomName: 'choice-parameter-16677189047460', referencedParameters: 'Environment', 
@@ -109,6 +109,7 @@ def getPackInstant(String mypath, String dft){
                script: [$class: 'GroovyScript', fallbackScript: [classpath: [], oldScript: '', sandbox: true, script: ''], 
                script: [classpath: [], oldScript: '', sandbox: true, 
                script: menu.getFileBitInstant(repo, brch, folder)  ]]],
+
 def getFileBitInstant(){
     return """import groovy.json.JsonSlurper
     |def ret=[]
@@ -122,7 +123,7 @@ def getFileBitInstant(){
 }
 ```
 
-### Multiple Line String with reference
+### File Content Show with reference
 ```
     [$class: 'DynamicReferenceParameter', choiceType: 'ET_FORMATTED_HTML', omitValueField: false, 
             name: 'Component', randomName: 'choice-parameter-138673186839723', referencedParameters: 'SolutionConfig', 
@@ -138,7 +139,7 @@ def getContentScript(String wksp, String refvar,String brch ){
     | """.stripMargin()
 }
 ```
-### Multiple Line Table with reference
+### File Content Show with reference
 ```
     [$class: 'DynamicReferenceParameter', choiceType: 'ET_FORMATTED_HTML', omitValueField: false, 
              name: 'Components', randomName: 'choice-parameter-138673186839723', referencedParameters: 'SolutionConfig', 
