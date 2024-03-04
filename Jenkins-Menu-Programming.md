@@ -17,35 +17,36 @@ String buildDefault(List out,String dft){
          script: [classpath: [], oldScript: '', sandbox: true, 
           script: getBranchInstant(repo,brch) ]]],
 
-String getBranchScript(String refvar, String repo, String dft ){
+String getBranchInstant(String refvar, String repo, String dft ){
    return """def ret=[]
-   |def out = "git ls-remote --heads ${repo}".execute().text
+   |def out = "git ls-remote --heads https://github.com/${repo}".execute().text
    |out = out.readLines().collect { it.split()[1].replaceAll('refs/heads/', '') }
    |out.each{ if( it.contains(\"${dft}\") ){ ret.add(0,it) } else { ret.add(it) } }
    |return ret
    | """.stripMargin()
 }
-
-            //choice( name: 'getFileHub', description: '', choices: getFileHub("hqzhang/groovytest","releases",'mytest') ),
-            [$class: 'CascadeChoiceParameter', choiceType: 'PT_SINGLE_SELECT', filterLength: 1, filterable: false,
-               name: 'getFileHubScript', randomName: 'choice-parameter-16677189047450', referencedParameters: 'Environment', 
-               script: [$class: 'GroovyScript', fallbackScript: [classpath: [], oldScript: '', sandbox: true, script: ''], 
-               script: [classpath: [], oldScript: '', sandbox: true, 
-               script: getFileHubInstant("hqzhang/groovytest","release",'mytest') ]]],
+```
+### Github File List 
+```        
+[$class: 'CascadeChoiceParameter', choiceType: 'PT_SINGLE_SELECT', filterLength: 1, filterable: false,
+         name: 'getFileHubScript', randomName: 'choice-parameter-16677189047450', referencedParameters: 'Environment', 
+         script: [$class: 'GroovyScript', fallbackScript: [classpath: [], oldScript: '', sandbox: true, script: ''], 
+         script: [classpath: [], oldScript: '', sandbox: true, 
+         script: getFileHubInstant("hqzhang/groovytest","release",'mytest') ]]],
 String getFileHubInstant(String repo, String folder,String brch ){
    return """import groovy.json.JsonSlurper
    |def ret=[]
-   |def cmd = "curl https://api.github.com/repos/${repo}/git/trees/${brch}?recursive=2  "
-   |def out = cmd.execute().text
-   |def jsonSlurper = new JsonSlurper()
-   |def obj = jsonSlurper.parseText(out)
+   |def out = "curl https://api.github.com/repos/${repo}/git/trees/${brch}?recursive=2".execute().text
+   |def obj = new JsonSlurper().parseText(out)
    |obj['tree'].each{ if(it['path'].contains("${folder}/") ) { ret.add(it['path'])}  }
    |if (ret.isEmpty()) {return ['NotFound']}
    |return ret
    | """.stripMargin()
 }
+```
 
-            //choice( name: 'getFileBit', description: '', choices: getFileBit("wave-cloud/groovytest","release",brch) ),
+### Github File List 
+```        
             [$class: 'CascadeChoiceParameter', choiceType: 'PT_SINGLE_SELECT', filterLength: 1, filterable: false,
                name: 'getFileBitScript', randomName: 'choice-parameter-16677189047460', referencedParameters: 'Environment', 
                script: [$class: 'GroovyScript', fallbackScript: [classpath: [], oldScript: '', sandbox: true, script: ''], 
@@ -64,7 +65,10 @@ def getFileBitScript(String repo, String folder, String brch){
     |return ret
     | """.stripMargin()
 }
+```
 
+### Multiple Line String with reference
+```
             [$class: 'CascadeChoiceParameter', choiceType: 'PT_MULTI_SELECT', filterLength: 1, filterable: false,
                name: 'Server', randomName: 'choice-parameter-16677189047472', referencedParameters: 'Environment', 
                script: [$class: 'GroovyScript', fallbackScript: [classpath: [], oldScript: '', sandbox: true, script: ''], 
@@ -78,6 +82,10 @@ String getServerList(String refvar){
     return """def map=${map}
     |return map[${refvar}]
     |""".stripMargin()
+```
+
+### Multiple Line String with reference
+```
 
             [$class: 'CascadeChoiceParameter', choiceType: 'PT_SINGLE_SELECT', filterLength: 1, filterable: false,
                name: 'Package', randomName: 'choice-parameter-16677189047489', referencedParameters: 'filebackup', 
@@ -91,8 +99,11 @@ def getPackInstant(String mypath, String dft){
   |return ret
   |""".stripMargin()
 }
+```
 
-            [ $class: 'CascadeChoiceParameter', choiceType: 'PT_SINGLE_SELECT', filterLength: 1, filterable: false,
+### Multiple Line String with reference
+```
+    [ $class: 'CascadeChoiceParameter', choiceType: 'PT_SINGLE_SELECT', filterLength: 1, filterable: false,
                name: 'SolutionConfig', randomName: 'choice-parameter-16677189047798', referencedParameters: 'filebackup', 
                script: [$class: 'GroovyScript', fallbackScript: [classpath: [], oldScript: '', sandbox: true, script: ''], 
                script: [classpath: [], oldScript: '', sandbox: true, 
@@ -111,11 +122,15 @@ def getFileBitInstant(){
     |return ret
     | """.stripMargin()
 }
-            [$class: 'DynamicReferenceParameter', choiceType: 'ET_FORMATTED_HTML', name: 'Component',
-             omitValueField: false, randomName: 'choice-parameter-138673186839723', referencedParameters: 'SolutionConfig', 
+```
+
+### Multiple Line String with reference
+```
+    [$class: 'DynamicReferenceParameter', choiceType: 'ET_FORMATTED_HTML', omitValueField: false, 
+            name: 'Component', randomName: 'choice-parameter-138673186839723', referencedParameters: 'SolutionConfig', 
             script: [$class: 'GroovyScript', fallbackScript: [classpath: [], oldScript: '', sandbox: false, script: ''],
-                     script: [classpath: [], oldScript: '', sandbox: true, 
-                              script: menu.getContentInstant('SolutionConfig')]] ], 
+            script: [classpath: [], oldScript: '', sandbox: true, 
+            script: menu.getContentInstant('SolutionConfig')]] ], 
 def getContentInstant(String refvar){
     println("enter getContentScript()....")
     def repos="hqzhang/solution-repo"
@@ -126,18 +141,46 @@ def getContentInstant(String refvar){
     |return \"\"\" <textarea name=\"value\"  value  class=\"setting-input  \" type=\"text\" rows="10" cols="25">\${out}</textarea> \"\"\"
     | """.stripMargin()
 }
+```
+### Multiple Line Table with reference
+```
+    [$class: 'DynamicReferenceParameter', choiceType: 'ET_FORMATTED_HTML', omitValueField: false, 
+             name: 'Components', randomName: 'choice-parameter-138673186839723', referencedParameters: 'SolutionConfig', 
+             script: [$class: 'GroovyScript', fallbackScript: [classpath: [], oldScript: '', sandbox: false, script: ''],
+             script: [classpath: [], oldScript: '', sandbox: true, 
+             script: menu.getContentTable('SolutionConfig' )]] ],
 
-            [$class: 'DynamicReferenceParameter', choiceType: 'ET_FORMATTED_HTML', name: 'Components', 
-             omitValueField: false, randomName: 'choice-parameter-138673186839723', referencedParameters: 'SolutionConfig', 
-            script: [$class: 'GroovyScript', fallbackScript: [classpath: [], oldScript: '', sandbox: false, script: ''],
-                     script: [classpath: [], oldScript: '', sandbox: true, 
-                              script: menu.getContentTable('SolutionConfig' )]] ],
+def getContentTable(String refvar){
+    def urlext=""
+    def repo=getRepo()
+    def brch=getBranch()
+    return """import org.yaml.snakeyaml.Yaml
+    |def wksp=\"${wksp}\"
+    |def url=\"${url}\"
+    |def ret=''
+    |ret="curl -k https://raw.githubusercontent.com/${repo}/${brch}/release/\${${refvar}}${urlext}".execute().text
+    |ret=(Map)new Yaml().load(ret)
+    |def rendered = "<table><tr>"
+    |ret['components'].each { mark="-"; 
+    | it.each { kk,vv->
+    |  if ( kk != "name") {  mark="&nbsp;&nbsp;" }
+    |  rendered = \"\"\"\${rendered}<tr>
+    |  <td><input name=\"value\" alt=\"\${kk}\" json=\"\${kk}\" type=\"checkbox\" style=\"opacity:0\" class=\" \" checked>
+    |  <span>\${mark}&nbsp;</span>
+    |  <label name=\"value\" class=\" \" value=\"\${kk}\">\${kk}</label></td>
+    |  <td><input  type=\"text\" class=\" \" name=\"value\" value=\"\${vv}\"> </br> </td></tr> \"\"\"    } }
+    |return "\${rendered}</tr></table>"
+    |""".stripMargin()
+}
+```
+### String with Dynamic Default
+```
+    [$class: 'DynamicReferenceParameter', choiceType: 'ET_FORMATTED_HTML',  omitValueField: false, 
+          name: 'filebackup',randomName: 'choice-parameter-138673186839723', referencedParameters: 'SolutionConfig', 
+          script: [$class: 'GroovyScript', fallbackScript: [classpath: [], oldScript: '', sandbox: false, script: ''],
+          script: [classpath: [], oldScript: '', sandbox: false, 
+          script: menu.getString('SolutionConfig')]] ],
 
-            [$class: 'DynamicReferenceParameter', choiceType: 'ET_FORMATTED_HTML',  omitValueField: false, 
-                    name: 'filebackup',randomName: 'choice-parameter-138673186839723', referencedParameters: 'SolutionConfig', 
-                    script: [$class: 'GroovyScript', fallbackScript: [classpath: [], oldScript: '', sandbox: false, script: ''],
-                    script: [classpath: [], oldScript: '', sandbox: false, 
-                    script: menu.getString('SolutionConfig')]] ],
 def getString(String refvar){
     return """return \"\"\" <textarea name=\"value\"  value  class=\"setting-input  \" type=\"text\" rows="1" cols="1">\${${refvar}}</textarea> \"\"\" """
 }
