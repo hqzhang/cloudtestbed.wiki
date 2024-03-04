@@ -1,13 +1,23 @@
 ## Overall
+### Simple Choice with Default value
 ```
-             choice( name: 'Environment', description: '', choices: buildDefault(envList,'BAT') ),
-            //choice( name: 'getBranches', description: '', choices: getBranches(repo, 'master') ),
-            [$class: 'CascadeChoiceParameter', choiceType: 'PT_SINGLE_SELECT', filterLength: 1, filterable: false,
-               name: 'getBranchList', randomName: 'choice-parameter-16677189047440', referencedParameters: 'Environment', 
-               script: [$class: 'GroovyScript', fallbackScript: [classpath: [], oldScript: '', sandbox: true, script: ''], 
-               script: [classpath: [], oldScript: '', sandbox: true, 
-               script: getBranchInstant(repo,brch) ]]],
-String getBranchScript(String repo, String dft ){
+choice( name: 'Environment', description: '', choices: buildDefault(envList,'BAT') ),
+String buildDefault(List out,String dft){
+   def ret=[]
+   out.each{ if(it.contains(dft)){ ret.add(0, it) } else { ret.add(it) } }
+   if (ret.isEmpty()) {return ['NotFound']}
+   return ret
+}
+```
+### Cascade with Default value
+```
+[$class: 'CascadeChoiceParameter', choiceType: 'PT_SINGLE_SELECT', filterLength: 1, filterable: false,
+         name: 'getBranchList', randomName: 'choice-parameter-16677189047440', referencedParameters: 'Environment', 
+         script: [$class: 'GroovyScript', fallbackScript: [classpath: [], oldScript: '', sandbox: true, script: ''], 
+         script: [classpath: [], oldScript: '', sandbox: true, 
+          script: getBranchInstant(repo,brch) ]]],
+
+String getBranchScript(String refvar, String repo, String dft ){
    return """def ret=[]
    |def out = "git ls-remote --heads ${repo}".execute().text
    |out = out.readLines().collect { it.split()[1].replaceAll('refs/heads/', '') }
