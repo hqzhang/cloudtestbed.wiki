@@ -1,5 +1,6 @@
 ## Overall
 ### brawse and upload a local file
+```
 stashedFile( name: 'FILE', description: 'brawse file'
  
 withFileParameter('FILE') {
@@ -10,6 +11,7 @@ withFileParameter('FILE') {
          scp -i ~/.ssh/id_rsa $FILE_FILENAME root@192.168.0.55:~/workspace
       """
 }
+```
 ### Simple Choice with Default value
 ```
 choice( name: 'Environment', description: '', choices: buildDefault(envList,'BAT') ),
