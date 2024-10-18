@@ -1,4 +1,38 @@
 More example [Go tour example](https://github.com/hqzhang/cloudtestbed/tree/master/gotour)
+## Send& Receive routine
+```
+package main
+
+import (
+    "fmt"
+    "time"
+    "sync"
+)
+
+func main() {
+    ch1 := make(chan string)
+    //ch2 := make(chan string)
+    var wg sync.WaitGroup
+    wg.Add(2)
+    go func() {
+        defer wg.Done()
+        for i := 0; i < 10; i++ {
+            time.Sleep(2 * time.Second)
+            ch1 <- "Message from channel 1"
+        }
+    }()
+
+    go func(){
+        defer wg.Done()
+        for i := 0; i < 10; i++ {
+            select {
+            case msg1 := <-ch1:
+                fmt.Println("Received message from channel 1:", msg1)
+            }
+    }}()
+    wg.Wait()
+}
+```
 ## make one dollar change
 ```
 There are four types of common coins in US currency:
