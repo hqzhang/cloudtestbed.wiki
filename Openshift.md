@@ -1,3 +1,170 @@
+# Openshift Advanced Usage
+```
+1. Deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: myfirst-loki-distributed-distributor
+  namespace: hongqi-zhang-dev
+  labels:
+    helm.sh/chart: loki-distributed-0.79.4
+spec:
+  replicas: 1
+  strategy:
+    rollingUpdate:
+      maxSurge: 0
+      maxUnavailable: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: loki-distributed
+      app.kubernetes.io/instance: myfirst
+  template:
+    metadata:
+      annotations:
+        checksum/config: d26a821026d5ca3140f7ad12cabcf400dffbb336b12206e20af4469f0a056867
+      labels:
+        app.kubernetes.io/name: loki-distributed
+        app.kubernetes.io/instance: myfirst
+    spec:
+      serviceAccountName: myfirst-loki-distributed
+      securityContext:
+        fsGroup: 10001
+        runAsGroup: 10001
+        runAsNonRoot: true
+        runAsUser: 10001
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: distributor
+          image: docker.io/grafana/loki:2.9.10
+          imagePullPolicy: IfNotPresent
+          args:
+            - -config.file=/etc/loki/config/config.yaml
+            - -target=distributor
+          ports:
+            - name: http
+              containerPort: 3100
+              protocol: TCP
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+              - ALL
+            readOnlyRootFilesystem: true
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: http
+            initialDelaySeconds: 30
+            timeoutSeconds: 1
+          livenessProbe:
+            httpGet:
+              path: /ready
+              port: http
+            initialDelaySeconds: 300
+          volumeMounts:
+            - name: config
+              mountPath: /etc/loki/config
+      volumes:
+        - name: config
+          configMap:
+            name: myfirst-loki-distributed
+        
+1. ServiceAccount
+   Role/ClusterRole-->RoleBinding/ClusterRoleBinding
+2. securityContext:
+        fsGroup: 10001
+        runAsGroup: 10001
+        runAsNonRoot: true
+        runAsUser: 10001
+3. Volumes:
+      - name: config
+          configMap:
+            name: myfirst-loki-distributed
+      - name: mypd
+          persistentVolumeClaim:
+            claimName: myclaim
+        volumeMounts:
+            - name: config
+              mountPath: /etc/loki/config
+            - name: mypd
+              mountPath: "/var/www/html"
+    
+4. StatefulSet vs Deployment
+   Both create pod by replicas setting
+   But Deploy pods no difference while 
+   Statefulset pod has order xxx-0(primary, others standby),xxx-1,xxx-2
+
+5. DeamonSet vs Deployment
+   Both create pods, while DeamonSet create pod on every node.
+   
+
+6. Security Context Constraints
+   SCC limit a pod's access to a host environment by controlling pod permissions
+kind: SecurityContextConstraints
+apiVersion: security.openshift.io/v1
+metadata:
+  name: scc-admin
+allowPrivilegedContainer: true
+runAsUser:
+  type: RunAsAny
+seLinuxContext:
+  type: RunAsAny
+fsGroup:
+  type: RunAsAny
+supplementalGroups:
+  type: RunAsAny
+users:
+- my-admin-user
+groups:
+- my-admin-group???? How to use it.
+
+7. tolerations: using node taints
+   kubectl taint nodes node1 key1=value1:NoSchedule
+   How to use:
+   tolerations:
+- key: "key1"
+  operator: "Equal"
+  value: "value1"
+  effect: "NoSchedule"
+
+8. A PersistentVolumeClaim (PVC)
+kind: PersistentVolume
+metadata:
+  name: pv0003
+spec:
+  capacity:
+    storage: 5Gi
+  volumeMode: Filesystem
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Recycle
+  storageClassName: slow
+  mountOptions:
+    - hard
+    - nfsvers=4.1
+  nfs:
+    path: /tmp
+    server: 172.17.0.2
+
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: myclaim
+spec:
+  accessModes:
+    - ReadWriteOnce
+  volumeMode: Filesystem
+  resources:
+    requests:
+      storage: 8Gi
+  storageClassName: slow
+  selector:
+    matchLabels:
+      release: "stable"
+    matchExpressions:
+How to use
+```
 # openshift(kubernetes) command
 ```
 oc apply -f myfile.yaml. # create or update myfile.yaml dont use create one.
