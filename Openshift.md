@@ -102,6 +102,7 @@ spec:
 
 6. Security Context Constraints
    SCC limit a pod's access to a host environment by controlling pod permissions
+oc adm policy add-scc-to-user <scc_name> -z <serviceaccount_name>
 NAME               PRIV      CAPS      SELINUX     RUNASUSER          FSGROUP     SUPGROUP    PRIORITY   READONLYROOTFS   VOLUMES
 anyuid             false     []        MustRunAs   RunAsAny           RunAsAny    RunAsAny    10         false            [configMap 
 hostaccess         false     []        MustRunAs   MustRunAsRange     MustRunAs   RunAsAny    <none>     false            [configMap 
@@ -127,7 +128,7 @@ supplementalGroups:
 users:
 - my-admin-user
 groups:
-- my-admin-group???? How to use it.
+- my-admin-group ///How to use it add user into users
 
 7. tolerations: using node taints
    kubectl taint nodes node1 key1=value1:NoSchedule
