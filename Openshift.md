@@ -1,6 +1,6 @@
 # Openshift Advanced Usage
 ```
-1. Deployment
+1. Deployment Datamodel
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -72,6 +72,7 @@ spec:
         
 1. ServiceAccount
    Role/ClusterRole-->RoleBinding/ClusterRoleBinding
+
 2. securityContext:
         fsGroup: 10001
         runAsGroup: 10001
