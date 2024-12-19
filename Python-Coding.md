@@ -2,7 +2,7 @@
 ```
 Python vs groovy
 1. List is the same
-   list=[] vs list=[]
+   list=[] vs list=[] ie, [ 'abc','xyz']
 2. Length
    Len() vs size()
 3. List appending
@@ -17,8 +17,8 @@ Python vs groovy
    ()Tuple is a collection which is ordered and unchangeable.
 8. Set
    {}Set is a collection which is unordered, unchangeable*, and unindexed.add() remove()
-9. Data Mapping
-   {}Dictionary vs [:]
+9. Data Mapping ie. { 'key':'abc','age': 'xyz'}
+   {}Dictionary vs {}/[:]   is the same , please confirm.
 10. Mapping asignment is the same 
    [key]=val vs [key]=val
 11. dict to tuple list:
