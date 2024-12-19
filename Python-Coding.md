@@ -1,3 +1,30 @@
+## Python Types
+```
+Python vs groovy
+1. List is the same
+   list=[] vs list=[]
+2. Length
+   Len() vs size()
+3. List appending
+   append/Insert vs add
+4. List removing
+   Remove(val)/pop vs remove(idx)
+5. For loop:
+   Item in list vs item in list
+6. List
+   []List is a collection which is ordered and changeable. 
+7. Tuple
+   ()Tuple is a collection which is ordered and unchangeable.
+8. Set
+   {}Set is a collection which is unordered, unchangeable*, and unindexed.add() remove()
+9. Data Mapping
+   {}Dictionary vs [:]
+10. Mapping asignment is the same 
+   [key]=val vs [key]=val
+11. dict to tuple list:
+    dictionary.items()
+```
+
 ## YAML File Parsing and Dump
 ```
 #!/usr/bin/env python3
