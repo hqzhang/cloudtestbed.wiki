@@ -18,11 +18,14 @@ Python vs groovy
 8. Set
    {}Set is a collection which is unordered, unchangeable*, and unindexed.add() remove()
 9. Data Mapping ie. { 'key':'abc','age': 'xyz'}
-   {}Dictionary vs {}/[:]   is the same , please confirm.
+   {}Dictionary vs [:]   while {} is closure defination in groovy.
 10. Mapping asignment is the same 
    [key]=val vs [key]=val
 11. dict to tuple list:
     dictionary.items()
+12. Groovy closure
+   def greet = {  "Hello, $it"  }
+   println greet("John") // Output: Hello, John
 ```
 
 ## YAML File Parsing and Dump
