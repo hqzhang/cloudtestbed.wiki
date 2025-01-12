@@ -1,4 +1,40 @@
-Terraform Tutorial
+# Terraform Introduction
+```
+Like Ansible is to wrap ssh/scp using python to realize operation on targets
+Terraform is to wrap cloud restfulAPI for create vitural machine objects step by step
+
+Terraform modules is like a function definition, it can call another module or a set of resource. 
+It also consists of Input variables are like function arguments.
+and Output values are like function return values.
+Locals variables are like a function's temporary local variables.
+
+1. How to calling modules
+module "example" {
+  source        = "./modules/my_module"
+  ami           = "ami-12345678"
+  name          = "MyInstance"
+}
+
+2. How to define a modules
+1) input variable
+variable "ami" {description = "The AMI to use for the instance"
+                type        = string }
+variable "name" { description = "Name tag for the instance"
+                  type        = string }
+2) return values
+  output "instance_id" {
+  description = "The ID of the created instance"
+  value       = aws_instance.example.id
+}
+
+3) function implement (module or resource)
+resource "aws_instance" "example" {
+  ami           = var.ami
+  tags = {
+    Name = var.name
+  }
+}
+```
 # Terraform Installation
 ```
   Terraform is an excellent tool for AWS manipulation, however 
