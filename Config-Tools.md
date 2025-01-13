@@ -1,6 +1,7 @@
 # Ansible Operations
+
+Execute Command:
 ```
-Ansible operation:
 - name: Execute a command with piping, redirection, and variable expansion
   ansible.builtin.command:
     cmd: "ls -l /path/to/directory"
@@ -18,8 +19,9 @@ Ansible operation:
           cmd: "./ion.sh stop -so {{solutionDir}} -cl {{compNames}} -ss"
       - debug:
         var: stopcomp.stdout_lines
-
+```
 Upload/Downlaod file
+```
 - name: Synchronize files push/pull
   ansible.builtin.synchronize:
     src: /path/to/source
