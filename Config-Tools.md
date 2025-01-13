@@ -1,3 +1,61 @@
+Ansible Operations
+```
+Ansible operation:
+
+      - name: stop component
+        regiester: stopcomp
+        shell:
+          chdir: "{{installDir}}"
+          cmd: "./ion.sh stop -so {{solutionDir}} -cl {{compNames}} -ss"
+      - debug:
+        var: stopcomp.stdout_lines
+Upload file vs download file
+- name: Copy a single file to the target
+  ansible.builtin.copy:
+    src: /home/user/config.txt
+    dest: /etc/config.txt
+    mode: '0644'
+
+- name: Fetch a remote log file to the local machine
+  ansible.builtin.fetch:
+    src: /var/log/syslog
+    dest: /home/user/backup/
+
+- name: Synchronize files push/pull
+  ansible.builtin.synchronize:
+    src: /path/to/source
+    dest: /path/to/destination
+    mode: push
+
+- name: Execute a command with piping, redirection, and variable expansion
+  ansible.builtin.command:
+    cmd: "ls -l /path/to/directory"
+
+- name: Execute a shell command
+  ansible.builtin.shell: 
+    cmd: "cat /etc/passwd | grep root"
+
+- name: Execute a local script on the remote host without copy.
+  ansible.builtin.script: /path/to/your_script.sh
+
+Handlers
+- name: Configure a web server
+  hosts: webservers
+  tasks:
+    - name: Copy the web server configuration file
+      ansible.builtin.copy:
+        src: /path/to/httpd.conf
+        dest: /etc/httpd/conf/httpd.conf
+      notify:
+        - restart apache
+
+  handlers:
+    - name: restart apache
+      ansible.builtin.service:
+        name: httpd
+        state: restarted
+Wrap ssh/scp using python to realize operation on targets
+```
 #Ansible Client mode
 ```
 Ansible task list
