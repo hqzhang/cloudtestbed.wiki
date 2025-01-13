@@ -1,5 +1,5 @@
 # Ansible Operations
-
+Wrap ssh/scp using python to realize operation on targets
 Execute Command:
 ```
 - name: Execute a command with piping, redirection, and variable expansion
@@ -38,8 +38,9 @@ Upload/Downlaod file
   ansible.builtin.fetch:
     src: /var/log/syslog
     dest: /home/user/backup/
-
-
+```
+Handlers
+```
 - name: Configure a web server with notify
   hosts: webservers
   tasks:
@@ -56,7 +57,7 @@ Upload/Downlaod file
         name: httpd
         state: restarted
 
-Wrap ssh/scp using python to realize operation on targets
+
 ```
 # Ansible Client mode
 ```
