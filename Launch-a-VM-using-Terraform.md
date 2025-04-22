@@ -32,8 +32,12 @@ AWS Secret Access Key [None]: wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
 Default region name [None]: us-west-2
 Default output format [None]: json
 2) launch instance
-aws ec2 run-instances --image-id ami-d2c924b2 --vpc-id vpc-5699f030 --security-group-ids sg-c05795bd --count 1 --instance-type m3.medium --key-name key-mantl --query 'Instances[0].InstanceId'
-
+aws ec2 run-instances --image-id ami-d2c924b2 
+                      --vpc-id vpc-5699f030 
+                      --security-group-ids sg-c05795bd 
+                      --count 1 
+                      --instance-type m3.medium 
+                      --key-name key-mantl --query 'Instances[0].InstanceId'
 ```
 2. Install Terraform:
 ```
