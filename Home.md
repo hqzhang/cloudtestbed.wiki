@@ -3,7 +3,8 @@ Welcome to the cloudtestbed wiki!
 This wiki will demo cloud related coding and tools shown as followings:
 
 ===Cloud Programming===
-* [Interview Coding](https://github.com/hqzhang/cloudtestbed/wiki/Interview-Coding)
+* [DevOpsInterview](https://github.com/hqzhang/cloudtestbed/wiki/DevOps-Interview)
+* [Coding Interview](https://github.com/hqzhang/cloudtestbed/wiki/Interview-Coding)
 * [Regex Definition](https://github.com/hqzhang/cloudtestbed/wiki/Regex-Definition)
 * [Install OpenVPN GCP](https://github.com/hqzhang/cloudtestbed/wiki/Install-OpenVPN-GCP)
 * [Access Github and Bitbucket](https://github.com/hqzhang/cloudtestbed/wiki/Access-Github-and-Bitbucket)
