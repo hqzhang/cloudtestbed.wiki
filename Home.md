@@ -3,6 +3,7 @@ Welcome to the cloudtestbed wiki!
 This wiki will demo cloud related coding and tools shown as followings:
 
 ===Cloud Programming===
+* [Kubernetes Kind](https://github.com/hqzhang/cloudtestbed/wiki/Kubernetes-Kind)
 * [DevOps Interview](https://github.com/hqzhang/cloudtestbed/wiki/DevOps-Interview)
 * [Coding Interview](https://github.com/hqzhang/cloudtestbed/wiki/Interview-Coding)
 * [Regex Definition](https://github.com/hqzhang/cloudtestbed/wiki/Regex-Definition)
